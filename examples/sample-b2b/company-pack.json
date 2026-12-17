@@ -1,0 +1,161 @@
+{
+  "schema_version": "gtm-company-pack/v1",
+  "box": "box-2-sample-company-pack",
+  "company": {
+    "name": "Northstar Ops",
+    "domain": "northstarops.example",
+    "category": "B2B Compliance, Audit Evidence & SOP Workflow SaaS",
+    "tagline": "Audit-ready SOP workflows, immutable evidence logs, and live compliance visibility across multi-site teams.",
+    "fictional_notice": "100% synthetic company, contacts, deals, and transcripts created for open-source demonstration."
+  },
+  "packaging_and_list_pricing": [
+    {
+      "plan": "Core Compliance",
+      "annual_list_usd": 24000,
+      "included_seats": 25,
+      "includes": [
+        "SOP editor",
+        "Version history",
+        "CSV audit export",
+        "Standard SSO"
+      ]
+    },
+    {
+      "plan": "Enterprise Multi-Site",
+      "annual_list_usd": 68000,
+      "included_seats": 100,
+      "includes": [
+        "Immutable audit log API",
+        "Okta SCIM provisioning",
+        "Clinic/Branch role controls",
+        "SOC2 Type II + DPA pack"
+      ]
+    },
+    {
+      "plan": "Regulated Global",
+      "annual_list_usd": 115000,
+      "included_seats": 250,
+      "includes": [
+        "Dedicated region",
+        "Board reporting automation",
+        "Custom ERP/LMS connectors",
+        "Executive QBR program"
+      ]
+    }
+  ],
+  "personas": [
+    {
+      "id": "vp_quality_compliance",
+      "title": "VP Quality & Compliance",
+      "verticals": [
+        "Healthcare Networks",
+        "Life Sciences"
+      ],
+      "core_pain": "Site-level evidence retrieval drills fail because SOP updates scatter across shared drives and local PDFs.",
+      "trigger_events": [
+        "Failed ISO/internal inspection drill",
+        "Upcoming Q3 accreditation window",
+        "Multi-site expansion"
+      ],
+      "economic_buyer_pattern": "CFO signs above $50K; requires audit-fine exposure or labor-hour reduction quantified."
+    },
+    {
+      "id": "chief_risk_officer",
+      "title": "Chief Risk Officer",
+      "verticals": [
+        "Regional Banking",
+        "Financial Services"
+      ],
+      "core_pain": "Regulator observation flags policy version drift across branches with a fixed remediation clock.",
+      "trigger_events": [
+        "Formal regulator observation",
+        "Board audit committee deadline"
+      ],
+      "economic_buyer_pattern": "CRO typically holds $100K-$200K risk-tech budget; InfoSec and Legal own Paper Process."
+    },
+    {
+      "id": "operations_manager",
+      "title": "Operations Manager",
+      "verticals": [
+        "Cold-Chain Logistics",
+        "Field Services"
+      ],
+      "core_pain": "Paper checklists slow depot handovers, though urgency stays low unless an inspection or customer SLA fails.",
+      "trigger_events": [
+        "Failed customer cold-chain audit",
+        "Major distributor contract SLA penalty"
+      ],
+      "economic_buyer_pattern": "COO or Finance Director approves >$25K; single-threaded ops buyers often stall in S1 curiosity."
+    }
+  ],
+  "awareness_line": [
+    {
+      "rung": "S0",
+      "label": "Unaware",
+      "meaning": "No acknowledged workflow breakdown or audit pressure."
+    },
+    {
+      "rung": "S1",
+      "label": "Tech Curious",
+      "meaning": "Exploring AI checklists or modern tools with no dated trigger (historically low win rate)."
+    },
+    {
+      "rung": "S2",
+      "label": "Problem Aware",
+      "meaning": "Acknowledges manual audit drag but has not quantified cost or aligned an executive sponsor."
+    },
+    {
+      "rung": "S3",
+      "label": "Outcome Aware",
+      "meaning": "Dated audit/remediation deadline with quantified cost of inaction and named decision criteria."
+    },
+    {
+      "rung": "S4",
+      "label": "Vendor Ready",
+      "meaning": "Active selection, technical proof scoped, procurement and InfoSec timeline mapped."
+    }
+  ],
+  "meddpicc_7_mark_scale": [
+    {
+      "mark": 0,
+      "code": "UNKNOWN",
+      "meaning": "Not asked and not present in any buyer source."
+    },
+    {
+      "mark": 1,
+      "code": "ATTEMPTED",
+      "meaning": "Seller asked or raised it, but received no usable answer."
+    },
+    {
+      "mark": 2,
+      "code": "NO",
+      "meaning": "Buyer explicitly stated it does not exist or refused access."
+    },
+    {
+      "mark": 3,
+      "code": "VAGUE",
+      "meaning": "Generic words ('save time', 'finance signs') with no numbers, names, or dates."
+    },
+    {
+      "mark": 4,
+      "code": "PARTIAL",
+      "meaning": "Some concrete detail exists, but key proof or owner is still missing."
+    },
+    {
+      "mark": 5,
+      "code": "KNOWN",
+      "meaning": "Buyer stated concrete facts verbatim on a recorded call or email."
+    },
+    {
+      "mark": 6,
+      "code": "VALIDATED",
+      "meaning": "Cross-checked across stakeholder proof, written artifact, or sandbox test."
+    },
+    {
+      "mark": 7,
+      "code": "LOCKED",
+      "meaning": "Mutually confirmed in writing with owner, date, and commercial/legal sign-off."
+    }
+  ],
+  "forecast_tier_rule": "A deal's forecast tier is capped strictly by its WEAKEST MEDDPICC field (weakest-field rule)."
+}

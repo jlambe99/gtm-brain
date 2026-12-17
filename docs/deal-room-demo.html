@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Northstar Ops · Live Call Deal Room Showcase (Meridian Health Systems)</title>
+<style>
+  :root {
+    --bg: #f5f3fa;
+    --shell: #ffffff;
+    --panel: #f3f0f9;
+    --panel-2: #eae4f5;
+    --text: #1a1426;
+    --muted: #5d546e;
+    --line: #ded7eb;
+    --line-strong: #ccc2df;
+
+    --topbar-bg: #111420;
+    --topbar-border: #252d44;
+    --topbar-text: #f3f6ff;
+    --topbar-muted: #98a6c4;
+
+    --purple: #6727c8;
+    --purple-hover: #561eae;
+    --purple-soft: #efe6ff;
+    --purple-border: #cab0f7;
+
+    --blue: #1a5ea8;
+    --blue-bg: #e3effc;
+    --blue-border: #9bc3ee;
+
+    --green: #0e724d;
+    --green-bg: #def3e9;
+    --green-border: #86d3b3;
+
+    --amber: #965400;
+    --amber-bg: #fff0d1;
+    --amber-border: #eebc62;
+
+    --red: #b5213c;
+    --red-bg: #fde3e8;
+    --red-border: #f09fae;
+
+    --grey: #64748b;
+    --grey-bg: #f1f4f9;
+    --grey-border: #d5dce6;
+
+    --shadow-sm: 0 1px 3px rgba(20, 14, 38, 0.06);
+    --shadow-md: 0 8px 24px rgba(20, 14, 38, 0.12);
+    --shadow-lg: 0 16px 40px rgba(15, 10, 30, 0.22);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #12101a;
+    --shell: #191624;
+    --panel: #201c2e;
+    --panel-2: #29233b;
+    --text: #f3effa;
+    --muted: #a89ec0;
+    --line: #342d49;
+    --line-strong: #493f63;
+
+    --purple: #a876ff;
+    --purple-hover: #be97ff;
+    --purple-soft: #2f224b;
+    --purple-border: #5c3f99;
+
+    --blue: #7bc0ff;
+    --blue-bg: #172d44;
+    --blue-border: #2c5580;
+
+    --green: #54d6a3;
+    --green-bg: #13362a;
+    --green-border: #256850;
+
+    --amber: #f5ba54;
+    --amber-bg: #3b2b12;
+    --amber-border: #7a581f;
+
+    --red: #ff7e95;
+    --red-bg: #401a24;
+    --red-border: #7d3144;
+
+    --grey: #94a3b8;
+    --grey-bg: #242133;
+    --grey-border: #3a3552;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; border: 0; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== TOP NAV SHELL ===== */
+  .top-shell {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--topbar-border);
+    color: var(--topbar-text);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 27px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: #1a2135;
+    border: 1px solid #2e3957;
+    color: #c8d4f0;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .home-link:hover { background: #242f4a; color: #ffffff; }
+  .brand-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 12px;
+    color: #ffffff;
+    flex: 0 0 24px;
+  }
+  .brand-meta { display: flex; flex-direction: column; min-width: 0; }
+  .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; color: #f6f8ff; white-space: nowrap; }
+  .brand-sub { font-size: 9.5px; color: var(--topbar-muted); white-space: nowrap; }
+
+  .surface-nav {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: #171c2b;
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid #27314a;
+    flex-wrap: wrap;
+  }
+  .surface-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #9aa8c7;
+    transition: background 0.14s, color 0.14s;
+    white-space: nowrap;
+  }
+  .surface-btn:hover { color: #ffffff; background: #212940; }
+  .surface-btn.active {
+    background: #6727c8;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(103, 39, 200, 0.35);
+  }
+  .nav-pill-count {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 27px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #1b2236;
+    border: 1px solid #2f3b59;
+    color: #dbe4f8;
+    white-space: nowrap;
+  }
+  .top-btn:hover { background: #26314d; border-color: #4b5d8a; }
+  .deal-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+    white-space: nowrap;
+  }
+
+  /* ===== ALWAYS-VISIBLE MEDDPICC STRIP ===== */
+  .med-strip {
+    background: var(--shell);
+    border-bottom: 1px solid var(--line);
+    padding: 7px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .med-strip-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .deal-pill-name { font-size: 12.5px; font-weight: 800; color: var(--text); margin-right: 4px; }
+  .med-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    transition: transform 0.1s, border-color 0.14s;
+  }
+  .med-chip:hover { transform: translateY(-1px); border-color: var(--purple); }
+  .med-chip.validated { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .med-chip.partial { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .med-chip.gap { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .med-chip.locked { background: var(--grey-bg); color: var(--grey); border-color: var(--grey-border); }
+
+  .med-strip-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tier-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+    cursor: pointer;
+  }
+  .tier-badge.green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .tier-badge.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .context-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid var(--purple-border);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .workspace {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 14px 16px 26px;
+  }
+  .surface-panel { display: none; flex-direction: column; gap: 12px; }
+  .surface-panel.active { display: flex; }
+
+  /* Reusable Card & Pill Styles */
+  .card {
+    background: var(--shell);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kicker {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill.green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+  .pill.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .pill.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+    transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
+  .btn.primary { background: var(--purple); border-color: var(--purple); color: #ffffff; }
+  .btn.primary:hover { background: var(--purple-hover); color: #ffffff; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #ffffff; }
+  .btn.green:hover { opacity: 0.92; color: #ffffff; }
+  .btn.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+  .btn.amber:hover { background: var(--amber); color: #ffffff; }
+  .btn.red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+  .btn.red:hover { background: var(--red); color: #ffffff; }
+  .btn.blue { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+  .btn.sm { padding: 4px 8px; font-size: 10.5px; border-radius: 6px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ===== SURFACE 1: PRE-CALL PREP, 4-LINK GATE & TACTICAL MAP ===== */
+  .gate-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .gate-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .gate-card {
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--green-border);
+    background: var(--green-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.12s, border-color 0.14s;
+  }
+  .gate-card:hover { transform: translateY(-1px); }
+  .gate-card.pending { border-color: var(--amber-border); background: var(--amber-bg); }
+  .gate-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; color: var(--green); }
+  .gate-card.pending .gate-card-top { color: var(--amber); }
+  .gate-card-desc { font-size: 11px; line-height: 1.35; color: var(--text); }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+  }
+  .hyp-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+  .hyp-btn {
+    display: grid;
+    grid-template-columns: 44px 1fr 34px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    text-align: left;
+  }
+  .hyp-btn:hover { border-color: var(--purple-border); }
+  .hyp-btn.active { background: var(--purple-soft); border-color: var(--purple); }
+  .hyp-pct { font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; color: var(--purple); }
+  .hyp-bar { height: 5px; background: var(--panel-2); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .hyp-fill { height: 100%; border-radius: 3px; }
+  .hyp-fill.green { background: var(--green); }
+  .hyp-fill.amber { background: var(--amber); }
+  .hyp-fill.red { background: var(--red); }
+  .hyp-detail {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .trap-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .trap-card {
+    background: var(--red-bg);
+    border: 1.5px solid var(--red-border);
+    border-left: 4px solid var(--red);
+    border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .trap-title { font-size: 11px; font-weight: 800; color: var(--red); text-transform: uppercase; margin-bottom: 3px; }
+  .trap-body { font-size: 11.5px; line-height: 1.38; color: var(--text); }
+
+  .svg-stage {
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: var(--panel);
+    background-image: radial-gradient(rgba(103, 39, 200, 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+    padding: 10px;
+    overflow: hidden;
+  }
+  .svg-stage svg { width: 100%; height: auto; display: block; max-height: 350px; }
+
+  /* ===== SURFACE 2: LIVE CALL MODE ===== */
+  .live-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 13px;
+  }
+  .wheels-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .wheel-btn {
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .wheel-btn.active { background: var(--purple); border-color: var(--purple); color: #ffffff; }
+
+  .live-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 320px;
+    gap: 12px;
+    align-items: start;
+  }
+  .spine-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .spine-node {
+    width: 100%;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .spine-node:hover { border-color: var(--purple-border); }
+  .spine-node.active { background: var(--purple-soft); border-color: var(--purple); box-shadow: 0 2px 8px rgba(103, 39, 200, 0.14); }
+  .sn-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; }
+  .sn-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .ragb-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex: 0 0 11px;
+    display: grid;
+    place-items: center;
+    font-size: 8px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .ragb-dot.grey { background: transparent; border: 2px solid #94a3b8; }
+  .ragb-dot.blue { background: var(--blue); }
+  .ragb-dot.green { background: var(--green); }
+  .ragb-dot.amber { background: #d9820b; }
+  .ragb-dot.red { background: #d9304f; }
+  .sn-sub { display: flex; align-items: center; justify-content: space-between; padding-left: 17px; font-size: 10px; color: var(--muted); }
+
+  .objection-box { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .obj-btn {
+    width: 100%;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--shell);
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .obj-btn:hover { border-color: var(--purple); background: var(--purple-soft); }
+  .obj-btn strong { display: block; font-size: 9.5px; text-transform: uppercase; color: var(--purple); margin-bottom: 2px; }
+
+  .focus-panel { display: flex; flex-direction: column; gap: 10px; }
+  .ticker-strip {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .say-big { font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; color: var(--text); margin: 4px 0; }
+  .cue-card {
+    background: var(--green-bg);
+    border: 1.5px solid var(--green-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .cue-card.hard { background: var(--amber-bg); border-color: var(--amber-border); }
+  .cue-card.flight { background: var(--panel); border-color: var(--blue-border); }
+
+  .listen-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+  .listen-chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--shell); border: 1px solid var(--line); color: var(--muted); }
+  .listen-chip.met { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+  .quote-capture-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .quote-capture-box.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+  .quote-capture-box.red { background: var(--red-bg); border-color: var(--red-border); }
+  .quote-capture-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+
+  .probe-dock {
+    background: var(--panel);
+    border: 1.5px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .probe-dock.red { border-color: var(--red-border); background: var(--red-bg); }
+  .probe-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .probe-tab {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--shell);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .probe-tab.active { background: var(--purple); border-color: var(--purple); color: #ffffff; }
+  .probe-line { font-size: 13.5px; font-weight: 700; line-height: 1.38; color: var(--text); }
+
+  .ragb-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .capture-form { display: flex; gap: 6px; }
+  .text-input {
+    flex: 1;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+  }
+  .text-input:focus { border-color: var(--purple); background: var(--shell); }
+
+  /* Right Drawer Column inside Live Mode */
+  .drawer-tabs { display: flex; gap: 4px; background: var(--panel); padding: 3px; border-radius: 8px; border: 1px solid var(--line); }
+  .drawer-tab { flex: 1; padding: 5px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+  .drawer-tab.active { background: var(--purple); color: #ffffff; }
+  .drawer-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 540px; overflow-y: auto; }
+  .mini-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mini-quote {
+    font-size: 11px;
+    line-height: 1.38;
+    background: var(--shell);
+    border-left: 3px solid var(--purple);
+    padding: 6px 8px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  /* ===== SURFACE 3: POST-CALL REVIEW, REPLAY & FOLLOW-UP ===== */
+  .timeline-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .moment-btn {
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .moment-btn:hover { border-color: var(--purple-border); }
+  .moment-btn.active { background: var(--purple-soft); border-color: var(--purple); box-shadow: 0 2px 8px rgba(103, 39, 200, 0.16); }
+  .moment-ts { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--purple); }
+  .moment-title { font-size: 12px; font-weight: 800; color: var(--text); }
+  .moment-tag { font-size: 10px; color: var(--muted); }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 12px;
+  }
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-top: 8px;
+  }
+  .diff-table th, .diff-table td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .diff-table th { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+  .email-area {
+    width: 100%;
+    min-height: 170px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.48;
+    resize: vertical;
+    outline: none;
+  }
+  .email-area:focus { border-color: var(--purple); background: var(--shell); }
+
+  /* ===== SURFACE 4: LIFECYCLE QUALIFICATION & BUYER DEAL ROOM ===== */
+  .stage-ladder {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .stage-step {
+    padding: 8px 10px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+  }
+  .stage-step.passed { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .stage-step.current { background: var(--purple); color: #ffffff; border-color: var(--purple); }
+  .stage-step.capped { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+
+  .med-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .med-card {
+    background: var(--shell);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .med-card.highlight { border-color: var(--purple); box-shadow: 0 0 0 2px var(--purple-soft); }
+  .med-card-quote {
+    font-size: 11px;
+    line-height: 1.38;
+    background: var(--panel);
+    border-left: 3px solid var(--line-strong);
+    padding: 6px 8px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  .buyer-room-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 12px;
+  }
+  .map-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+  .map-table th, .map-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  .map-table th { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+
+  .asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .asset-card {
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .asset-card:hover { border-color: var(--purple); background: var(--purple-soft); }
+  .asset-preview {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: var(--text);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: #171722;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.16s, transform 0.16s;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1160px) {
+    .live-grid { grid-template-columns: 240px minmax(0, 1fr); }
+    .live-drawer-col { grid-column: 1 / -1; }
+    .med-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gate-links, .timeline-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prep-grid, .review-grid, .buyer-room-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-shell">
+  <div class="brand-group">
+    <a class="home-link" href="index.html" title="Return to GTM Brain Public Showcase">← Showcase Home</a>
+    <div class="brand-logo">N</div>
+    <div class="brand-meta">
+      <span class="brand-title">Northstar Ops · Live Call Deal Room</span>
+      <span class="brand-sub">Compliance &amp; Audit SaaS · Interactive Demo</span>
+    </div>
+  </div>
+
+  <nav class="surface-nav" role="tablist" aria-label="4 Deal Room Surfaces">
+    <button class="surface-btn active" data-surface="prep" onclick="setSurface('prep')">1. Pre-Call &amp; Tactical Map</button>
+    <button class="surface-btn" data-surface="live" onclick="setSurface('live')">2. Live Call Cockpit</button>
+    <button class="surface-btn" data-surface="review" onclick="setSurface('review')">3. Post-Call Replay <span class="nav-pill-count" id="replayBadge">4</span></button>
+    <button class="surface-btn" data-surface="qual" onclick="setSurface('qual')">4. Lifecycle Qual &amp; MAP</button>
+  </nav>
+
+  <div class="top-actions">
+    <span class="deal-badge">$68,000 Enterprise Pilot</span>
+    <button class="top-btn" onclick="resetDemo()">↺ Reset</button>
+    <button class="top-btn" id="btnTheme" onclick="toggleTheme()" title="Toggle Light or Dark Theme">🌙 Dark</button>
+  </div>
+</header>
+
+<section class="med-strip" aria-label="Always-Visible 8-Field MEDDPICC Qualification Strip">
+  <div class="med-strip-left">
+    <span class="deal-pill-name">Meridian Health Systems</span>
+    <div id="medStripPills" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+  </div>
+  <div class="med-strip-right">
+    <span class="context-tag" id="activePersonaBadge">Speaker: Dr. Hannah Patel (VP Quality &amp; Compliance)</span>
+    <button class="tier-badge" id="globalTierBadge" onclick="setSurface('qual')">Tier: Best Case (Capped by E &amp; P)</button>
+  </div>
+</section>
+
+<main class="workspace">
+
+  <!-- ==================================================================== -->
+  <!-- SURFACE 1: PRE-CALL PREP, 4-LINK READINESS GATE & TACTICAL MAP       -->
+  <!-- ==================================================================== -->
+  <section class="surface-panel active" id="panel-prep">
+    <div class="card">
+      <div class="gate-bar">
+        <div>
+          <div class="kicker">R254 4-Link Call-Readiness Gate (Click Any Link to Inspect or Toggle)</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px;">Pre-Call Readiness: Meridian Health Systems ($68,000 Enterprise Pilot)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pill green" id="gateOverallPill">4/4 Links Green · Cleared for Live Call</span>
+          <button class="btn primary" onclick="setSurface('live')">Enter Live Call Cockpit →</button>
+        </div>
+      </div>
+      <div class="gate-links" id="gateLinksGrid"></div>
+    </div>
+
+    <div class="prep-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="kicker">Competing Buyer Hypotheses (Click Row to Inspect Evidence)</div>
+            <div style="font-size:13.5px;font-weight:800;margin-top:2px;">Why Meridian Health Moves or Stalls in Q1</div>
+          </div>
+          <span class="pill blue">3 Calls · 14 Clinics · 1,400 Staff</span>
+        </div>
+        <div class="hyp-list" id="hypList"></div>
+        <div class="hyp-detail" id="hypDetail"></div>
+      </div>
+
+      <div class="card" style="border-color:var(--red-border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="kicker" style="color:var(--red);">Pinned Red Traps (Avoid Live on Call)</div>
+            <div style="font-size:13.5px;font-weight:800;margin-top:2px;">High-Cost Mistakes Guarded Pre-Call</div>
+          </div>
+          <span class="pill red">DO NOT DO</span>
+        </div>
+        <div class="trap-stack" id="trapStack"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div class="kicker">R255 Pre-Call Tactical Manoeuvring Tree (Click Green Win Path, Amber IT Gate, or Red Trap Path)</div>
+          <div style="font-size:14px;font-weight:800;margin-top:2px;" id="tacPathTitle">Active Path: Zag B · Amber IT Gate</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" id="btnZagA" onclick="selectZag('A')">Green Win Path</button>
+          <button class="btn sm" id="btnZagB" onclick="selectZag('B')">Amber IT Gate</button>
+          <button class="btn sm" id="btnZagC" onclick="selectZag('C')">Red Trap Path</button>
+          <button class="btn green sm" onclick="pinMoveToLive()">Pin Move &amp; Traps to Live Call →</button>
+        </div>
+      </div>
+      <div class="svg-stage" id="tacSvgStage"></div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- SURFACE 2: LIVE CALL MODE (COCKPIT + TRAINING WHEELS + LOOKUP)       -->
+  <!-- ==================================================================== -->
+  <section class="surface-panel" id="panel-live">
+    <div class="card live-toolbar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill green">● Live Call Cockpit</span>
+        <span style="font-size:12px;font-weight:700;" id="pinnedMoveBanner">Pinned Move: Anchor 420 audit hours + lock Okta SCIM &amp; CFO check</span>
+      </div>
+      <div class="wheels-group">
+        <span class="kicker" style="margin-right:4px;">Training Wheels:</span>
+        <button class="wheel-btn active" data-wheel="1" onclick="setWheel(1)">1. Full Coaching</button>
+        <button class="wheel-btn" data-wheel="2" onclick="setWheel(2)">2. Cue Cards</button>
+        <button class="wheel-btn" data-wheel="3" onclick="setWheel(3)">3. Solo Recall</button>
+        <button class="wheel-btn" data-wheel="4" onclick="setWheel(4)">4. Flight Recorder</button>
+        <span class="pill purple" id="liveScorePill">3/7 Earned</span>
+      </div>
+    </div>
+
+    <div class="live-grid">
+      <!-- Left Rail: 7-Mark Spine + Clickable Buyer Objections -->
+      <aside class="card" style="padding:11px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="kicker">7-Mark Live MEDDPICC Spine</span>
+          <span class="pill blue" style="font-size:9.5px;">R250 Paper Gated</span>
+        </div>
+        <div class="spine-list" id="spineList"></div>
+
+        <div class="objection-box">
+          <div class="kicker">Simulate Live Buyer Objection (Click)</div>
+          <button class="obj-btn" onclick="triggerObjection('vague')">
+            <strong>08:11 · Vague Pain (Dr. Patel)</strong>
+            "We just want clinic audits to feel less chaotic next quarter."
+          </button>
+          <button class="obj-btn" onclick="triggerObjection('metrics')">
+            <strong>14:22 · Hard Metric (Dr. Patel)</strong>
+            "Our mock drill failed and nurses burned 420 audit hours last quarter."
+          </button>
+          <button class="obj-btn" onclick="triggerObjection('okta')">
+            <strong>27:40 · Hidden IT Gate (Samir Nair)</strong>
+            "No pilot touches clinic data until Okta SCIM and our HIPAA BAA clear."
+          </button>
+          <button class="obj-btn" onclick="triggerObjection('cfo')">
+            <strong>31:05 · Red Trap Pricing (Dr. Patel)</strong>
+            "Can we cap this under $50K so we skip CFO David Chen?"
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Stage: Focus Card + Instant Q4 Probe Dock + Timestamped Quote Capture -->
+      <section class="card focus-panel">
+        <div class="ticker-strip">
+          <div id="liveTickerText" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <strong>Ready on Meridian Health Systems.</strong> Click any buyer objection on the left or capture a live quote below.
+          </div>
+          <span class="pill green" id="liveTickerBadge">LISTENING</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="kicker" style="color:var(--purple);" id="fcTitle">NODE 2 · QUANTIFIED METRICS (M)</span>
+            <span class="pill" id="fcAnchor">HOURS / COST / RISK</span>
+          </div>
+          <span class="pill amber" id="fcStatusPill">Partial</span>
+        </div>
+
+        <div id="fcCoachingBody"></div>
+
+        <div class="listen-strip" id="fcListenStrip"></div>
+
+        <div id="fcQuoteBox"></div>
+
+        <div class="probe-dock" id="probeDock">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="probe-tabs" id="probeModeTabs"></div>
+            <span class="kicker" style="color:var(--amber);" id="probeHintTag">Instant Q4 Probe</span>
+          </div>
+          <div class="probe-line" id="probeLineText"></div>
+          <div style="font-size:11px;color:var(--muted);" id="probeFooterNote"></div>
+        </div>
+
+        <div class="ragb-row">
+          <button class="btn red sm" onclick="markNode('red')">1 Red (Gap)</button>
+          <button class="btn amber sm" onclick="markNode('amber')">2 Amber (Dig)</button>
+          <button class="btn green sm" onclick="markNode('green')">3 Green (Earned)</button>
+          <button class="btn blue sm" onclick="markNode('blue')">4 Blue (Tick) →</button>
+          <button class="btn amber sm" onclick="stampStuck()">[S] Stuck Lifeline</button>
+        </div>
+
+        <div class="capture-form">
+          <input class="text-input" id="quoteInput" type="text" placeholder="Type verbatim buyer quote and press Enter to capture timestamped evidence..." onkeydown="if(event.key==='Enter'){event.preventDefault();captureLiveQuote();}" />
+          <button class="btn primary sm" onclick="captureLiveQuote()">Capture Quote</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Instant Proof, Persona & Battlecard Lookup -->
+      <aside class="card live-drawer-col" style="padding:11px 12px;">
+        <div class="drawer-tabs">
+          <button class="drawer-tab active" data-dtab="proof" onclick="setDrawerTab('proof')">Proof</button>
+          <button class="drawer-tab" data-dtab="personas" onclick="setDrawerTab('personas')">Personas</button>
+          <button class="drawer-tab" data-dtab="lookup" onclick="setDrawerTab('lookup')">Lookup</button>
+        </div>
+        <div class="drawer-list" id="drawerContent"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- SURFACE 3: POST-CALL REVIEW, REPLAY & HUMAN-GATED FOLLOW-UP          -->
+  <!-- ==================================================================== -->
+  <section class="surface-panel" id="panel-review">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div class="kicker">Interactive Call Replay Timeline (Step Through Key Moments)</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px;">Meridian Health Systems Discovery &amp; Technical Sync (34:18)</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn sm" onclick="stepReplay(-1)">◀ Prev</button>
+          <button class="btn primary sm" id="btnReplayPlay" onclick="toggleReplayAuto()">▶ Play Timeline</button>
+          <button class="btn sm" onclick="stepReplay(1)">Next ▶</button>
+        </div>
+      </div>
+      <div class="timeline-bar" id="timelineBar"></div>
+      <div id="replayMomentDetail" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="review-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="kicker">Side-by-Side MEDDPICC Before / After Call Diff</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">Single-Writer Staged Reconcile Preview</div>
+          </div>
+          <span class="pill blue">Zero Live CRM Overwrite</span>
+        </div>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Before Call (T=0)</th>
+              <th>After Call (Staged)</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="diffTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div class="kicker">Human-Gated 1-Ask Follow-Up Draft</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">Never Auto-Sends · Requires Explicit Human Approval</div>
+          </div>
+          <span class="pill amber" id="emailGateBadge">Pending Human Approval</span>
+        </div>
+
+        <div style="margin-top:9px;display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:11px;color:var(--muted);">
+            <strong>To:</strong> Dr. Hannah Patel (hannah.patel@meridianhealth.example) · <strong>CC:</strong> Samir Nair (samir.nair@meridianhealth.example)
+          </div>
+          <input class="text-input" id="emailSubject" value="Meridian 4-clinic pilot: Okta SCIM check + CFO ROI brief" oninput="revokeEmailApproval()" />
+          <textarea class="email-area" id="emailBody" oninput="revokeEmailApproval()">Hi Hannah and Samir,
+
+Thanks for walking through the mock audit drill today. Two numbers stood out clearly: 420 compliance nurse hours spent chasing clinic binders last quarter, and two clinics missing evidence logs ahead of the Q1 review.
+
+Before we put any clinic data into a 4-site sandbox, Samir flagged that Okta SCIM auto-deprovisioning and our standard HIPAA BAA need to clear IT review first. I have attached our SOC 2 Type II summary, Okta SCIM 2.0 blueprint, and a 1-page audit-hour ROI summary for David Chen.
+
+One ask so we stay on track for Q1: does Thursday at 14:00 work for Samir's 20-minute Okta SCIM walkthrough, and can we hold 15 minutes with David Chen next Tuesday once IT gives the green light?
+
+Best,
+Alex Rivera
+Northstar Ops</textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="chkApproveEmail" onchange="toggleEmailApproval(this.checked)" />
+              I verified every quote, attachment, and the 1 buyer ask
+            </label>
+            <div style="display:flex;gap:6px;">
+              <button class="btn green sm" id="btnCopyDraft" disabled onclick="copyApprovedEmail()">Copy Approved Draft</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================== -->
+  <!-- SURFACE 4: LIFECYCLE QUALIFICATION & BUYER DEAL ROOM (MAP)           -->
+  <!-- ==================================================================== -->
+  <section class="surface-panel" id="panel-qual">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div class="kicker">8-Field MEDDPICC Weakest-Field Forecast Cap Engine</div>
+          <div style="font-size:15px;font-weight:800;margin-top:2px;">Deal Tier Equals Weakest Required Field (Click Any Field Status to Simulate Promotion)</div>
+        </div>
+        <span class="tier-badge" id="qualTierBanner">Tier: Best Case (Capped by E &amp; P)</span>
+      </div>
+      <div class="stage-ladder" id="stageLadder"></div>
+    </div>
+
+    <div class="med-grid" id="medCardsGrid"></div>
+
+    <div class="buyer-room-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="kicker">Buyer-Facing Deal Room · Mutual Action Plan (MAP)</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">Target Go-Live: Q1 Multi-Clinic Compliance Rollout ($68,000)</div>
+          </div>
+          <span class="pill purple" id="mapProgressPill">1/5 Complete</span>
+        </div>
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Owner</th>
+              <th>Target</th>
+              <th>Status (Click)</th>
+            </tr>
+          </thead>
+          <tbody id="mapTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="kicker">Pre-Emptive SOC 2 / IT &amp; CFO Asset Shelf</div>
+            <div style="font-size:14px;font-weight:800;margin-top:2px;">Buyer-Safe Evidence Ready Before They Ask</div>
+          </div>
+          <span class="pill green">4 Verified Packs</span>
+        </div>
+        <div class="asset-grid" id="assetShelfGrid"></div>
+        <div class="asset-preview" id="assetPreviewBox"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   FICTIONAL DEMO DATA: NORTHSTAR OPS -> MERIDIAN HEALTH SYSTEMS ($68,000)
+   100% self-contained, zero external network dependencies.
+   ============================================================================ */
+const INITIAL_GATES = [
+  { id: 'g1', title: '1. Deal Packet Fresh', ok: true, desc: 'Synced 14m ago from call graph; 14 clinics, 1,400 staff, Q1 audit trigger verified.' },
+  { id: 'g2', title: '2. MEDDPICC Rubric Updated', ok: true, desc: 'All 8 fields scored with verbatim evidence; E and P flagged as active forecast caps.' },
+  { id: 'g3', title: '3. Human Review Signed Off', ok: true, desc: 'AE Alex Rivera reviewed Red Traps and Okta SCIM guardrails before call start.' },
+  { id: 'g4', title: '4. Demo Proof Ready', ok: true, desc: '4-clinic audit binder workflow sandbox + SOC 2 Type II & CFO ROI sheet pre-loaded.' }
+];
+
+const HYPOTHESES = [
+  { id: 'H1', pct: 48, tone: 'green', title: 'H1: Q1 Joint Commission Audit Urgency Drives 4-Clinic Pilot', desc: 'Dr. Hannah Patel felt real pain after two clinics missed evidence logs in last month mock drill. Burning 420 compliance hours per quarter gives clear urgency.' },
+  { id: 'H2', pct: 26, tone: 'amber', title: 'H2: IT Security Blocks Pilot Over Okta SCIM & HIPAA BAA', desc: 'Samir Nair owns IAM governance. If we wait until pilot week to mention Okta SCIM 2.0 auto-deprovisioning and BAA redlines, launch slips by 6 weeks.' },
+  { id: 'H3', pct: 16, tone: 'red', title: 'H3: CFO David Chen Freezes >$50K Spend Without Hard Payback', desc: 'David Chen has not joined a call yet. Any proposal above $50K stalls in finance committee unless tied to hard nursing hours saved and audit risk reduction.' },
+  { id: 'H4', pct: 10, tone: 'amber', title: 'H4: Status Quo Spreadsheets Survive One More Quarter', desc: 'Clinic managers stick to shared folders if onboarding looks heavier than one afternoon per site.' }
+];
+
+const RED_TRAPS = [
+  { title: 'RED TRAP 1: Discount Below $50K to Bypass CFO David Chen', body: 'Shrinking scope to hide from CFO review destroys the $68,000 Enterprise Pilot value case and triggers renewal churn later. Bring David Chen in with a 1-page 420-hour ROI brief instead.' },
+  { title: 'RED TRAP 2: Promise Live Clinic Sandbox Before Samir Clears Okta SCIM', body: 'Spinning up an ad-hoc trial with manual CSV users violates Meridian IAM policy and turns Samir Nair into a hard veto. Run the 20-min Okta SCIM architecture check first.' }
+];
+
+const TACTICAL_ZAGS = {
+  A: {
+    id: 'A', tone: 'green', label: 'ZAG A · GREEN WIN PATH',
+    title: 'Confirms 4-Clinic Pilot + Books CFO & IT Checks',
+    counter: '"Fantastic. Let us lock Samir for 20 minutes Thursday on Okta SCIM + HIPAA BAA, and hold 15 minutes with David Chen next Tuesday to review the 420-hour payback math."',
+    action: 'Buyer Commitment: Calendar invites confirmed for Samir (Thu) and CFO David Chen (Tue).'
+  },
+  B: {
+    id: 'B', tone: 'amber', label: 'ZAG B · AMBER IT GATE',
+    title: 'Samir Blocks Pilot Until Okta SCIM & BAA Clear',
+    counter: '"Smart catch, Samir. We ship native Okta SCIM 2.0 auto-deprovisioning and a healthcare-standard HIPAA BAA. Let us run a 20-min technical walkthrough Thursday with synthetic clinic data only."',
+    action: 'Buyer Commitment: Samir receives SOC 2 + SCIM pack today and confirms 2-week security review window.'
+  },
+  C: {
+    id: 'C', tone: 'red', label: 'ZAG C · RED TRAP PATH',
+    title: 'Pushes Under-$50K Discount to Skip CFO Review',
+    counter: '"I hear the speed appeal, Hannah. Cutting scope under $50K drops multi-clinic audit reporting, which is what stops the 420-hour scramble. What is the one number David Chen needs on one page to back the full pilot?"',
+    action: 'Buyer Commitment: Co-author 1-page CFO brief using Meridian hourly nurse cost rather than discounting.'
+  }
+};
+
+const INITIAL_SPINE = [
+  {
+    id: 'n1', num: 1, field: 'I', name: 'Identified Pain', anchor: 'FAILED CLINIC DRILL', color: 'blue', tag: 'Pre-known',
+    script: 'You mentioned two clinics missed evidence logs in last month mock drill. Which gap put your accreditation score most at risk?',
+    cue: 'Pinpoint the exact failed clinic drill evidence gap.',
+    warn: 'Skip broad compliance chat.',
+    listen: ['Failed mock drill', 'Missing evidence logs', 'Q1 audit date'],
+    listenMet: [true, true, false],
+    quote: '"Two clinics missed evidence logs in our mock Joint Commission drill last month."',
+    quoteMeta: 'Dr. Hannah Patel · 08:11',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'Take the clinic that failed the mock drill: which exact binder or sign-off sheet was missing when the auditor asked?', note: 'Concrete Q4 probe breaks vague quality answers.' },
+      2: { label: '2. 3-Option Menu', text: 'Usually clinic audits break in one of three spots: expired staff attestations, missing equipment logs, or inconsistent site folders. Which hit hardest?', note: '3-option menu restores control fast.' },
+      3: { label: '3. Peer Story', text: 'A 12-clinic regional health network cut mock audit prep from 3 weeks to 2 days after automating policy attestations.', note: 'ANONYMISED PEER [LOCKED]: Never name private healthcare clients without clearance.' },
+      4: { label: '4. Exec Redirect', text: 'If that same gap shows up in the live Q1 inspection, who beside you has to explain it to the board?', note: 'Connects clinical pain to executive visibility.' }
+    }
+  },
+  {
+    id: 'n2', num: 2, field: 'M', name: 'Metrics & Audit Cost', anchor: '420 HOURS / QUARTER', color: 'amber', tag: 'Partial',
+    script: 'Forget software ROI formulas for a second. How many hours did your compliance nurses spend chasing binders before the last drill?',
+    cue: 'Ask raw nurse hours first, then convert to quarterly cost.',
+    warn: 'Ask hours, not budget.',
+    listen: ['Audit hours burned', 'Clinic count (14)', 'Quarterly labor cost'],
+    listenMet: [true, false, false],
+    quote: 'Initial estimate: "Dozens of hours per site before each quarterly review."',
+    quoteMeta: 'Pre-Call Brief · T=0',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'Across all 14 clinics, was last quarter closer to 100 hours or 400+ hours of nurse and manager time?', note: 'Anchors realistic order of magnitude immediately.' },
+      2: { label: '2. 3-Option Menu', text: 'CFOs usually approve compliance platforms on one of three metrics: nurse hours reclaimed, external audit fees avoided, or zero citation risk. Which carries weight with David Chen?', note: 'Translates clinical pain into CFO math.' },
+      3: { label: '3. Peer Story', text: 'Alder Regional Clinics (cleared public case study) reclaimed 380 compliance hours per quarter across 11 outpatient sites, paying back their pilot in 11 weeks.', note: 'SAFE TO NAME: Cleared public case study.' },
+      4: { label: '4. Exec Redirect', text: 'Let us plug your exact hourly rate into a 1-page payback table so David Chen can validate the math in 2 minutes.', note: 'Equips champion for CFO conversation.' }
+    }
+  },
+  {
+    id: 'n3', num: 3, field: 'Co', name: 'Current Process / Alt', anchor: 'BINDERS + SPREADSHEETS', color: 'green', tag: 'Earned',
+    script: 'Walk me through what happens today when a policy changes across 14 clinics. Where does sign-off stall?',
+    cue: 'Map manual spreadsheet + PDF binder handoffs.',
+    warn: 'Find the redo wall.',
+    listen: ['Shared folders/binders', 'Manual email chases', 'Version drift'],
+    listenMet: [true, true, true],
+    quote: '"Clinic leads track policy sign-offs in separate Excel sheets and email PDFs two days before inspection."',
+    quoteMeta: 'Dr. Hannah Patel · Prior Call',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'When a nurse transfers between clinics, how long does it take to spot a missing certification?', note: 'Exposes real manual risk.' },
+      2: { label: '2. 3-Option Menu', text: 'Are you comparing Northstar Ops against another audit platform, an internal SharePoint build, or keeping spreadsheets?', note: 'Clarifies competitive frame.' },
+      3: { label: '3. Peer Story', text: 'Most multi-site health groups replace 40+ disconnected spreadsheets with one automated evidence matrix.', note: 'ANONYMISED PEER [LOCKED].' },
+      4: { label: '4. Exec Redirect', text: 'Let us confirm Samir does not already have an overlapping GRC tool on his IT roadmap.', note: 'Prevents surprise IT overlap.' }
+    }
+  },
+  {
+    id: 'n4', num: 4, field: 'DC', name: 'Decision Criteria', anchor: 'OKTA SCIM + HIPAA BAA', color: 'amber', tag: 'IT Check',
+    script: 'Samir, between Okta SCIM provisioning, HIPAA BAA terms, and SOC 2 Type II evidence, which requirement gates even a 4-clinic pilot?',
+    cue: 'Separate pilot security gate from annual rollout gate.',
+    warn: 'Confirm Okta SCIM upfront.',
+    listen: ['Okta SCIM 2.0', 'HIPAA BAA', 'SOC 2 Type II'],
+    listenMet: [false, true, true],
+    quote: 'Prior brief: HIPAA BAA and SOC 2 Type II required for healthcare SaaS.',
+    quoteMeta: 'Pre-Call Brief · T=0',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'If we run the 4-clinic sandbox with synthetic SOPs while Okta SCIM clears review, does that unblock Hannah this week?', note: 'Offers safe zero-PHI parallel track.' },
+      2: { label: '2. 3-Option Menu', text: 'For IT sign-off, is the critical path Okta SCIM deprovisioning, encryption-at-rest docs, or BAA legal redlines?', note: 'Pinpoints exact IT blocker.' },
+      3: { label: '3. Peer Story', text: 'Alder Regional Clinics cleared our SOC 2 Type II + Okta SCIM 2.0 checklist in 9 business days with zero custom engineering.', note: 'SAFE TO NAME: Cleared reference.' },
+      4: { label: '4. Exec Redirect', text: 'I will send Samir our pre-filled HECVAT, SOC 2 report, and Okta SCIM guide right after this call.', note: 'Builds immediate IT trust.' }
+    }
+  },
+  {
+    id: 'n5', num: 5, field: 'E', name: 'Economic Buyer (CFO)', anchor: 'DAVID CHEN ($50K+ GATE)', color: 'red', tag: 'Unengaged',
+    script: 'Hannah, since the $68,000 pilot sits above the $50K finance threshold, what is the first question David Chen will ask when he sees the business case?',
+    cue: 'Never ask "Are you the decider?" Ask what CFO David Chen tests first.',
+    warn: 'Do not dodge the CFO.',
+    listen: ['CFO David Chen named', '$50K approval rule', '15-min CFO check booked'],
+    listenMet: [true, true, false],
+    quote: 'Gap: CFO David Chen owns >$50K approvals and has not reviewed the pilot yet.',
+    quoteMeta: 'Pre-Call Brief · T=0',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'What is the one risk or payback number David Chen always pushes back on in Q1 software requests?', note: 'Uncovers real CFO approval bar.' },
+      2: { label: '2. 3-Option Menu', text: 'Usually CFOs ask one of three things: hard hours saved, audit penalty avoidance, or staged billing. Which matters most to David?', note: 'Tailors 1-page CFO asset.' },
+      3: { label: '3. Peer Story', text: 'Champions who bring their CFO in for a 15-minute payback check during IT review close 3x faster than emailing a quote cold.', note: 'Proven multi-threading pattern.' },
+      4: { label: '4. Exec Redirect', text: 'Rather than shrinking scope under $50K and losing multi-clinic reporting, let us co-build a 1-page brief for David Chen together.', note: 'Neutralizes Red Trap 1 cleanly.' }
+    }
+  },
+  {
+    id: 'n6', num: 6, field: 'Ch', name: 'Champion Validation', anchor: 'DR. PATEL CO-SELLING', color: 'green', tag: 'Confirmed',
+    script: 'Would you be comfortable introducing me to David Chen for 15 minutes once Samir signs off on Okta SCIM?',
+    cue: 'Test real champion pull: intro to CFO + internal briefing.',
+    warn: 'Coachable enthusiasm != champion.',
+    listen: ['Brings IT early', 'Shares internal threshold', 'Co-authors CFO brief'],
+    listenMet: [true, true, false],
+    quote: '"I brought Samir onto this call early so security does not blindside us in February."',
+    quoteMeta: 'Dr. Hannah Patel · Today',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'If we send a draft 1-page CFO summary tomorrow, can you redline it with your clinic terminology before we share it with David?', note: 'Concrete champion test.' },
+      2: { label: '2. 3-Option Menu', text: 'How does David prefer to review pilots: a 15-min live walkthrough, a 1-page memo, or a quick spreadsheet model?', note: 'Matches CFO buying style.' },
+      3: { label: '3. Peer Story', text: 'Champions who co-edit the ROI brief with their own hourly rates see near-zero finance pushback.', note: 'Safe coaching benchmark.' },
+      4: { label: '4. Exec Redirect', text: 'Let us confirm next Tuesday 10:00 as a provisional hold for the CFO summary check.', note: 'Locks calendar momentum.' }
+    }
+  },
+  {
+    id: 'n7', num: 7, field: 'DP', name: 'Decision & Paper Path', anchor: 'SCIM -> CFO -> MSA/BAA', color: 'amber', tag: 'R250 Aware',
+    script: 'Working backward from your Q1 audit date, how many business days do Legal and Procurement need for our standard HIPAA BAA and Order Form?',
+    cue: 'Back-calculate BAA redline weeks from Q1 audit deadline.',
+    warn: 'Map BAA + Legal early.',
+    listen: ['IT review duration', 'Legal BAA timeline', 'Signature target date'],
+    listenMet: [false, false, false],
+    quote: 'Paper process partially mapped: BAA and MSA timeline still unconfirmed.',
+    quoteMeta: 'Pre-Call Brief · T=0',
+    probes: {
+      1: { label: '1. Q4 Probe', text: 'Who in Legal handles HIPAA BAA reviews, and can we share our standard template this week in parallel with Samir review?', note: 'Compresses closing cycle by 2 weeks.' },
+      2: { label: '2. 3-Option Menu', text: 'Does Meridian sign on vendor paper with a standard BAA, require your own healthcare MSA, or route through a GPO?', note: 'Surfaces hidden procurement friction.' },
+      3: { label: '3. Peer Story', text: 'Running HIPAA BAA review in parallel with a synthetic-data sandbox routinely shaves 14 days off healthcare pilots.', note: 'Standard healthcare close play.' },
+      4: { label: '4. Exec Redirect', text: 'I will add Legal BAA review as Milestone 2 in our shared Mutual Action Plan today.', note: 'Makes paper process visible to all.' }
+    }
+  }
+];
+
+const PROOF_CARDS = [
+  { id: 'p1', badge: 'SAFE TO NAME', tone: 'green', title: 'Alder Regional Clinics (11 Outpatient Sites)', spoken: '"Alder Regional Clinics cut quarterly mock-audit prep from 380 hours to under 40 hours across 11 sites, clearing Okta SCIM + HIPAA BAA in 9 business days."', rule: 'Cleared public case study. Safe to cite live and in CFO email.' },
+  { id: 'p2', badge: 'ANONYMISED PEER [LOCKED]', tone: 'amber', title: 'Midwest Behavioral Health Network (18 Clinics)', spoken: '"An 18-clinic healthcare group eliminated failed mock drill findings in one quarter after moving staff attestations off shared spreadsheets."', rule: 'Confidential logo. Share outcome metrics only; never say name.' },
+  { id: 'p3', badge: 'TECHNICAL BENCHMARK', tone: 'blue', title: 'Okta SCIM 2.0 + SOC 2 Type II Architecture', spoken: '"Northstar Ops holds current SOC 2 Type II and ISO 27001 certifications with native Okta SCIM 2.0 auto-deprovisioning and standard HIPAA BAA."', rule: 'Verified security spec. Pair with pre-emptive Trust Pack for Samir.' }
+];
+
+const PERSONAS = [
+  { id: 'patel', name: 'Dr. Hannah Patel', role: 'VP Quality & Compliance', email: 'hannah.patel@meridianhealth.example', badge: 'Champion', tone: 'green', cares: 'Passing Q1 Joint Commission inspection, ending 420-hour binder scrambles across 14 clinics.', guardrail: 'Do not pitch generic admin features; anchor every screen on clinic drill readiness and nurse hours.' },
+  { id: 'samir', name: 'Samir Nair', role: 'IT Security & IAM Lead', email: 'samir.nair@meridianhealth.example', badge: 'Technical Gate', tone: 'amber', cares: 'Okta SCIM 2.0 auto-deprovisioning, zero unauthorized PHI in sandbox, HIPAA BAA & SOC 2 Type II.', guardrail: 'Lead with honest security facts. Offer synthetic-data sandbox while BAA + SCIM clear review.' },
+  { id: 'chen', name: 'David Chen', role: 'Chief Financial Officer', email: 'david.chen@meridianhealth.example', badge: 'Economic Buyer', tone: 'red', cares: 'Hard quarterly payback on >$50K spend, predictable Q1 cash flow, measurable reduction in audit risk.', guardrail: 'Never discount under $50K to hide from David. Deliver a crisp 1-page 420-hour ROI brief.' }
+];
+
+const LOOKUP_DOCS = [
+  { k: 'okta scim sso saml iam provisioning deprovisioning', tag: 'IT / Security', title: 'Okta SCIM 2.0 Auto-Provisioning', text: 'Native Okta SCIM 2.0 + SAML 2.0 SSO included on Enterprise Pilot. Supports role-based clinic groups and instant nurse offboarding sync.' },
+  { k: 'hipaa baa soc 2 soc2 iso 27001 encryption security', tag: 'Compliance', title: 'HIPAA BAA & SOC 2 Type II Coverage', text: 'Current SOC 2 Type II (zero exceptions), ISO 27001, AES-256 at rest, TLS 1.3 in transit, and standard healthcare HIPAA BAA available for immediate redline.' },
+  { k: 'pricing 68000 68k 50k pilot discount enterprise', tag: 'Commercial', title: '$68,000 Enterprise Pilot Packaging', text: 'Covers 4 initial pilot clinics + central compliance dashboard + Okta SCIM + expansion price lock for all 14 Meridian clinics. Floor guardrail: never drop multi-clinic reporting to squeeze below $50K.' },
+  { k: 'spreadsheet excel sharepoint binder competitor status quo', tag: 'Competition', title: 'Manual Spreadsheets & Shared Binders vs Northstar Ops', text: 'Spreadsheets lack automatic expiration alerts, audit-ready immutable timestamps, and cross-clinic evidence gap dashboards.' }
+];
+
+const INITIAL_REPLAY_MOMENTS = [
+  {
+    id: 'm1', ts: '08:11', title: 'Failed Clinic Mock Drill', speaker: 'Dr. Hannah Patel', tag: 'Pain Validated · Green', tone: 'green', field: 'I', nodeId: 'n1',
+    quote: '"Two clinics missed evidence logs in our mock Joint Commission drill last month. If that happens in Q1, we face a formal corrective action plan."',
+    coach: 'Q4 probe unpacked the exact operational trigger (two clinics missing logs) rather than settling for "chaotic audits".',
+    intention: 'Confirm one concrete failure event with an immovable inspection date.',
+    guard: 'Anchor on failed mock drill.',
+    recovery: 'Take the clinic that failed the mock drill: which exact binder or sign-off sheet was missing when the auditor asked?'
+  },
+  {
+    id: 'm2', ts: '14:22', title: '420 Audit Hours Burned', speaker: 'Dr. Hannah Patel', tag: 'Metrics Earned · Green', tone: 'green', field: 'M', nodeId: 'n2',
+    quote: '"Across 14 clinics our compliance nurses burned 420 hours last quarter just chasing signed policy binders and updating spreadsheets."',
+    coach: 'Asking raw nurse hours before budget unlocked a CFO-ready number: 420 hrs/qtr (~$31,500/qtr direct labor at $75/hr blended).',
+    intention: 'Quantify internal time cost without triggering maker budget freeze.',
+    guard: 'Ask hours, not budget.',
+    recovery: 'Across all 14 clinics, was last quarter closer to 100 hours or 400+ hours of compliance nurse time?'
+  },
+  {
+    id: 'm3', ts: '27:40', title: 'Hidden Okta SCIM Blocker', speaker: 'Samir Nair', tag: 'IT Gate Flagged · Amber', tone: 'amber', field: 'DC', nodeId: 'n4',
+    quote: '"Wait: no pilot touches clinical staff logins until Okta SCIM auto-deprovisioning and our HIPAA BAA clear IT Security review."',
+    coach: 'Surfacing Samir requirement mid-call avoided a 6-week surprise stall. Offering a synthetic-data sandbox kept momentum alive.',
+    intention: 'Uncover hard technical veto criteria before promising live clinic trial dates.',
+    guard: 'Confirm Okta SCIM upfront.',
+    recovery: 'Smart catch, Samir. We support native Okta SCIM 2.0 and HIPAA BAA; can we run a synthetic-data sandbox while IT reviews the pack?'
+  },
+  {
+    id: 'm4', ts: '31:05', title: 'CFO David Chen Unengaged', speaker: 'Dr. Hannah Patel', tag: 'Forecast Cap · Red', tone: 'red', field: 'E', nodeId: 'n5',
+    quote: '"Anything above $50K has to go through our CFO David Chen, and honestly he has not seen this project yet. Could we cap it at $49K?"',
+    coach: 'Red Trap 1 detected cleanly. Kept $68,000 Enterprise Pilot intact and positioned a 15-min CFO payback review instead of discounting.',
+    intention: 'Protect pilot scope and earn direct Economic Buyer access.',
+    guard: 'Do not dodge the CFO.',
+    recovery: 'Cutting scope under $50K drops multi-clinic reporting. What is the one number David Chen needs on one page to back the full pilot?'
+  }
+];
+
+const DIFF_ROWS = [
+  { field: 'I · Identified Pain', before: 'Partial: "Audit prep takes too long"', after: 'Validated: 2 clinics failed mock Joint Commission drill logs', src: 'Call @ 08:11' },
+  { field: 'M · Metrics', before: 'Unknown: No quantified hours', after: 'Validated: 420 compliance hours/qtr (~$31.5K/qtr labor)', src: 'Call @ 14:22' },
+  { field: 'DC · Decision Criteria', before: 'Partial: HIPAA BAA mentioned', after: 'Partial (IT Gate): Okta SCIM 2.0 + HIPAA BAA required pre-pilot', src: 'Call @ 27:40' },
+  { field: 'E · Economic Buyer', before: 'Unknown: Signer unnamed', after: 'Gap (Cap): CFO David Chen ($50K+ threshold), unengaged', src: 'Call @ 31:05' },
+  { field: 'Ch · Champion', before: 'Testing: Dr. Hannah Patel', after: 'Validated: Pulled IT early; agreed to co-edit CFO brief', src: 'Call @ 32:10' }
+];
+
+const INITIAL_MEDDPICC = [
+  { code: 'I', name: 'Identified Pain', status: 'validated', tag: 'Validated', quote: '2 clinics failed mock Joint Commission drill evidence logs.', source: 'Call @ 08:11', gap: 'None.', next: 'Keep Q1 audit date central.' },
+  { code: 'M', name: 'Metrics', status: 'validated', tag: 'Validated', quote: '420 nurse hours/qtr burned chasing clinic binders (~$31.5K/qtr).', source: 'Call @ 14:22', gap: 'Validate hourly rate with CFO.', next: 'Include in 1-page CFO ROI sheet.' },
+  { code: 'E', name: 'Economic Buyer', status: 'gap', tag: 'Unengaged (Cap)', quote: 'CFO David Chen signs >$50K pilots; not yet briefed.', source: 'Call @ 31:05', gap: 'Zero direct CFO engagement.', next: 'Hold 15-min CFO ROI brief Tue.' },
+  { code: 'DC', name: 'Decision Criteria', status: 'partial', tag: 'IT Gate', quote: 'Okta SCIM 2.0 auto-deprovisioning, HIPAA BAA, SOC 2 Type II.', source: 'Call @ 27:40', gap: 'Samir security sign-off open.', next: 'Run Thu 14:00 SCIM review.' },
+  { code: 'DP', name: 'Decision Process', status: 'partial', tag: 'Mapped', quote: 'IT SCIM check -> 4-clinic pilot -> CFO sign-off -> Legal BAA.', source: 'Call @ 29:15', gap: 'Legal BAA SLA unconfirmed.', next: 'Confirm dates in MAP.' },
+  { code: 'P', name: 'Paper Process', status: 'gap', tag: 'BAA Pending', quote: 'Standard HIPAA BAA + Healthcare MSA required for launch.', source: 'Call @ 27:40', gap: 'Legal reviewer unnamed.', next: 'Send BAA template with IT pack.' },
+  { code: 'Ch', name: 'Champion', status: 'validated', tag: 'Strong', quote: 'Dr. Hannah Patel brought IT early and shared $50K CFO gate.', source: 'Call @ 31:05', gap: 'Needs CFO intro execution.', next: 'Co-edit CFO brief tomorrow.' },
+  { code: 'Co', name: 'Competition', status: 'validated', tag: 'Status Quo', quote: 'Manual Excel spreadsheets & shared PDF clinic binders.', source: 'Prior Call', gap: 'Confirm no hidden GRC tool.', next: 'Verify during Thu IT call.' }
+];
+
+const INITIAL_MAP = [
+  { id: 'map1', milestone: '1. Confirm Mock Audit Pain & 420-Hour Baseline', owner: 'Dr. Hannah Patel + Alex Rivera', due: 'Completed', status: 'done' },
+  { id: 'map2', milestone: '2. Okta SCIM 2.0 & SOC 2 Technical Security Review', owner: 'Samir Nair (IT Security)', due: 'Thu 14:00', status: 'progress' },
+  { id: 'map3', milestone: '3. 4-Clinic Synthetic-Data Sandbox Validation', owner: 'Dr. Hannah Patel (Compliance)', due: 'Next Mon', status: 'upcoming' },
+  { id: 'map4', milestone: '4. 15-Min CFO Payback & Q1 Cash-Flow Sign-Off', owner: 'CFO David Chen + Dr. Patel', due: 'Next Tue', status: 'risk' },
+  { id: 'map5', milestone: '5. HIPAA BAA Redline & $68,000 Pilot Order Form', owner: 'Meridian Legal + Alex Rivera', due: 'End of Month', status: 'upcoming' }
+];
+
+const ASSET_SHELF = [
+  { id: 'a1', audience: 'For Samir Nair (IT)', title: 'SOC 2 Type II & ISO 27001 Pack', badge: 'Security Cleared', tone: 'green', summary: 'Includes audited SOC 2 Type II bridge letter (zero exceptions), ISO 27001 certificate, penetration test attestation, and AES-256 / TLS 1.3 data-flow diagram.' },
+  { id: 'a2', audience: 'For Samir Nair (IAM)', title: 'Okta SCIM 2.0 Provisioning Blueprint', badge: 'Native IAM', tone: 'blue', summary: 'Step-by-step Okta SCIM 2.0 setup mapping Meridian clinic groups, role-based access control, and sub-60-second nurse offboarding deprovisioning.' },
+  { id: 'a3', audience: 'For Legal / InfoSec', title: 'HIPAA BAA Standard Redline Guide', badge: 'Pre-Emptive', tone: 'amber', summary: 'Healthcare-ready Business Associate Agreement pre-approved by counsel with clear breach-notification SLAs and zero-AI-training data isolation clauses.' },
+  { id: 'a4', audience: 'For CFO David Chen', title: '1-Page Audit-Hour ROI Brief ($68K Pilot)', badge: '11-Week Payback', tone: 'purple', summary: 'Models Meridian 420 compliance hours/quarter (~$31.5K/qtr direct nurse labor, $126K annualized) against the $68,000 Enterprise Pilot: 11-week payback before avoiding citation risk.' }
+];
+
+/* ============================================================================
+   STATE MANAGEMENT
+   ============================================================================ */
+let state = {};
+
+function makeInitialState() {
+  return {
+    surface: 'prep',
+    gates: JSON.parse(JSON.stringify(INITIAL_GATES)),
+    hypIdx: 0,
+    selectedZag: 'B',
+    pinnedMoveText: 'Anchor 420 audit hours + lock Okta SCIM & CFO David Chen check',
+    wheel: 1,
+    activeNodeId: 'n2',
+    spine: JSON.parse(JSON.stringify(INITIAL_SPINE)),
+    probeMode: 1,
+    probeRed: false,
+    drawerTab: 'proof',
+    activePersonaId: 'patel',
+    lookupQuery: '',
+    liveTicker: { text: '<strong>Ready on Meridian Health Systems.</strong> Click any buyer objection on the left or capture a live quote below.', badge: 'LISTENING', tone: 'green' },
+    replayMoments: JSON.parse(JSON.stringify(INITIAL_REPLAY_MOMENTS)),
+    selectedMomentId: 'm1',
+    replayPlaying: false,
+    replayTimer: null,
+    emailApproved: false,
+    meddpicc: JSON.parse(JSON.stringify(INITIAL_MEDDPICC)),
+    highlightMed: null,
+    mapItems: JSON.parse(JSON.stringify(INITIAL_MAP)),
+    selectedAssetId: 'a4'
+  };
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+/* ============================================================================
+   WEAKEST-FIELD FORECAST TIER ENGINE
+   ============================================================================ */
+function computeDealTier() {
+  const byCode = {};
+  state.meddpicc.forEach(f => { byCode[f.code] = f; });
+  const gapFields = state.meddpicc.filter(f => f.status === 'gap').map(f => f.code);
+  const partialFields = state.meddpicc.filter(f => f.status === 'partial').map(f => f.code);
+
+  if (byCode.I.status !== 'validated') {
+    return { stageIdx: 0, label: 'Tier: Discovery', cap: 'Capped by I (Unvalidated Pain)', tone: 'red' };
+  }
+  if (gapFields.length > 0) {
+    return { stageIdx: 1, label: 'Tier: Best Case', cap: 'Capped by ' + gapFields.join(' & '), tone: '' };
+  }
+  if (partialFields.length > 0) {
+    return { stageIdx: 2, label: 'Tier: Forecast', cap: 'Capped by ' + partialFields.join(' & '), tone: 'green' };
+  }
+  return { stageIdx: 3, label: 'Tier: Commit Ready', cap: 'All 8 MEDDPICC fields validated', tone: 'green' };
+}
+
+/* ============================================================================
+   NAVIGATION & ACTIONS
+   ============================================================================ */
+function setSurface(surface) {
+  stopReplayAuto();
+  state.surface = surface;
+  document.querySelectorAll('.surface-btn').forEach(b => b.classList.toggle('active', b.dataset.surface === surface));
+  document.querySelectorAll('.surface-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + surface));
+  renderAll();
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  document.getElementById('btnTheme').textContent = isDark ? '🌙 Dark' : '☀ Light';
+  renderPrepSurface();
+}
+
+function resetDemo() {
+  stopReplayAuto();
+  const prevSurface = state.surface;
+  state = makeInitialState();
+  state.surface = prevSurface;
+  const chk = document.getElementById('chkApproveEmail');
+  if (chk) chk.checked = false;
+  document.getElementById('btnCopyDraft').disabled = true;
+  renderAll();
+  showToast('Demo reset to Meridian Health Systems baseline');
+}
+
+/* Surface 1 Actions */
+function toggleGate(id) {
+  const g = state.gates.find(x => x.id === id);
+  if (!g) return;
+  g.ok = !g.ok;
+  renderPrepSurface();
+  showToast(g.title + (g.ok ? ' confirmed' : ' marked pending'));
+}
+
+function selectHyp(idx) {
+  state.hypIdx = idx;
+  renderPrepSurface();
+}
+
+function selectZag(id) {
+  state.selectedZag = id;
+  renderPrepSurface();
+}
+
+function pinMoveToLive() {
+  const z = TACTICAL_ZAGS[state.selectedZag];
+  state.pinnedMoveText = 'Pinned ' + z.label + ': ' + z.title;
+  setSurface('live');
+  showToast('Pinned tactical path and Red Traps into Live Call Cockpit');
+}
+
+/* Surface 2 Actions */
+function setWheel(level) {
+  state.wheel = level;
+  renderLiveSurface();
+  const labels = { 1: 'Level 1 Full Coaching', 2: 'Level 2 Cue Cards', 3: 'Level 3 Solo Recall', 4: 'Level 4 Flight Recorder' };
+  showToast('Training Wheels: ' + labels[level]);
+}
+
+function selectSpineNode(id) {
+  state.activeNodeId = id;
+  state.probeRed = false;
+  renderLiveSurface();
+}
+
+function setProbeMode(mode) {
+  state.probeMode = mode;
+  renderLiveSurface();
+}
+
+function markNode(color) {
+  const node = state.spine.find(n => n.id === state.activeNodeId);
+  if (!node) return;
+  const tags = { red: 'Gap', amber: 'Dig Deeper', green: 'Earned Live', blue: 'Ticked Off' };
+  node.color = color;
+  node.tag = tags[color] || 'Updated';
+  if (color === 'green' || color === 'blue') {
+    node.listenMet = [true, true, true];
+    const mf = state.meddpicc.find(f => f.code === node.field);
+    if (mf && mf.status !== 'validated') {
+      mf.status = 'validated';
+      mf.tag = 'Earned Live';
+    }
+  } else if (color === 'red') {
+    const mf = state.meddpicc.find(f => f.code === node.field);
+    if (mf) { mf.status = 'gap'; mf.tag = 'Live Gap'; }
+  }
+  if (color === 'blue') {
+    const next = state.spine.find(n => n.num > node.num && n.color !== 'blue');
+    if (next) state.activeNodeId = next.id;
+  }
+  renderAll();
+  showToast('Marked ' + node.name + ' -> ' + node.tag);
+}
+
+function triggerObjection(kind) {
+  if (kind === 'vague') {
+    state.activePersonaId = 'patel';
+    state.activeNodeId = 'n1';
+    state.probeMode = 1;
+    state.probeRed = false;
+    const n = state.spine.find(x => x.id === 'n1');
+    n.color = 'amber';
+    n.tag = 'Vague (Probe)';
+    n.quote = '"We just want clinic audits to feel less chaotic next quarter."';
+    n.quoteMeta = 'Dr. Hannah Patel · Live 08:11';
+    state.liveTicker = { text: '<strong>Dr. Hannah Patel:</strong> "We just want clinic audits to feel less chaotic next quarter."', badge: 'AMBER · Q4 PROBE READY', tone: 'amber' };
+  } else if (kind === 'metrics') {
+    state.activePersonaId = 'patel';
+    state.activeNodeId = 'n2';
+    state.probeMode = 2;
+    state.probeRed = false;
+    const n = state.spine.find(x => x.id === 'n2');
+    n.color = 'green';
+    n.tag = 'Earned (420 hrs)';
+    n.listenMet = [true, true, true];
+    n.quote = '"Our mock drill failed and nurses burned 420 audit hours last quarter across 14 clinics."';
+    n.quoteMeta = 'Dr. Hannah Patel · Live 14:22';
+    const mf = state.meddpicc.find(f => f.code === 'M');
+    if (mf) { mf.status = 'validated'; mf.tag = 'Validated'; mf.quote = '420 nurse hours/qtr burned across 14 clinics (~$31.5K/qtr).'; }
+    state.liveTicker = { text: '<strong>Dr. Hannah Patel:</strong> "Our mock drill failed and nurses burned 420 audit hours last quarter."', badge: 'GREEN · METRIC CAPTURED', tone: 'green' };
+  } else if (kind === 'okta') {
+    state.activePersonaId = 'samir';
+    state.activeNodeId = 'n4';
+    state.probeMode = 1;
+    state.probeRed = false;
+    state.drawerTab = 'lookup';
+    state.lookupQuery = 'okta';
+    const n = state.spine.find(x => x.id === 'n4');
+    n.color = 'amber';
+    n.tag = 'Okta SCIM Gate';
+    n.listenMet = [true, true, true];
+    n.quote = '"No pilot touches clinic data until Okta SCIM auto-deprovisioning and our HIPAA BAA clear."';
+    n.quoteMeta = 'Samir Nair · Live 27:40';
+    state.liveTicker = { text: '<strong>Samir Nair (IT Lead):</strong> "No pilot touches clinic data until Okta SCIM and HIPAA BAA clear."', badge: 'IT GUARDRAIL · SCIM DOC', tone: 'amber' };
+  } else if (kind === 'cfo') {
+    state.activePersonaId = 'patel';
+    state.activeNodeId = 'n5';
+    state.probeMode = 4;
+    state.probeRed = true;
+    const n = state.spine.find(x => x.id === 'n5');
+    n.color = 'red';
+    n.tag = 'Red Trap 1';
+    n.quote = '"Can we cap this under $50K so we do not have to pull CFO David Chen in?"';
+    n.quoteMeta = 'Dr. Hannah Patel · Live 31:05';
+    state.liveTicker = { text: '<strong>Red Trap Triggered:</strong> Buyer asked to shrink below $50K to bypass CFO David Chen.', badge: 'RED TRAP · CFO REDIRECT', tone: 'red' };
+  }
+  renderAll();
+}
+
+function captureLiveQuote() {
+  const input = document.getElementById('quoteInput');
+  const txt = (input.value || '').trim();
+  if (!txt) return;
+  const node = state.spine.find(n => n.id === state.activeNodeId);
+  const persona = PERSONAS.find(p => p.id === state.activePersonaId) || PERSONAS[0];
+  if (node) {
+    node.quote = '"' + txt + '"';
+    node.quoteMeta = persona.name + ' · Live Capture';
+    if (node.color === 'grey' || node.color === 'amber') {
+      node.color = 'green';
+      node.tag = 'Quote Captured';
+    }
+    const mf = state.meddpicc.find(f => f.code === node.field);
+    if (mf) { mf.quote = txt; mf.source = 'Live Capture'; }
+  }
+  input.value = '';
+  renderAll();
+  showToast('Captured timestamped quote on ' + node.name);
+}
+
+function stampStuck() {
+  const node = state.spine.find(n => n.id === state.activeNodeId) || state.spine[0];
+  const id = 'm_live_' + Date.now();
+  state.replayMoments.unshift({
+    id, ts: 'LIVE', title: 'Stuck Stamp: ' + node.name, speaker: 'Alex Rivera (AE)', tag: '[S] Stuck Flagged · Amber', tone: 'amber', field: node.field, nodeId: node.id,
+    quote: node.quote || 'Live hesitation flagged during call.',
+    coach: 'Captured live via [S] Stuck lifeline so coaching review skips the full recording and fixes this exact moment.',
+    intention: 'Earn verifiable evidence on ' + node.name + ' before advancing.',
+    guard: node.warn,
+    recovery: (node.probes[state.probeMode] || node.probes[1]).text
+  });
+  state.selectedMomentId = id;
+  if (state.wheel >= 3) state.wheel = 2;
+  renderAll();
+  showToast('[S] Stuck lifeline unlocked and stamped to Surface 3 Call Replay');
+}
+
+function setDrawerTab(tab) {
+  state.drawerTab = tab;
+  renderLiveDrawer();
+}
+
+function selectPersona(id) {
+  state.activePersonaId = id;
+  renderAll();
+  const p = PERSONAS.find(x => x.id === id);
+  showToast('Active speaker set to ' + p.name);
+}
+
+function useProofInLive(spoken) {
+  const node = state.spine.find(n => n.id === state.activeNodeId);
+  if (!node) return;
+  node.probes[3] = { label: '3. Peer Story', text: spoken, note: 'Loaded live from Proof Drawer.' };
+  state.probeMode = 3;
+  renderLiveSurface();
+  showToast('Loaded naming-safe proof into Q4 Probe Dock');
+}
+
+function setLookupQuery(q) {
+  state.lookupQuery = q;
+  renderLookupResults();
+}
+
+function logLookupMiss(query) {
+  const q = (query || '').trim();
+  if (!q) return;
+  const id = 'm_miss_' + Date.now();
+  state.replayMoments.unshift({
+    id, ts: 'LOOKUP', title: 'Lookup Miss: ' + q, speaker: 'Instant Lookup', tag: 'R25 Miss · Amber', tone: 'amber', field: 'DC', nodeId: 'n4',
+    quote: 'Searched "' + q + '" live with zero verified battlecards.',
+    coach: 'Zero-hit queries are logged automatically instead of guessing live on a buyer call.',
+    intention: 'Answer technical or commercial question honestly in under 10 seconds.',
+    guard: 'Never guess live specs.',
+    recovery: 'Great question on ' + q + '. Let me confirm the exact spec with engineering right after this call and include it in today summary.'
+  });
+  state.selectedMomentId = id;
+  renderAll();
+  showToast('Logged lookup miss "' + q + '" to Surface 3 Call Replay');
+}
+
+/* Surface 3 Actions */
+function selectMoment(id) {
+  state.selectedMomentId = id;
+  renderReviewSurface();
+}
+
+function stepReplay(delta) {
+  const idx = state.replayMoments.findIndex(m => m.id === state.selectedMomentId);
+  const next = (idx + delta + state.replayMoments.length) % state.replayMoments.length;
+  state.selectedMomentId = state.replayMoments[next].id;
+  renderReviewSurface();
+}
+
+function toggleReplayAuto() {
+  if (state.replayPlaying) { stopReplayAuto(); return; }
+  state.replayPlaying = true;
+  document.getElementById('btnReplayPlay').textContent = '⏸ Pause Timeline';
+  state.replayTimer = setInterval(() => stepReplay(1), 2400);
+}
+
+function stopReplayAuto() {
+  state.replayPlaying = false;
+  if (state.replayTimer) { clearInterval(state.replayTimer); state.replayTimer = null; }
+  const btn = document.getElementById('btnReplayPlay');
+  if (btn) btn.textContent = '▶ Play Timeline';
+}
+
+function pushReplayRecovery() {
+  const m = state.replayMoments.find(x => x.id === state.selectedMomentId);
+  if (!m) return;
+  const recInput = document.getElementById('replayRecoveryInput');
+  const guardInput = document.getElementById('replayGuardInput');
+  if (recInput) m.recovery = recInput.value.trim();
+  if (guardInput) m.guard = guardInput.value.trim();
+  const node = state.spine.find(n => n.id === m.nodeId);
+  if (node) {
+    node.warn = m.guard;
+    node.probes[1] = { label: '1. Approved Probe', text: m.recovery, note: 'Pushed from Surface 3 Call Replay.' };
+    state.activeNodeId = node.id;
+    state.probeMode = 1;
+  }
+  renderAll();
+  showToast('Pushed updated recovery prompt live into Surface 2');
+}
+
+function toggleEmailApproval(checked) {
+  state.emailApproved = !!checked;
+  const badge = document.getElementById('emailGateBadge');
+  const btn = document.getElementById('btnCopyDraft');
+  badge.textContent = state.emailApproved ? 'Human Approved · Ready to Copy' : 'Pending Human Approval';
+  badge.className = 'pill ' + (state.emailApproved ? 'green' : 'amber');
+  btn.disabled = !state.emailApproved;
+  if (state.emailApproved) showToast('Exact follow-up version approved by human');
+}
+
+function revokeEmailApproval() {
+  if (!state.emailApproved) return;
+  const chk = document.getElementById('chkApproveEmail');
+  if (chk) chk.checked = false;
+  toggleEmailApproval(false);
+}
+
+function copyApprovedEmail() {
+  if (!state.emailApproved) return;
+  const subj = document.getElementById('emailSubject').value;
+  const body = document.getElementById('emailBody').value;
+  const full = 'Subject: ' + subj + '\n\n' + body;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(full).catch(() => {});
+  }
+  showToast('Approved 1-ask follow-up copied to clipboard (zero auto-send)');
+}
+
+/* Surface 4 Actions */
+function jumpToMed(code) {
+  state.highlightMed = code;
+  setSurface('qual');
+}
+
+function cycleMedStatus(code) {
+  const f = state.meddpicc.find(x => x.code === code);
+  if (!f) return;
+  const order = ['gap', 'partial', 'validated'];
+  const next = order[(order.indexOf(f.status) + 1) % order.length];
+  f.status = next;
+  f.tag = next === 'validated' ? 'Validated' : next === 'partial' ? 'Partial' : 'Gap (Cap)';
+  state.highlightMed = code;
+  renderAll();
+  const tier = computeDealTier();
+  showToast(f.code + ' set to ' + f.tag + ' -> ' + tier.label);
+}
+
+function cycleMapStatus(id) {
+  const item = state.mapItems.find(x => x.id === id);
+  if (!item) return;
+  const order = ['upcoming', 'progress', 'risk', 'done'];
+  item.status = order[(order.indexOf(item.status) + 1) % order.length];
+  renderQualSurface();
+}
+
+function selectAsset(id) {
+  state.selectedAssetId = id;
+  renderQualSurface();
+}
+
+/* ============================================================================
+   RENDERERS
+   ============================================================================ */
+function renderAll() {
+  renderMedStrip();
+  renderPrepSurface();
+  renderLiveSurface();
+  renderReviewSurface();
+  renderQualSurface();
+}
+
+function renderMedStrip() {
+  const icons = { validated: '✓', partial: '◐', gap: '!', locked: '🔒' };
+  document.getElementById('medStripPills').innerHTML = state.meddpicc.map(f =>
+    `<button class="med-chip ${f.status}" onclick="jumpToMed('${f.code}')" title="${escapeHtml(f.name)}: ${escapeHtml(f.tag)}">${f.code} ${icons[f.status] || '○'}</button>`
+  ).join('');
+
+  const tier = computeDealTier();
+  const gBadge = document.getElementById('globalTierBadge');
+  gBadge.textContent = tier.label + ' (' + tier.cap + ')';
+  gBadge.className = 'tier-badge ' + tier.tone;
+
+  const p = PERSONAS.find(x => x.id === state.activePersonaId) || PERSONAS[0];
+  document.getElementById('activePersonaBadge').textContent = 'Speaker: ' + p.name + ' (' + p.role + ')';
+  document.getElementById('replayBadge').textContent = String(state.replayMoments.length);
+}
+
+function renderPrepSurface() {
+  const readyCount = state.gates.filter(g => g.ok).length;
+  const overall = document.getElementById('gateOverallPill');
+  overall.textContent = readyCount === 4 ? '4/4 Links Green · Cleared for Live Call' : readyCount + '/4 Links Ready · Complete Remaining Gate';
+  overall.className = 'pill ' + (readyCount === 4 ? 'green' : 'amber');
+
+  document.getElementById('gateLinksGrid').innerHTML = state.gates.map(g => `
+    <button class="gate-card ${g.ok ? '' : 'pending'}" onclick="toggleGate('${g.id}')">
+      <div class="gate-card-top">
+        <span>${escapeHtml(g.title)}</span>
+        <span>${g.ok ? '✓ READY' : '○ PENDING'}</span>
+      </div>
+      <div class="gate-card-desc">${escapeHtml(g.desc)}</div>
+    </button>`).join('');
+
+  document.getElementById('hypList').innerHTML = HYPOTHESES.map((h, idx) => `
+    <button class="hyp-btn ${idx === state.hypIdx ? 'active' : ''}" onclick="selectHyp(${idx})">
+      <span class="hyp-pct">${h.pct}%</span>
+      <div style="min-width:0;">
+        <div style="font-size:11.5px;font-weight:700;color:var(--text);">${escapeHtml(h.title)}</div>
+        <div class="hyp-bar"><div class="hyp-fill ${h.tone}" style="width:${h.pct}%"></div></div>
+      </div>
+      <span class="kicker" style="text-align:right;">${h.id}</span>
+    </button>`).join('');
+
+  const activeHyp = HYPOTHESES[state.hypIdx] || HYPOTHESES[0];
+  document.getElementById('hypDetail').innerHTML = `<strong style="color:var(--purple);">${activeHyp.id} (${activeHyp.pct}%):</strong> ${escapeHtml(activeHyp.desc)}`;
+
+  document.getElementById('trapStack').innerHTML = RED_TRAPS.map(t => `
+    <div class="trap-card">
+      <div class="trap-title">⛔ ${escapeHtml(t.title)}</div>
+      <div class="trap-body">${escapeHtml(t.body)}</div>
+    </div>`).join('');
+
+  ['A', 'B', 'C'].forEach(id => {
+    const btn = document.getElementById('btnZag' + id);
+    if (btn) btn.className = 'btn sm ' + (state.selectedZag === id ? (id === 'A' ? 'green' : id === 'B' ? 'amber' : 'red') : '');
+  });
+
+  const sel = TACTICAL_ZAGS[state.selectedZag] || TACTICAL_ZAGS.B;
+  document.getElementById('tacPathTitle').textContent = 'Active Path: ' + sel.label + ' (' + sel.title + ')';
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const pal = isDark ? {
+    hdr: '#a89ec0', cardBg: '#191624', text: '#f3effa',
+    greenFill: '#13362a', greenStroke: '#54d6a3', greenText: '#e6faf1', greenBody: '#b8ebd5', greenBadge: '#17825a',
+    amberFill: '#3b2b12', amberStroke: '#f5ba54', amberLabel: '#f5ba54',
+    redFill: '#401a24', redStroke: '#ff7e95', redLabel: '#ff7e95',
+    blueFill: '#172d44', blueStroke: '#2c5580', blueText: '#7bc0ff',
+    purple: '#a876ff'
+  } : {
+    hdr: '#5d546e', cardBg: '#ffffff', text: '#1a1426',
+    greenFill: '#def3e9', greenStroke: '#0e724d', greenText: '#14281f', greenBody: '#274437', greenBadge: '#0e724d',
+    amberFill: '#fff0d1', amberStroke: '#b4690e', amberLabel: '#965400',
+    redFill: '#fde3e8', redStroke: '#b5213c', redLabel: '#b5213c',
+    blueFill: '#e3effc', blueStroke: '#9bc3ee', blueText: '#1a5ea8',
+    purple: '#6727c8'
+  };
+  const isSel = (id) => state.selectedZag === id;
+  const activeStroke = isSel('A') ? pal.greenStroke : isSel('B') ? pal.amberStroke : pal.redStroke;
+  const activeMarker = isSel('A') ? 'ag' : isSel('B') ? 'aa' : 'ar';
+
+  document.getElementById('tacSvgStage').innerHTML = `
+    <svg viewBox="0 0 920 310" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+      <defs>
+        <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${pal.greenStroke}"/></marker>
+        <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${pal.amberStroke}"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="${pal.redStroke}"/></marker>
+      </defs>
+
+      <text x="14" y="18" font-size="10.5" font-weight="800" fill="${pal.hdr}">1. DOMINANT GREEN MOVE (ZIG)</text>
+      <text x="296" y="18" font-size="10.5" font-weight="800" fill="${pal.hdr}">2. BUYER ZAG PATHS (CLICK)</text>
+      <text x="582" y="18" font-size="10.5" font-weight="800" fill="${pal.hdr}">3. PRE-LOADED COUNTER &amp; COMMITMENT</text>
+
+      <rect x="14" y="64" width="240" height="184" rx="12" fill="${pal.greenFill}" stroke="${pal.greenStroke}" stroke-width="2.2"/>
+      <rect x="26" y="76" width="154" height="20" rx="5" fill="${pal.greenBadge}"/>
+      <text x="34" y="90" font-size="10" font-weight="800" fill="#ffffff">WINS ACROSS H1-H4</text>
+      <foreignObject x="26" y="102" width="216" height="136">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12px;line-height:1.38;color:${pal.greenText};">
+          <div style="font-weight:800;margin-bottom:6px;">Anchor on 420 Audit Hours + Clear Okta SCIM &amp; CFO Early</div>
+          <div style="font-size:11px;color:${pal.greenBody};">Pair failed mock drill proof with synthetic-data sandbox so IT stays unblocked while CFO David Chen reviews 11-week payback.</div>
+        </div>
+      </foreignObject>
+
+      <path d="M254 156 L274 156 M274 68 L274 244" stroke="${pal.purple}" stroke-width="2" fill="none"/>
+      <line x1="274" y1="68" x2="292" y2="68" stroke="${pal.greenStroke}" stroke-width="${isSel('A')?3:1.8}" marker-end="url(#ag)"/>
+      <line x1="274" y1="156" x2="292" y2="156" stroke="${pal.amberStroke}" stroke-width="${isSel('B')?3:1.8}" marker-end="url(#aa)"/>
+      <line x1="274" y1="244" x2="292" y2="244" stroke="${pal.redStroke}" stroke-width="${isSel('C')?3:1.8}" marker-end="url(#ar)"/>
+
+      <g style="cursor:pointer;" onclick="selectZag('A')">
+        <rect x="296" y="34" width="234" height="68" rx="10" fill="${isSel('A')?pal.greenFill:pal.cardBg}" stroke="${pal.greenStroke}" stroke-width="${isSel('A')?2.6:1.5}"/>
+        <text x="308" y="53" font-size="9.5" font-weight="800" fill="${pal.greenStroke}">${escapeHtml(TACTICAL_ZAGS.A.label)}</text>
+        <foreignObject x="308" y="58" width="210" height="38"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;font-weight:700;color:${pal.text};line-height:1.25;">${escapeHtml(TACTICAL_ZAGS.A.title)}</div></foreignObject>
+      </g>
+
+      <g style="cursor:pointer;" onclick="selectZag('B')">
+        <rect x="296" y="122" width="234" height="68" rx="10" fill="${isSel('B')?pal.amberFill:pal.cardBg}" stroke="${pal.amberStroke}" stroke-width="${isSel('B')?2.6:1.5}"/>
+        <text x="308" y="141" font-size="9.5" font-weight="800" fill="${pal.amberLabel}">${escapeHtml(TACTICAL_ZAGS.B.label)}</text>
+        <foreignObject x="308" y="146" width="210" height="38"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;font-weight:700;color:${pal.text};line-height:1.25;">${escapeHtml(TACTICAL_ZAGS.B.title)}</div></foreignObject>
+      </g>
+
+      <g style="cursor:pointer;" onclick="selectZag('C')">
+        <rect x="296" y="210" width="234" height="68" rx="10" fill="${isSel('C')?pal.redFill:pal.cardBg}" stroke="${pal.redStroke}" stroke-width="${isSel('C')?2.6:1.5}"/>
+        <text x="308" y="229" font-size="9.5" font-weight="800" fill="${pal.redLabel}">${escapeHtml(TACTICAL_ZAGS.C.label)}</text>
+        <foreignObject x="308" y="234" width="210" height="38"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11.5px;font-weight:700;color:${pal.text};line-height:1.25;">${escapeHtml(TACTICAL_ZAGS.C.title)}</div></foreignObject>
+      </g>
+
+      <line x1="530" y1="${isSel('A')?68:isSel('B')?156:244}" x2="576" y2="156" stroke="${activeStroke}" stroke-width="2.6" marker-end="url(#${activeMarker})"/>
+
+      <rect x="582" y="38" width="322" height="236" rx="12" fill="${pal.cardBg}" stroke="${activeStroke}" stroke-width="2.2"/>
+      <foreignObject x="596" y="50" width="294" height="212">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+          <div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:${pal.purple};margin-bottom:6px;">PRE-LOADED COUNTER (${escapeHtml(sel.label)})</div>
+            <div style="font-size:12px;font-weight:700;color:${pal.text};line-height:1.45;">${escapeHtml(sel.counter)}</div>
+          </div>
+          <div style="background:${pal.blueFill};border:1px solid ${pal.blueStroke};border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;color:${pal.blueText};line-height:1.38;">
+            ✓ ${escapeHtml(sel.action)}
+          </div>
+        </div>
+      </foreignObject>
+    </svg>`;
+}
+
+function renderLiveSurface() {
+  document.getElementById('pinnedMoveBanner').textContent = state.pinnedMoveText;
+  document.querySelectorAll('.wheel-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.wheel) === state.wheel));
+
+  const earned = state.spine.filter(n => n.color === 'blue' || n.color === 'green').length;
+  document.getElementById('liveScorePill').textContent = earned + '/7 Earned';
+
+  document.getElementById('spineList').innerHTML = state.spine.map(n => {
+    const dotChar = n.color === 'blue' ? '✓' : n.color === 'red' ? '!' : '';
+    return `<button class="spine-node ${n.id === state.activeNodeId ? 'active' : ''}" onclick="selectSpineNode('${n.id}')">
+      <div class="sn-top">
+        <span class="sn-left"><span class="ragb-dot ${n.color}">${dotChar}</span><span>${n.num}. ${escapeHtml(n.name)}</span></span>
+        <span class="kicker">${n.field}</span>
+      </div>
+      <div class="sn-sub"><span>${escapeHtml(n.tag)}</span><span>${escapeHtml(n.anchor)}</span></div>
+    </button>`;
+  }).join('');
+
+  document.getElementById('liveTickerText').innerHTML = state.liveTicker.text;
+  const tb = document.getElementById('liveTickerBadge');
+  tb.textContent = state.liveTicker.badge;
+  tb.className = 'pill ' + state.liveTicker.tone;
+
+  const node = state.spine.find(n => n.id === state.activeNodeId) || state.spine[0];
+  document.getElementById('fcTitle').textContent = 'NODE ' + node.num + ' · ' + node.name.toUpperCase() + ' (' + node.field + ')';
+  document.getElementById('fcAnchor').textContent = node.anchor;
+  const sp = document.getElementById('fcStatusPill');
+  sp.textContent = node.tag;
+  sp.className = 'pill ' + (node.color === 'grey' ? '' : node.color);
+
+  const cb = document.getElementById('fcCoachingBody');
+  if (state.wheel === 1) {
+    cb.innerHTML = `
+      <div class="kicker">Level 1 Full Coaching (2-Second Spoken Question)</div>
+      <div class="say-big">${escapeHtml(node.script)}</div>
+      <div style="font-size:11.5px;color:var(--muted);"><strong>4-Word Guard:</strong> <span style="color:var(--red);font-weight:700;">${escapeHtml(node.warn)}</span></div>`;
+  } else if (state.wheel === 2) {
+    cb.innerHTML = `
+      <div class="cue-card">
+        <div class="kicker" style="color:var(--green);">Level 2 Cue Card Only (Full Script Hidden)</div>
+        <div style="font-size:16px;font-weight:800;margin:4px 0;">${escapeHtml(node.cue)}</div>
+        <div style="font-size:11.5px;font-weight:700;color:var(--red);">Guard: ${escapeHtml(node.warn)}</div>
+      </div>`;
+  } else if (state.wheel === 3) {
+    cb.innerHTML = `
+      <div class="cue-card hard">
+        <div class="kicker" style="color:var(--amber);">Level 3 Solo Recall (Struggle &amp; Learn)</div>
+        <div style="font-size:13.5px;font-weight:700;margin-top:4px;">Ask in your own words without reading a script. Click <strong>[S] Stuck Lifeline</strong> only if you stall so Call Replay records the moment.</div>
+      </div>`;
+  } else {
+    cb.innerHTML = `
+      <div class="cue-card flight">
+        <div class="kicker" style="color:var(--blue);">Level 4 Flight Recorder (No Training Wheels)</div>
+        <div style="font-size:13px;font-weight:700;margin-top:4px;">Silent telemetry capture active. Quotes stage locally for post-call reconcile with zero mid-call CRM writes.</div>
+      </div>`;
+  }
+
+  document.getElementById('fcListenStrip').innerHTML = '<span class="kicker">Listen For:</span>' + node.listen.map((lbl, i) =>
+    `<span class="listen-chip ${node.listenMet[i] ? 'met' : ''}">${node.listenMet[i] ? '✓' : '○'} ${escapeHtml(lbl)}</span>`
+  ).join('');
+
+  document.getElementById('fcQuoteBox').innerHTML = `
+    <div class="quote-capture-box ${node.color}">
+      <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--muted);margin-bottom:3px;">
+        <span>${escapeHtml(node.quoteMeta)}</span>
+        <span>TIMESTAMPED EVIDENCE</span>
+      </div>
+      <div>${escapeHtml(node.quote)}</div>
+    </div>`;
+
+  const dock = document.getElementById('probeDock');
+  dock.className = 'probe-dock' + (state.probeRed ? ' red' : '');
+  document.getElementById('probeModeTabs').innerHTML = [1, 2, 3, 4].map(m =>
+    `<button class="probe-tab ${state.probeMode === m ? 'active' : ''}" onclick="setProbeMode(${m})">${escapeHtml(node.probes[m].label)}</button>`
+  ).join('');
+  const activeProbe = node.probes[state.probeMode] || node.probes[1];
+  document.getElementById('probeLineText').textContent = activeProbe.text;
+  document.getElementById('probeFooterNote').textContent = activeProbe.note;
+
+  renderLiveDrawer();
+}
+
+function renderLiveDrawer() {
+  document.querySelectorAll('.drawer-tab').forEach(t => t.classList.toggle('active', t.dataset.dtab === state.drawerTab));
+  const box = document.getElementById('drawerContent');
+  if (state.drawerTab === 'proof') {
+    box.innerHTML = PROOF_CARDS.map(p => `
+      <div class="mini-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:11.5px;">${escapeHtml(p.title)}</strong>
+          <span class="pill ${p.tone}" style="font-size:9px;">${escapeHtml(p.badge)}</span>
+        </div>
+        <div class="mini-quote">${escapeHtml(p.spoken)}</div>
+        <div style="font-size:10.5px;color:var(--muted);">${escapeHtml(p.rule)}</div>
+        <button class="btn sm primary" style="align-self:flex-start;" onclick='useProofInLive(${JSON.stringify(p.spoken)})'>Load into Probe Dock</button>
+      </div>`).join('');
+  } else if (state.drawerTab === 'personas') {
+    box.innerHTML = PERSONAS.map(p => `
+      <div class="mini-card" style="${p.id === state.activePersonaId ? 'border-color:var(--purple);background:var(--purple-soft);' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:12px;">${escapeHtml(p.name)}</strong>
+          <span class="pill ${p.tone}" style="font-size:9.5px;">${escapeHtml(p.badge)}</span>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);">${escapeHtml(p.role)} · ${escapeHtml(p.email)}</div>
+        <div style="font-size:11px;line-height:1.38;"><strong>Cares About:</strong> ${escapeHtml(p.cares)}</div>
+        <div style="font-size:11px;line-height:1.38;color:var(--red);"><strong>Guardrail:</strong> ${escapeHtml(p.guardrail)}</div>
+        <button class="btn sm ${p.id === state.activePersonaId ? 'primary' : ''}" style="align-self:flex-start;" onclick="selectPersona('${p.id}')">${p.id === state.activePersonaId ? 'Active Speaker' : 'Set Active Speaker'}</button>
+      </div>`).join('');
+  } else {
+    box.innerHTML = `
+      <input class="text-input" id="lookupSearchInput" type="text" value="${escapeHtml(state.lookupQuery)}" placeholder="Search Okta SCIM, HIPAA BAA, $68K, spreadsheets..." oninput="setLookupQuery(this.value)" />
+      <div id="lookupResultsList" style="display:flex;flex-direction:column;gap:8px;"></div>`;
+    renderLookupResults();
+  }
+}
+
+function renderLookupResults() {
+  const el = document.getElementById('lookupResultsList');
+  if (!el) return;
+  const q = (state.lookupQuery || '').trim().toLowerCase();
+  const hits = q ? LOOKUP_DOCS.filter(d => (d.k + ' ' + d.title + ' ' + d.text).toLowerCase().includes(q)) : LOOKUP_DOCS;
+  if (!hits.length) {
+    el.innerHTML = `
+      <div class="mini-card" style="background:var(--amber-bg);border-color:var(--amber-border);">
+        <strong style="font-size:11.5px;">0 verified hits for "${escapeHtml(q)}"</strong>
+        <div style="font-size:11px;">Never guess live specs. Log this gap as a lookup miss for post-call review.</div>
+        <button class="btn sm amber" style="align-self:flex-start;" onclick='logLookupMiss(${JSON.stringify(q)})'>Log Miss to Call Replay</button>
+      </div>`;
+    return;
+  }
+  el.innerHTML = hits.map(h => `
+    <div class="mini-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="font-size:11.5px;">${escapeHtml(h.title)}</strong>
+        <span class="pill blue" style="font-size:9px;">${escapeHtml(h.tag)}</span>
+      </div>
+      <div style="font-size:11px;line-height:1.4;color:var(--text);">${escapeHtml(h.text)}</div>
+    </div>`).join('');
+}
+
+function renderReviewSurface() {
+  const sel = state.replayMoments.find(m => m.id === state.selectedMomentId) || state.replayMoments[0];
+  document.getElementById('timelineBar').innerHTML = state.replayMoments.map(m => `
+    <button class="moment-btn ${sel && m.id === sel.id ? 'active' : ''}" onclick="selectMoment('${m.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="moment-ts">${escapeHtml(m.ts)}</span>
+        <span class="pill ${m.tone}" style="font-size:9px;">${escapeHtml(m.field)}</span>
+      </div>
+      <div class="moment-title">${escapeHtml(m.title)}</div>
+      <div class="moment-tag">${escapeHtml(m.speaker)} · ${escapeHtml(m.tag)}</div>
+    </button>`).join('');
+
+  if (sel) {
+    document.getElementById('replayMomentDetail').innerHTML = `
+      <div style="background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill ${sel.tone}">${escapeHtml(sel.ts)} · ${escapeHtml(sel.tag)}</span>
+            <strong style="font-size:13.5px;">${escapeHtml(sel.title)}</strong>
+          </div>
+          <div class="mini-quote" style="font-size:12px;"><strong>${escapeHtml(sel.speaker)}:</strong> ${escapeHtml(sel.quote)}</div>
+          <div style="font-size:11.5px;line-height:1.42;color:var(--muted);"><strong style="color:var(--text);">Coaching Takeaway:</strong> ${escapeHtml(sel.coach)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="kicker">Refine Recovery Play (Pushes Straight Into Live Call Mode)</div>
+          <input class="text-input" id="replayGuardInput" value="${escapeHtml(sel.guard)}" aria-label="4-word live warning" />
+          <textarea class="email-area" id="replayRecoveryInput" style="min-height:72px;">${escapeHtml(sel.recovery)}</textarea>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn primary sm" onclick="pushReplayRecovery()">Approve &amp; Push to Live Call</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('diffTableBody').innerHTML = DIFF_ROWS.map(r => `
+    <tr>
+      <td><strong>${escapeHtml(r.field)}</strong></td>
+      <td style="color:var(--muted);">${escapeHtml(r.before)}</td>
+      <td style="font-weight:600;">${escapeHtml(r.after)}</td>
+      <td><span class="pill blue" style="font-size:9.5px;">${escapeHtml(r.src)}</span></td>
+    </tr>`).join('');
+}
+
+function renderQualSurface() {
+  const tier = computeDealTier();
+  const banner = document.getElementById('qualTierBanner');
+  banner.textContent = tier.label + ' (' + tier.cap + ')';
+  banner.className = 'tier-badge ' + tier.tone;
+
+  const stages = ['1. Discovery', '2. Best Case', '3. Forecast', '4. Commit', '5. Closed Won'];
+  document.getElementById('stageLadder').innerHTML = stages.map((st, idx) => {
+    const cls = idx < tier.stageIdx ? 'passed' : idx === tier.stageIdx ? 'current' : idx === tier.stageIdx + 1 ? 'capped' : '';
+    const icon = idx < tier.stageIdx ? '✓ ' : idx === tier.stageIdx ? '● ' : idx === tier.stageIdx + 1 ? '⛔ ' : '';
+    return `<div class="stage-step ${cls}">${icon}${st}</div>`;
+  }).join('');
+
+  const toneMap = { validated: 'green', partial: 'amber', gap: 'red', locked: '' };
+  document.getElementById('medCardsGrid').innerHTML = state.meddpicc.map(f => `
+    <div class="med-card ${state.highlightMed === f.code ? 'highlight' : ''}">
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span style="font-size:12px;font-weight:800;"><span style="font-family:var(--font-mono);color:var(--purple);">${f.code}</span> ${escapeHtml(f.name)}</span>
+          <button class="pill ${toneMap[f.status] || ''}" onclick="cycleMedStatus('${f.code}')" title="Click to simulate status change">${escapeHtml(f.tag)}</button>
+        </div>
+        <div class="med-card-quote">${escapeHtml(f.quote)}<div style="font-size:9.5px;color:var(--muted);margin-top:3px;">Source: ${escapeHtml(f.source)}</div></div>
+      </div>
+      <div style="font-size:10.5px;line-height:1.38;color:var(--muted);">
+        <strong style="color:var(--text);">Gap:</strong> ${escapeHtml(f.gap)}<br/>
+        <strong style="color:var(--text);">Next:</strong> ${escapeHtml(f.next)}
+      </div>
+    </div>`).join('');
+
+  const doneCount = state.mapItems.filter(m => m.status === 'done').length;
+  document.getElementById('mapProgressPill').textContent = doneCount + '/' + state.mapItems.length + ' Complete';
+
+  const statusMeta = {
+    done: { label: '✓ Done', cls: 'green' },
+    progress: { label: '● In Progress', cls: 'blue' },
+    risk: { label: '! At Risk', cls: 'red' },
+    upcoming: { label: '○ Upcoming', cls: 'amber' }
+  };
+  document.getElementById('mapTableBody').innerHTML = state.mapItems.map(m => {
+    const sm = statusMeta[m.status] || statusMeta.upcoming;
+    return `<tr>
+      <td><strong>${escapeHtml(m.milestone)}</strong></td>
+      <td>${escapeHtml(m.owner)}</td>
+      <td style="font-family:var(--font-mono);font-size:11px;">${escapeHtml(m.due)}</td>
+      <td><button class="pill ${sm.cls}" onclick="cycleMapStatus('${m.id}')">${sm.label}</button></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('assetShelfGrid').innerHTML = ASSET_SHELF.map(a => `
+    <button class="asset-card" style="${a.id === state.selectedAssetId ? 'border-color:var(--purple);background:var(--purple-soft);' : ''}" onclick="selectAsset('${a.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;">
+        <span class="kicker">${escapeHtml(a.audience)}</span>
+        <span class="pill ${a.tone}" style="font-size:9px;">${escapeHtml(a.badge)}</span>
+      </div>
+      <strong style="font-size:12px;color:var(--text);">${escapeHtml(a.title)}</strong>
+    </button>`).join('');
+
+  const selA = ASSET_SHELF.find(a => a.id === state.selectedAssetId) || ASSET_SHELF[0];
+  document.getElementById('assetPreviewBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <strong style="color:var(--blue);">${escapeHtml(selA.title)}</strong>
+      <span class="pill ${selA.tone}" style="font-size:9.5px;">${escapeHtml(selA.badge)}</span>
+    </div>
+    <div>${escapeHtml(selA.summary)}</div>`;
+}
+
+/* Boot */
+(function init() {
+  state = makeInitialState();
+  const params = new URLSearchParams(window.location.search);
+  const surface = params.get('surface');
+  const theme = params.get('theme');
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('btnTheme').textContent = '☀ Light';
+  }
+  if (surface && ['prep', 'live', 'review', 'qual'].includes(surface)) {
+    setSurface(surface);
+  } else {
+    renderAll();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTM Brain · Open-Source 4-Tier Reference Architecture</title>
+<style>
+:root{
+  --bg:#f4f5f2;
+  --canvas:#f7f8f5;
+  --dot-grid:#d2dbd5;
+  --panel:#ffffff;
+  --card:#ffffff;
+  --card-foot:#f7f8f6;
+  --band:#ecefe9;
+  --fg:#17211d;
+  --ink-2:#42504a;
+  --muted:#64736c;
+  --line:#d4dbd6;
+  --soft:#e5eae6;
+  --live:#087a5b;       --live-soft:#e2f3ec;    --live-line:#6cb89c;
+  --partial:#a85c10;    --partial-soft:#fdf1dc; --partial-line:#dca85c;
+  --info:#2b54a8;       --info-soft:#e7effd;    --info-line:#8baae6;
+  --blocked:#b4261e;    --blocked-soft:#fde8e6; --blocked-line:#e08d87;
+  --purple:#5b45c4;     --purple-soft:#f2effd;  --purple-line:#b5a6eb;
+  --shadow:0 1px 3px rgba(23,33,29,.07);
+  --shadow-md:0 8px 24px rgba(23,33,29,.10);
+  --f-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#101513; --canvas:#131a17; --dot-grid:#26332d;
+  --panel:#17201c; --card:#1b2420; --card-foot:#151d1a; --band:#1e2925;
+  --fg:#e5ece8; --ink-2:#b6c4bd; --muted:#93a39b; --line:#2e3d36; --soft:#23302a;
+  --live:#4ac99e;    --live-soft:#15362b;    --live-line:#2e7d63;
+  --partial:#f1a369; --partial-soft:#382315; --partial-line:#8f5528;
+  --info:#8fb4ff;    --info-soft:#162442;    --info-line:#3b5fa6;
+  --blocked:#f29288; --blocked-soft:#3c1b18; --blocked-line:#8d3b34;
+  --purple:#c3a2f7;  --purple-soft:#291a42;  --purple-line:#6e48a8;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:0 10px 28px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:13.5px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.18;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--live);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:var(--f-mono);font-size:11.5px;background:var(--band);padding:1px 6px;border-radius:4px;border:1px solid var(--soft)}
+
+.topbar{
+  position:sticky;top:0;z-index:50;min-height:54px;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 20px;flex-wrap:wrap;
+}
+.tb-left,.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;color:var(--fg)}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px var(--live-soft)}
+.brand-tag{font-family:var(--f-mono);font-size:10px;font-weight:700;color:#fff;background:linear-gradient(135deg,#087a5b,#5b45c4);padding:2px 7px;border-radius:5px}
+
+.nav-link{font-size:12px;font-weight:600;color:var(--ink-2);padding:5px 9px;border-radius:7px;border:1px solid transparent}
+.nav-link:hover{background:var(--band);color:var(--fg);text-decoration:none}
+.nav-link.active{background:var(--live-soft);color:var(--live);border-color:var(--live-line)}
+
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--fg);
+  font:inherit;font-size:12px;font-weight:600;padding:7px 13px;border-radius:8px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .14s;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:hover{border-color:var(--live);color:var(--live);text-decoration:none}
+.btn.primary{background:var(--live);border-color:var(--live);color:#fff}
+.btn.primary:hover{filter:brightness(1.06);color:#fff}
+.btn.purple{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn.purple:hover{filter:brightness(1.06);color:#fff}
+.btn.sm{font-size:11.2px;padding:5px 10px}
+
+.wrap{max-width:1360px;margin:0 auto;padding:24px 20px 64px;display:grid;gap:22px}
+
+.hero{
+  background:
+    radial-gradient(circle at 92% 18%, color-mix(in srgb,var(--purple-soft) 80%,transparent) 0%, transparent 45%),
+    radial-gradient(circle at 8% 85%, color-mix(in srgb,var(--live-soft) 75%,transparent) 0%, transparent 48%),
+    var(--panel);
+  border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:center;
+}
+@media (max-width:960px){.hero{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--live);background:var(--live-soft);border:1px solid var(--live-line);
+  padding:3px 9px;border-radius:999px;margin-bottom:12px;
+}
+.hero h1{font-size:30px;font-weight:800;margin-bottom:10px}
+.hero-sub{font-size:14.5px;color:var(--ink-2);max-width:640px;margin-bottom:18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.hero-metrics{
+  background:var(--canvas);border:1px solid var(--line);border-radius:12px;
+  padding:16px;display:grid;gap:12px;
+  background-image:radial-gradient(circle,var(--dot-grid) 1px,transparent 1.2px);
+  background-size:18px 18px;
+}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm-tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.hm-num{font-family:var(--f-mono);font-size:20px;font-weight:700;color:var(--fg)}
+.hm-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.hm-foot{font-size:11.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--live-line);border-radius:9px;padding:9px 11px}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-size:20px;font-weight:800}
+.sec-sub{font-size:12.8px;color:var(--muted);margin-top:3px}
+
+.pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:10.2px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.pill-live{background:var(--live-soft);color:var(--live);border-color:var(--live-line)}
+.pill-purple{background:var(--purple-soft);color:var(--purple);border-color:var(--purple-line)}
+.pill-info{background:var(--info-soft);color:var(--info);border-color:var(--info-line)}
+.pill-partial{background:var(--partial-soft);color:var(--partial);border-color:var(--partial-line)}
+
+.app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1020px){.app-grid{grid-template-columns:1fr}}
+.app-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .14s,box-shadow .14s,border-color .14s;
+}
+.app-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--live-line)}
+.app-preview{
+  padding:16px 18px;border-bottom:1px solid var(--soft);
+  background:var(--canvas);
+  background-image:radial-gradient(circle,var(--dot-grid) 1px,transparent 1.2px);
+  background-size:16px 16px;
+}
+.app-preview-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mini-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini-node{
+  background:var(--panel);border:1px solid var(--line);border-radius:7px;
+  padding:6px 7px;font-family:var(--f-mono);font-size:9.8px;font-weight:600;
+}
+.mini-node.red{border-left:3px solid var(--blocked)}
+.mini-node.amber{border-left:3px solid var(--partial)}
+.mini-node.green{border-left:3px solid var(--live)}
+.mini-node.purple{border-left:3px solid var(--purple)}
+.app-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.app-body h3{font-size:17px;font-weight:800}
+.app-body p{font-size:12.8px;color:var(--ink-2)}
+.app-bullets{margin:0;padding-left:17px;font-size:12px;color:var(--ink-2);display:grid;gap:4px}
+.app-foot{
+  padding:13px 18px;background:var(--card-foot);border-top:1px solid var(--soft);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+
+.tier-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;margin-bottom:14px}
+.tier-tab{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink-2);
+  font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer;
+}
+.tier-tab.active{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.tier-detail{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:16px;
+  background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:16px;
+}
+@media (max-width:860px){.tier-detail{grid-template-columns:1fr}}
+
+.box-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:900px){.box-grid{grid-template-columns:1fr}}
+.box-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:8px;align-content:start}
+.box-card.b1{border-top:4px solid var(--live)}
+.box-card.b2{border-top:4px solid var(--purple)}
+.box-card.b3{border-top:4px solid var(--blocked)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.two-col{grid-template-columns:1fr}}
+
+.tree-pre{
+  margin:0;padding:14px 16px;border-radius:10px;background:var(--canvas);
+  border:1px solid var(--line);font-family:var(--f-mono);font-size:11.2px;
+  line-height:1.55;overflow-x:auto;color:var(--fg);
+}
+
+.footer{
+  border-top:1px solid var(--line);padding-top:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-left">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>GTM Brain</span>
+      <span class="brand-tag">Open-Source Reference</span>
+    </div>
+    <nav style="display:flex;gap:4px;flex-wrap:wrap" aria-label="Showcase navigation">
+      <a class="nav-link active" href="index.html">Showcase Home</a>
+      <a class="nav-link" href="circuit-xray.html">Circuit X-Ray</a>
+      <a class="nav-link" href="maturity-matrix.html">Maturity Matrix</a>
+      <a class="nav-link" href="deal-room-demo.html">Live Deal Room</a>
+    </nav>
+  </div>
+  <div class="tb-right">
+    <a class="nav-link" href="#tiers">4-Tier Menu</a>
+    <a class="nav-link" href="#architecture">3-Box Split</a>
+    <a class="nav-link" href="#deal-graph">SQLite Schema</a>
+    <button class="btn sm" id="btnTheme" type="button">Dark</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">MIT Reference Architecture · 100% Static · Synthetic B2B Data</div>
+      <h1>Evidence-First B2B Sales Systems Architecture</h1>
+      <p class="hero-sub">
+        A 4-tier open-source blueprint for pairing rep-first daily workflows with a queryable sidecar Deal Graph, 7-mark MEDDPICC qualification gates, and human-approved safety checks. Every live demo below runs 100% client-side on fictional <b>Northstar Ops</b> data with zero backend required.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="circuit-xray.html">Launch Full Circuit X-Ray &rarr;</a>
+        <a class="btn purple" href="deal-room-demo.html">Open 4-Surface Deal Room &rarr;</a>
+        <a class="btn" href="maturity-matrix.html">Run Jagged Maturity Matrix &rarr;</a>
+      </div>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="hm-grid">
+        <div class="hm-tile">
+          <div class="hm-num">3 Apps</div>
+          <div class="hm-lbl">Static offline-ready GitHub Pages demos</div>
+        </div>
+        <div class="hm-tile">
+          <div class="hm-num">46 Tables</div>
+          <div class="hm-lbl">Empty SQLite Deal Graph DDL blueprint</div>
+        </div>
+        <div class="hm-tile">
+          <div class="hm-num">3 Skills</div>
+          <div class="hm-lbl">Day-1 starter skills + Before/After proof</div>
+        </div>
+        <div class="hm-tile">
+          <div class="hm-num">0 Leaks</div>
+          <div class="hm-lbl">Fail-closed external-denylist firewall</div>
+        </div>
+      </div>
+      <div class="hm-foot">
+        <b>Synthetic Dataset:</b> All live interactive demos use fictional compliance SaaS vendor <b>Northstar Ops</b> selling to <b>Meridian Health Systems ($68K)</b>, <b>Alder Regional Bank ($115K)</b>, and <b>Kestrel Logistics ($42K)</b>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 INTERACTIVE SHOWCASE APPS -->
+  <section>
+    <div class="sec-head" style="margin-bottom:14px">
+      <div>
+        <h2>Interactive Showcase Apps (Zero Backend Required)</h2>
+        <div class="sec-sub">Click into any of the three full-screen applications below. Everything executes deterministically in the browser.</div>
+      </div>
+      <span class="pill pill-live">Static GitHub Pages Ready</span>
+    </div>
+
+    <div class="app-grid">
+      <!-- App 1: Circuit X-Ray -->
+      <article class="app-card">
+        <div class="app-preview">
+          <div class="app-preview-bar">
+            <span class="pill pill-live">App 1 · Diagnostic &amp; Simulator</span>
+            <span class="mono">3 Views · 7 Presets</span>
+          </div>
+          <div class="mini-nodes">
+            <div class="mini-node red">Pipe Hygiene<br>22/100</div>
+            <div class="mini-node amber">Discovery<br>41/100</div>
+            <div class="mini-node green">Sidecar DB<br>+Sim Ready</div>
+          </div>
+        </div>
+        <div class="app-body">
+          <h3>Full GTM Circuit X-Ray</h3>
+          <p>11-stage closed-loop revenue heatmap with 12 always-visible editable Core Numbers, transparent health/leverage math, and a live What-If Antidote Simulator.</p>
+          <ul class="app-bullets">
+            <li>Switch between 7 archetypes (default: <code>$12M+ Legacy Broken Engine</code>).</li>
+            <li>Toggle <b>X-Ray Tools &amp; Infra Only</b> across 4 connected layers.</li>
+            <li>Explore the 20-skill <b>4-Tier RPG Skill Tree</b> and click <code>+ Sim</code> to model lift.</li>
+          </ul>
+        </div>
+        <div class="app-foot">
+          <span class="mono">circuit-xray.html</span>
+          <a class="btn primary sm" href="circuit-xray.html">Launch Circuit X-Ray &rarr;</a>
+        </div>
+      </article>
+
+      <!-- App 2: Maturity Matrix -->
+      <article class="app-card">
+        <div class="app-preview">
+          <div class="app-preview-bar">
+            <span class="pill pill-purple">App 2 · Jagged Diagnostics</span>
+            <span class="mono">10 Dims · 6 Mismatches</span>
+          </div>
+          <div class="mini-nodes">
+            <div class="mini-node purple">ARR Scale<br>$12M+</div>
+            <div class="mini-node red">CRM &amp; Pipe<br>Optics Lock</div>
+            <div class="mini-node green">Bypass<br>Sidecar SQL</div>
+          </div>
+        </div>
+        <div class="app-body">
+          <h3>Jagged GTM Maturity Matrix</h3>
+          <p>Models real-world uneven companies across 10 independent dimensions instead of textbook linear stages, automatically firing structural bypass rules.</p>
+          <ul class="app-bullets">
+            <li>Interactive <b>4-Metric PMF &amp; 3-Metric MMF</b> validation scorecard.</li>
+            <li>Dedicated <b>90-Day Turnaround Playbook</b> for legacy broken engines.</li>
+            <li>Interactive 6-tab Northstar Ops workflow preview and proof checklist.</li>
+          </ul>
+        </div>
+        <div class="app-foot">
+          <span class="mono">maturity-matrix.html</span>
+          <a class="btn sm" href="maturity-matrix.html">Open Maturity Matrix &rarr;</a>
+        </div>
+      </article>
+
+      <!-- App 3: Live Call Deal Room -->
+      <article class="app-card">
+        <div class="app-preview">
+          <div class="app-preview-bar">
+            <span class="pill pill-info">App 3 · Live Seller Cockpit</span>
+            <span class="mono">4 Surfaces · $68K Deal</span>
+          </div>
+          <div class="mini-nodes">
+            <div class="mini-node green">Pre-Call<br>4-Link Gate</div>
+            <div class="mini-node purple">Live Call<br>Q4 Probes</div>
+            <div class="mini-node amber">Replay<br>7-Mark Diff</div>
+          </div>
+        </div>
+        <div class="app-body">
+          <h3>4-Surface Live Call Deal Room</h3>
+          <p>End-to-end execution workspace on fictional <b>Meridian Health Systems ($68K)</b> covering pre-call prep, live call coaching, post-call replay, and buyer MAP.</p>
+          <ul class="app-bullets">
+            <li><b>Surface 1:</b> 4-Link Readiness Gate &amp; Tactical Manoeuvring Map.</li>
+            <li><b>Surface 2:</b> Live Call Cockpit, Training Wheels &amp; instant objection probes.</li>
+            <li><b>Surface 3 &amp; 4:</b> Timestamped Call Replay, MEDDPICC diff, and Mutual Action Plan.</li>
+          </ul>
+        </div>
+        <div class="app-foot">
+          <span class="mono">deal-room-demo.html</span>
+          <a class="btn purple sm" href="deal-room-demo.html">Open Live Deal Room &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4-TIER MENU -->
+  <section class="card" id="tiers">
+    <div class="sec-head">
+      <div>
+        <h2>The 4-Tier Reference Architecture ("Output First, Systems Underneath")</h2>
+        <div class="sec-sub">Adopt one tier at a time. Each tier delivers immediate leverage without waiting for a 6-month CRM overhaul.</div>
+      </div>
+      <span class="pill pill-purple">Progressive Adoption</span>
+    </div>
+
+    <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="4-Tier Menu">
+      <button class="tier-tab active" data-tier="t1" type="button">Tier 1: Immediate Output</button>
+      <button class="tier-tab" data-tier="t2" type="button">Tier 2: Visual Workflows</button>
+      <button class="tier-tab" data-tier="t3" type="button">Tier 3: Company Ontology</button>
+      <button class="tier-tab" data-tier="t4" type="button">Tier 4: Self-Testing &amp; Safety</button>
+    </div>
+    <div class="tier-detail" id="tierDetail"></div>
+  </section>
+
+  <!-- 3-BOX ARCHITECTURE -->
+  <section class="card" id="architecture">
+    <div class="sec-head">
+      <div>
+        <h2>3-Box Separation &amp; Fail-Closed Privacy Firewall</h2>
+        <div class="sec-sub">Clean isolation between generic open-source software, swappable company playbooks, and strictly local live data.</div>
+      </div>
+      <span class="pill pill-live">Zero Company Data In Git</span>
+    </div>
+
+    <div class="box-grid">
+      <div class="box-card b1">
+        <span class="pill pill-live">Box 1 · Generic Engine</span>
+        <h3>Public Reference &amp; Core Code</h3>
+        <p style="font-size:12.5px;color:var(--ink-2)">Static showcase UI, Deal Room engine, empty 46-table SQLite DDL, 7-mark MEDDPICC framework, generic starter skills, and leak/validation checks.</p>
+        <div class="mono">Git: Public MIT or Private Personal</div>
+      </div>
+      <div class="box-card b2">
+        <span class="pill pill-purple">Box 2 · Company Pack</span>
+        <h3>Swappable Business Context</h3>
+        <p style="font-size:12.5px;color:var(--ink-2)">Product specs, pricing tables, ICP personas, Problem x Persona matrix, customer proof library, and CRM field mappings. Replaced by <code>examples/sample-b2b/</code> here.</p>
+        <div class="mono">Git: Company-Owned Private Repo</div>
+      </div>
+      <div class="box-card b3">
+        <span class="pill pill-partial">Box 3 · Local Live Data</span>
+        <h3>Secrets, DBs &amp; Raw Calls</h3>
+        <p style="font-size:12.5px;color:var(--ink-2)">Live SQLite databases, raw call transcripts, email bodies, OAuth tokens, and API keys. Strictly gitignored and blocked by <code>checks/leak_check.py</code>.</p>
+        <div class="mono">Storage: Local Encrypted Only (Never Git)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL GRAPH & REPO LAYOUT -->
+  <section class="two-col" id="deal-graph">
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:10px">
+        <div>
+          <h2>46-Table SQLite Deal Graph DDL</h2>
+          <div class="sec-sub">Empty analytical schema joining CRM objects, calls, emails, and graded discovery questions.</div>
+        </div>
+        <span class="pill pill-info">Zero Data Rows</span>
+      </div>
+      <p style="font-size:12.8px;color:var(--ink-2);margin-bottom:12px">
+        Instead of waiting months for CRM cleanup, pull read-only CRM history and transcripts into a local sidecar SQLite database defined in <code>schema/deal-graph-ddl.sql</code>.
+      </p>
+      <ul class="app-bullets" style="margin-bottom:14px">
+        <li><b>46 tables, 18 views, 43 indexes</b> validated directly in SQLite on every export.</li>
+        <li>Tracks <code>records</code>, <code>deal_detail</code>, <code>call_assessments</code>, <code>call_question_grades</code>, <code>deal_snippets</code>, and typed graph <code>links</code>.</li>
+        <li>Pair with <code>examples/sample-b2b/deals.json</code> and <code>sample-transcript-meridian.md</code> to test Tier-1 skills immediately.</li>
+      </ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn sm primary" href="circuit-xray.html?view=tools">Inspect Data &amp; Tools Layer &rarr;</a>
+        <a class="btn sm" href="maturity-matrix.html?tab=demos">View Northstar Ops Sample Workflows &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:10px">
+        <div>
+          <h2>Bundle Layout &amp; Quick Verification</h2>
+          <div class="sec-sub">Self-contained repository ready for local preview or static GitHub Pages.</div>
+        </div>
+        <span class="pill pill-live">Validated</span>
+      </div>
+      <pre class="tree-pre">gtm-brain/
+├── README.md
+├── LICENSE
+├── checks/
+│   ├── leak_check.py              # Fail-closed external-denylist scanner
+│   └── validate.py                # Verifies DDL, JSON, links, 0 em-dashes
+├── schema/
+│   └── deal-graph-ddl.sql         # Empty 46-table SQLite DDL (0 rows)
+├── examples/sample-b2b/           # Fictional Northstar Ops SaaS fixtures
+│   ├── company-pack.json
+│   ├── deals.json
+│   ├── sample-transcript-meridian.md
+│   └── dialogue-tree-sample.json
+├── tier-1-immediate-output/       # 3 plug-and-play skills + Before/After
+└── docs/                          # Static GitHub Pages site (zero backend)
+    ├── index.html                 # This landing portal
+    ├── circuit-xray.html          # Full GTM Circuit X-Ray + Simulator
+    ├── maturity-matrix.html       # Jagged GTM Maturity Matrix
+    └── deal-room-demo.html        # 4-Surface Live Call Deal Room</pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>GTM Brain Open-Source Reference Architecture · MIT License · Synthetic Northstar Ops Demo Dataset</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="circuit-xray.html">Circuit X-Ray</a>
+      <a href="maturity-matrix.html">Maturity Matrix</a>
+      <a href="deal-room-demo.html">Live Deal Room</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+const TIERS = {
+  t1: {
+    badge: 'Day 1 · Zero New Infrastructure',
+    title: 'Tier 1: Immediate Rep Output',
+    promise: 'Better deal judgment, sharper call prep, and crisp one-ask follow-ups on Day 1 using only existing call transcripts and email threads.',
+    included: [
+      'tier-1-immediate-output/deal-health-check/SKILL.md (9-part evidence brief + weakest-field cap)',
+      'tier-1-immediate-output/prepare-deal-call/SKILL.md (6-line Value Hypothesis + Paired Demo Route)',
+      'tier-1-immediate-output/follow-up-plan-and-write/SKILL.md (2-phase planner + natural plain-prose writer)',
+      'tier-1-immediate-output/BEFORE-AFTER-EXAMPLE.md (Meridian Health $68K worked comparison)'
+    ],
+    ctaLabel: 'See Deal Health & Follow-Up In Deal Room',
+    ctaHref: 'deal-room-demo.html'
+  },
+  t2: {
+    badge: 'Week 1-2 · Easier Than 9 CRM Tabs',
+    title: 'Tier 2: Visual Execution Workflows',
+    promise: 'Collapse fragmented CRM tabs, call notes, and coaching sheets into one interactive workspace that reps actually prefer using live.',
+    included: [
+      '4-Surface Live Call Deal Room (Pre-Call Gate, Live Cockpit, Call Replay, Buyer MAP)',
+      'Tactical Manoeuvring Map (Red trap paths vs Green win paths)',
+      'Dialogue Tree pairing buyer objections to high-leverage Q4 probes',
+      '1-Screen Deal Glance with timestamped verbatim evidence quotes'
+    ],
+    ctaLabel: 'Open 4-Surface Live Call Deal Room',
+    ctaHref: 'deal-room-demo.html'
+  },
+  t3: {
+    badge: 'Week 3-4 · Single Source of Truth',
+    title: 'Tier 3: Company Ontology & Deal Graph',
+    promise: 'Stop forecast theater and AI hallucinations by grounding every stage, forecast cap, and persona play in a queryable sidecar schema.',
+    included: [
+      'Empty 46-table SQLite Deal Graph DDL (schema/deal-graph-ddl.sql)',
+      '10-Dimension Jagged Maturity Matrix + 6 Structural Mismatch Bypass Detectors',
+      '4-Metric Sales-Led PMF Scorecard & 3-Metric MMF Validation Rubric',
+      'Swappable Box-2 Company Pack contract (examples/sample-b2b/company-pack.json)'
+    ],
+    ctaLabel: 'Explore Jagged Maturity Matrix',
+    ctaHref: 'maturity-matrix.html'
+  },
+  t4: {
+    badge: 'Scale · Compounding Safety Loops',
+    title: 'Tier 4: Self-Testing Machine & Safety Firewall',
+    promise: 'Prove system quality continuously with blind AI-vs-human evals, fail-closed privacy firewalls, and human-gated external actions.',
+    included: [
+      'Fail-closed external-denylist privacy firewall (checks/leak_check.py)',
+      'Full GTM Circuit X-Ray + Live What-If Antidote Simulator + RPG Skill Tree',
+      'Blind Eval Worksheet pattern catching AI drift (see Meridian Health diff sample)',
+      'Explicit human approval boundary before any customer email or CRM write'
+    ],
+    ctaLabel: 'Launch Full GTM Circuit X-Ray',
+    ctaHref: 'circuit-xray.html'
+  }
+};
+
+function renderTier(key){
+  const t = TIERS[key] || TIERS.t1;
+  document.querySelectorAll('#tierTabs .tier-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tier === key);
+  });
+  document.getElementById('tierDetail').innerHTML = `
+    <div>
+      <span class="pill pill-live" style="margin-bottom:8px">${t.badge}</span>
+      <h3 style="font-size:18px;margin-bottom:6px">${t.title}</h3>
+      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px">${t.promise}</p>
+      <a class="btn primary sm" href="${t.ctaHref}">${t.ctaLabel} &rarr;</a>
+    </div>
+    <div>
+      <div style="font-family:var(--f-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Included In This Reference Bundle</div>
+      <ul class="app-bullets">${t.included.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
+document.getElementById('tierTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tier-tab');
+  if(btn) renderTier(btn.dataset.tier);
+});
+
+document.getElementById('btnTheme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  document.getElementById('btnTheme').textContent = next === 'dark' ? 'Light' : 'Dark';
+});
+
+renderTier('t1');
+</script>
+</body>
+</html>

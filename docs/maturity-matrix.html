@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTM Brain · Jagged GTM Maturity Matrix & Public Showcase Studio</title>
+<style>
+:root{
+  --bg:#f4f5f2;
+  --panel:#ffffff;
+  --card:#ffffff;
+  --band:#ecefe9;
+  --fg:#17211d;
+  --ink-2:#42504a;
+  --muted:#64736c;
+  --line:#d4dbd6;
+  --soft:#e5eae6;
+  --live:#087a5b;       --live-soft:#e2f3ec;    --live-line:#6cb89c;
+  --partial:#a85c10;    --partial-soft:#fdf1dc; --partial-line:#dca85c;
+  --info:#2b54a8;       --info-soft:#e7effd;    --info-line:#8baae6;
+  --blocked:#b4261e;    --blocked-soft:#fde8e6; --blocked-line:#e08d87;
+  --purple:#5b45c4;     --purple-soft:#f2effd;  --purple-line:#b5a6eb;
+  --shadow:0 1px 3px rgba(23,33,29,.07);
+  --shadow-md:0 6px 20px rgba(23,33,29,.09);
+  --f-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#101513; --panel:#17201c; --card:#1b2420; --band:#1e2925;
+  --fg:#e5ece8; --ink-2:#b6c4bd; --muted:#93a39b; --line:#2e3d36; --soft:#23302a;
+  --live:#4ac99e;    --live-soft:#15362b;    --live-line:#2e7d63;
+  --partial:#f1a369; --partial-soft:#382315; --partial-line:#8f5528;
+  --info:#8fb4ff;    --info-soft:#162442;    --info-line:#3b5fa6;
+  --blocked:#f29288; --blocked-soft:#3c1b18; --blocked-line:#8d3b34;
+  --purple:#c3a2f7;  --purple-soft:#291a42;  --purple-line:#6e48a8;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:0 8px 24px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:13px;line-height:1.48}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--info);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:var(--f-mono);font-size:11px;background:var(--band);padding:1px 5px;border-radius:4px}
+
+.topbar{
+  position:sticky;top:0;z-index:50;min-height:50px;
+  background:color-mix(in srgb,var(--panel) 95%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;flex-wrap:wrap;
+}
+.tb-left,.tb-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:7px;font-family:var(--f-display);font-weight:700;font-size:13.5px;white-space:nowrap}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px var(--live-soft)}
+.brand-badge{font-family:var(--f-mono);font-size:9.8px;font-weight:600;color:#fff;background:linear-gradient(135deg,#087a5b,#5b45c4);padding:2px 6px;border-radius:5px}
+
+.tabs{display:inline-flex;background:var(--band);padding:3px;border-radius:8px;border:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.tab-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.2px;font-weight:600;padding:5px 8px;border-radius:6px;cursor:pointer;transition:.12s;white-space:nowrap}
+.tab-btn:hover{color:var(--fg)}
+.tab-btn.active{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:11px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.12s}
+.btn:hover{border-color:var(--live);color:var(--live)}
+.btn.primary{background:var(--live);color:#fff;border-color:var(--live)}
+.btn.primary:hover{filter:brightness(1.06);color:#fff}
+.q-link{font-size:11px;font-weight:600;color:var(--ink-2);padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel);white-space:nowrap}
+.q-link:hover{border-color:var(--live);color:var(--live);text-decoration:none}
+
+.prov-strip{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:11.2px;color:var(--ink-2);
+}
+.prov-metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prov-item strong{font-family:var(--f-mono);color:var(--fg);font-weight:600}
+
+.pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:10.2px;font-weight:600;padding:2px 7px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.pill-now,.pill-live{background:var(--live-soft);color:var(--live);border-color:var(--live-line)}
+.pill-prereq,.pill-info{background:var(--info-soft);color:var(--info);border-color:var(--info-line)}
+.pill-next,.pill-partial{background:var(--partial-soft);color:var(--partial);border-color:var(--partial-line)}
+.pill-trap,.pill-blocked{background:var(--blocked-soft);color:var(--blocked);border-color:var(--blocked-line)}
+.pill-purple{background:var(--purple-soft);color:var(--purple);border-color:var(--purple-line)}
+
+.view{display:none;padding:16px;max-width:1620px;margin:0 auto}
+.view.active{display:block}
+
+.hero-banner{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--live-soft) 70%,var(--panel)),color-mix(in srgb,var(--purple-soft) 60%,var(--panel)));
+  border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px;
+  display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:center;
+}
+.hero-tag{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--purple);font-weight:600;margin-bottom:4px}
+.hero-sub{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.hero-box{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:12px}
+
+.presets-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.presets-label{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+.preset-chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;
+  padding:5px 9px;font-size:11.3px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.12s;
+}
+.preset-chip.jagged{border-color:var(--partial-line);background:color-mix(in srgb,var(--partial-soft) 45%,var(--panel))}
+.preset-chip:hover,.preset-chip.active{border-color:var(--live);background:var(--live-soft);color:var(--fg)}
+.preset-chip.jagged.active{border-color:var(--blocked);background:var(--blocked-soft)}
+.preset-chip .ptag{font-family:var(--f-mono);font-size:9.6px;color:var(--live);background:var(--panel);border:1px solid var(--live-line);padding:1px 5px;border-radius:4px}
+.preset-chip.jagged .ptag{color:var(--partial);border-color:var(--partial-line)}
+
+.diag-grid{display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:start;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-title{font-size:14px;font-weight:700}
+.dim-group{margin-bottom:9px;padding-bottom:7px;border-bottom:1px dashed var(--soft)}
+.dim-group:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.dim-label{font-size:11.3px;font-weight:700;color:var(--ink-2);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.opt-row{display:flex;flex-wrap:wrap;gap:4px}
+.opt-btn{
+  border:1px solid var(--line);background:var(--band);color:var(--ink-2);font:inherit;font-size:10.8px;font-weight:500;
+  padding:3px 7px;border-radius:6px;cursor:pointer;transition:.1s;
+}
+.opt-btn:hover{border-color:var(--live);color:var(--fg)}
+.opt-btn.active{background:var(--live);color:#fff;border-color:var(--live);font-weight:600}
+.opt-btn.active.warn{background:var(--blocked);border-color:var(--blocked)}
+
+/* JAGGED RADAR BARS */
+.jagged-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:12px}
+.jagged-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px}
+.j-row{display:grid;grid-template-columns:112px 1fr 125px;gap:8px;align-items:center;font-size:11px}
+.j-lbl{font-weight:600;color:var(--ink-2);white-space:nowrap}
+.j-val{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-wrap{height:8px;background:var(--panel);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:99px;transition:width .2s}
+
+/* MISMATCH ALERTS */
+.mm-wrap{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:12px}
+.mm-card{
+  background:color-mix(in srgb,var(--blocked-soft) 55%,var(--panel));
+  border:1px solid var(--blocked-line);border-left:4px solid var(--blocked);
+  border-radius:9px;padding:10px 12px;font-size:12px;
+}
+.mm-card.clean{
+  background:var(--live-soft);border-color:var(--live-line);border-left-color:var(--live);
+}
+.mm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.mm-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+.rx-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:11px;border-bottom:1px solid var(--soft);margin-bottom:12px;
+}
+.rx-stage{font-size:17.5px;font-weight:700}
+.rx-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rx-callouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.callout{border-radius:9px;padding:10px 12px;border:1px solid var(--line);font-size:12px}
+.callout.move{background:var(--live-soft);border-color:var(--live-line)}
+.callout.trap{background:var(--blocked-soft);border-color:var(--blocked-line)}
+.callout-lbl{font-family:var(--f-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+
+.pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:6px}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.p-name{font-family:var(--f-display);font-size:12.5px;font-weight:700}
+.p-hl{font-weight:600;font-size:12px;color:var(--fg)}
+.p-desc{font-size:11.5px;color:var(--ink-2)}
+.p-foot{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.p-foot b{color:var(--fg)}
+
+/* HEATMAP TABLE */
+.matrix-wrap{overflow-x:auto}
+table.hm{width:100%;border-collapse:separate;border-spacing:6px;min-width:960px}
+table.hm th{font-family:var(--f-display);font-size:12px;text-align:left;padding:8px 10px;background:var(--band);border-radius:8px;color:var(--fg)}
+table.hm th.active-col{background:var(--live-soft);border:1px solid var(--live-line);color:var(--live)}
+table.hm td.row-hdr{font-family:var(--f-display);font-weight:700;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;width:165px;vertical-align:top}
+table.hm td.cell{
+  border-radius:8px;padding:9px 10px;cursor:pointer;vertical-align:top;transition:.12s;border:1px solid transparent;
+}
+table.hm td.cell:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+table.hm td.cell.sel{outline:2px solid var(--fg);outline-offset:1px}
+table.hm td.c-now{background:var(--live-soft);border-color:var(--live-line)}
+table.hm td.c-prereq{background:var(--info-soft);border-color:var(--info-line)}
+table.hm td.c-next{background:var(--partial-soft);border-color:var(--partial-line)}
+table.hm td.c-trap{background:var(--blocked-soft);border-color:var(--blocked-line)}
+.cell-title{font-weight:700;font-size:11.5px;color:var(--fg);margin-top:4px}
+.cell-sub{font-size:10.8px;color:var(--ink-2);margin-top:2px}
+.drawer{margin-top:12px;background:var(--band);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filter-bar input,.filter-bar select{
+  border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:12px;
+  padding:6px 10px;border-radius:7px;
+}
+table.data{width:100%;border-collapse:collapse;font-size:12px}
+table.data th{text-align:left;padding:8px 10px;background:var(--band);border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+table.data td{padding:8px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+table.data tr:hover td{background:color-mix(in srgb,var(--band) 55%,transparent)}
+
+.box-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.box-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--live);border-radius:10px;padding:12px 14px}
+.box-card.b2{border-top-color:var(--purple)}
+.box-card.b3{border-top-color:var(--blocked)}
+pre.tree{background:var(--band);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--f-mono);font-size:11px;line-height:1.5;overflow-x:auto;margin:0;color:var(--fg)}
+
+.demo-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.demo-pill{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer}
+.demo-pill.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.quote-box{background:var(--band);border-left:3px solid var(--live);padding:8px 10px;border-radius:0 7px 7px 0;font-size:11.5px;color:var(--ink-2)}
+.check-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--soft);font-size:12px}
+.check-item input{margin-top:2px;accent-color:var(--live)}
+
+/* PHASE CARDS FOR TURNAROUND */
+.phase-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--live);border-radius:11px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.phase-card.p1{border-left-color:var(--info)}
+.phase-card.p2{border-left-color:var(--purple)}
+.phase-card.p3{border-left-color:var(--partial)}
+.move-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.move-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px}
+
+.toast{position:fixed;bottom:18px;right:18px;background:var(--fg);color:var(--panel);padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transition:.18s;z-index:200}
+.toast.show{opacity:1}
+
+@media (max-width:1180px){
+  .diag-grid,.hero-banner,.two-col,.three-col,.box-flow,.pillars-grid,.rx-callouts,.drawer,.jagged-grid,.move-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-left">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>GTM Brain</span>
+      <span class="brand-badge">Maturity &amp; Showcase</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Maturity Matrix views">
+      <button class="tab-btn active" data-tab="matrix" role="tab" aria-selected="true">1. Jagged Matrix</button>
+      <button class="tab-btn" data-tab="turnaround" role="tab" aria-selected="false">2. $12M+ Turnaround &amp; PMF</button>
+      <button class="tab-btn" data-tab="pillars" role="tab" aria-selected="false">3. 6-Pillar Stack</button>
+      <button class="tab-btn" data-tab="github" role="tab" aria-selected="false">4. Public GitHub Plan</button>
+      <button class="tab-btn" data-tab="demos" role="tab" aria-selected="false">5. Dummy Demos</button>
+      <button class="tab-btn" data-tab="proof" role="tab" aria-selected="false">6. Proof Pack</button>
+    </nav>
+  </div>
+  <div class="tb-right">
+    <a class="q-link" href="index.html">&larr; Back to Showcase Home</a>
+    <a class="q-link" href="circuit-xray.html">Circuit X-Ray</a>
+    <a class="q-link" href="deal-room-demo.html">Live Deal Room</a>
+    <button class="btn" id="btnTheme" type="button">Dark</button>
+  </div>
+</header>
+
+<div class="prov-strip" id="provStrip"></div>
+
+<!-- TAB 1: JAGGED GTM MATURITY MATRIX -->
+<section class="view active" id="tab-matrix">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Real-World Jagged Maturity · Anti-Pattern &amp; Bypass Engine</div>
+      <h1 style="font-size:20px">GTM Maturity Matrix: Diagnose Jagged Companies (Not Textbook Stages)</h1>
+      <p class="hero-sub">Real companies rarely sit neatly in one stage. A $12M+ org can have rich Gong transcripts, broken CRM hygiene, no MMF, lip-service MEDDPICC, optics-locked pipeline, and a brand-new 3 AE / 4 SDR pod. Set all 10 independent dimensions below to trigger exact mismatch overrides.</p>
+    </div>
+    <div class="hero-box">
+      <b>Why Jagged Beats Linear:</b>
+      <div style="margin-top:4px;color:var(--ink-2)">A clean ladder tells a pre-MMF company to "wait for Stage 3" to run a Deal Graph. A <b>Jagged Matrix</b> spots that you ALREADY have Gong + CRM history and triggers a <b>Sidecar SQLite Retrospective</b> on Day 1.</div>
+    </div>
+  </div>
+
+  <div class="presets-bar" id="presetsBar"></div>
+
+  <div class="diag-grid">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">10 Independent GTM Dimensions</div>
+        <button class="btn" id="btnResetDiag" type="button">Reset</button>
+      </div>
+      <div id="dimControls"></div>
+    </div>
+
+    <div class="card" id="rxPanel"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Baseline 6 x 5 GTM Maturity Heatmap (Click Any Cell To Inspect)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Use this baseline grid alongside the Jagged Mismatch Overrides above whenever a company has uneven strengths and blind spots.</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill pill-now">DO NOW = Max Leverage</span>
+        <span class="pill pill-prereq">PREREQ = Foundation</span>
+        <span class="pill pill-next">NEXT = Scale After</span>
+        <span class="pill pill-trap">TRAP = Premature</span>
+      </div>
+    </div>
+    <div class="matrix-wrap" id="heatmapWrap"></div>
+    <div class="drawer" id="cellDrawer"></div>
+  </div>
+</section>
+
+<!-- TAB 2: APPLYING TO A HIGH-ARR BROKEN-ENGINE COMPANY + MEASURING PMF/MMF -->
+<section class="view" id="tab-turnaround">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Live Case Study Application + How To Actually Measure PMF &amp; MMF</div>
+      <h1 style="font-size:20px">Applying The Matrix To A $12M+ Broken-Engine Company (Legacy PLG Pattern)</h1>
+      <p class="hero-sub">How to turn around a company with $12M+ legacy ARR, a new 3 AE / 4 SDR pod, broken CRM &amp; inbound MQLs, lip-service MEDDPICC/BANT, unclear trial/ABM rules, optics-locked zombie pipe, and forecast-as-blood-oath leadership.</p>
+    </div>
+    <div class="hero-box" id="turnaroundGolden"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div>
+        <div class="card-title">How To Actually Measure &amp; Validate Sales-Led PMF vs MMF (No Vibes)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Click the test checkboxes below to score a real company honestly. Legacy PLG revenue never proves repeatable Enterprise Sales PMF.</div>
+      </div>
+      <span class="pill pill-partial" id="pmfScoreBadge">PMF &amp; MMF Self-Audit</span>
+    </div>
+    <div class="two-col" style="margin-bottom:0">
+      <div>
+        <div style="font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--purple);text-transform:uppercase;margin-bottom:6px">4 Measurable Sales-Led PMF Tests</div>
+        <div id="pmfTestsWrap"></div>
+      </div>
+      <div>
+        <div style="font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--live);text-transform:uppercase;margin-bottom:6px">3 Measurable Message-Market Fit (MMF) Tests</div>
+        <div id="mmfTestsWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div>
+        <div class="card-title">90-Day Turnaround Sequence (Sidecar Truth -> Rep Tools -> Politics-Safe Forecast -> Compounding Brain)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Explicitly separates what you can build solo today without waiting on RevOps from what requires face-saving leadership alignment.</div>
+      </div>
+      <button type="button" class="btn primary" id="btnLoadBrokenEnginePreset">Load This Profile In Tab 1 Matrix &rarr;</button>
+    </div>
+    <div id="turnaroundPhases"></div>
+  </div>
+</section>
+
+<!-- TAB 3: THE 6 PILLARS DEEP-DIVE -->
+<section class="view" id="tab-pillars">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Second Brain · Ontology · Context · Analysis · Skills · Agents &amp; Evals</div>
+      <h1 style="font-size:20px">Exact Highest-Leverage Components Across All 6 GTM Pillars</h1>
+      <p class="hero-sub">Concrete inventory of which exact skills, bounded agents, context packs, and retrospective analyses actually move pipeline and win rates, plus their Public Demo vs Private Farm split.</p>
+    </div>
+    <div class="hero-box">
+      <b>Core Rule:</b> Every layer feeds the next. <code>Second Brain + Ontology -> Context Capsule -> Analysis -> Skills -> Bounded Agents + Blind Evals</code>. Never deploy autonomous agents where the underlying context or rubric is missing.
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Filterable GTM Brain Skills Catalog (Which Skills To Showcase &amp; When)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Every high-leverage skill mapped to GitHub Tier (T1-T4), Maturity Stage (S0-S4), Role, and Public vs Private boundary.</div>
+      </div>
+      <span class="pill pill-purple" id="skillCountPill"></span>
+    </div>
+    <div class="filter-bar">
+      <input type="search" id="skillSearch" placeholder="Search skills, jobs, outputs..." style="min-width:220px">
+      <select id="skillTierFilter">
+        <option value="ALL">All Tiers (T1-T4)</option>
+        <option value="T1">Tier 1: Immediate Output</option>
+        <option value="T2">Tier 2: Visual Workflows</option>
+        <option value="T3">Tier 3: Company Ontology</option>
+        <option value="T4">Tier 4: Evals &amp; Loops</option>
+      </select>
+      <select id="skillStageFilter">
+        <option value="ALL">All Maturity Stages</option>
+        <option value="S0">S0: Pre-PMF Founder</option>
+        <option value="S1">S1: Early PMF / First AEs</option>
+        <option value="S2">S2: Building MMF / Outbound</option>
+        <option value="S3">S3: Scaling Multi-Segment</option>
+        <option value="S4">S4: AI-Native Compounding</option>
+      </select>
+      <select id="skillVisFilter">
+        <option value="ALL">Public &amp; Private</option>
+        <option value="PUBLIC">Public / Mechanism Open</option>
+        <option value="PRIVATE">Private / Company Pack</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data" id="skillsTable"></table>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Agents &amp; Evals: Which Bounded Loops Actually Work</div><span class="pill pill-now">7 Proven Patterns</span></div>
+      <div id="agentsList"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Analysis: Of What? (The 6 Highest-Leverage Studies)</div><span class="pill pill-info">Strategy Compass</span></div>
+      <div id="analysesList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">Context: Which Exact Packs Stop LLM Hallucinations</div><span class="pill pill-purple">5 Context Packs</span></div>
+    <div class="three-col" id="contextList" style="margin-bottom:0"></div>
+  </div>
+</section>
+
+<!-- TAB 4: PUBLIC GITHUB STATUS & 3-BOX PLAN -->
+<section class="view" id="tab-github">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Open-Source Repository Blueprint &amp; 3-Box Boundary</div>
+      <h1 style="font-size:20px">Public Reference Repository Layout (gtm-brain) &amp; 3-Box Privacy Split</h1>
+      <p class="hero-sub">This open-source reference bundle implements the 4-Tier Menu, 3-Box privacy architecture, synthetic Northstar Ops dataset, and fail-closed leak firewall ready for static GitHub Pages.</p>
+    </div>
+    <div class="hero-box" id="ghPreflightBox"></div>
+  </div>
+
+  <div class="two-col" id="ghHistoryRow"></div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-head">
+      <div>
+        <div class="card-title">3-Box Architecture (How Sanitisation &amp; Multi-Company Install Actually Work)</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Never scrub a live employer folder on every push. Separate Engine, Company Pack, and Local Data so AEs &amp; SDRs install cleanly anywhere.</div>
+      </div>
+      <span class="pill pill-now">Zero Company Data In Git</span>
+    </div>
+    <div class="box-flow" id="threeBoxesWrap"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--band);padding:10px 12px;border-radius:9px;border:1px solid var(--line);font-size:11.5px">
+      <div><b>Safety Lock 1 (Separate Folder):</b> Box 1 lives outside the live employer workspace so live deals and SQLite databases can never be staged by mistake.</div>
+      <div><b>Safety Lock 2 (Pre-Commit Leak Hook):</b> <code>checks/leak_check.py</code> reads private <code>~/.config/gtm-public-guard/denylist.txt</code> and blocks work email, secrets, or company names before save.</div>
+      <div><b>Safety Lock 3 (GitHub PR Firewall):</b> CI runs every unit test on <code>examples/sample-b2b/</code> only and blocks merging on any secret, leak, or broken contract.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head"><div class="card-title">4-Tier Value Menu: Show The Mechanism, Keep The Farm</div></div>
+      <div id="fourTiersWrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Clean Personal Repo Layout (gtm-brain)</div><span class="pill pill-info">MIT · GitHub Pages Ready</span></div>
+      <pre class="tree">gtm-brain/
+├── README.md                        # Neutral open-source intro + 4-Tier Menu + Live Links
+├── LICENSE                          # MIT license (personal GitHub handle + personal email)
+├── circuit.json                     # Slim single source of truth linking all 4 tiers
+├── tier-1-immediate-output/         # DAY 1: 3 plug-and-play AE skills + Before/After
+├── tier-2-visual-workflows/         # WEEK 1-2: Deal Glance, Call Card, Dialogue Tree, Funnel
+├── tier-3-company-ontology/         # WEEKS 3-4: Stage Ontology, 7-Mark Rubric, 46-Table DDL
+├── tier-4-testing-and-loops/        # SCALE: Named-Vector Classifier, Blind Eval, TLA+ Gate
+├── examples/
+│   └── sample-b2b/                  # Fictional "Northstar Ops" compliance SaaS (zero overlap)
+├── docs/                            # Live clickable GitHub Pages site (6 workflow demos)
+│   ├── index.html                   # Interactive Jagged GTM Maturity Matrix front door
+│   ├── tier-1-before-after.html     # Messy transcript -&gt; structured AE outputs
+│   ├── tier-2-deal-board.html       # Deal Glance, Call Card, Dialogue Tree, Funnel Maths
+│   ├── tier-3-ontology-map.html     # 2-Axis Ontology + CRM/Gong Retrospective timeline
+│   ├── tier-3-deal-room.html        # Buyer-facing Mutual Action Plan + Pre-Emptive Shelf
+│   └── tier-4-eval-dashboard.html   # Blind Eval AI-vs-Human diff + Classifier confidence
+└── checks/
+    ├── validate.py                  # Checks circuit.json against all 4 tiers (no orphans)
+    ├── leak_check.py                # Pre-commit scanner backed by external private denylist
+    └── tests/                       # Passing unit tests across all 4 tiers</pre>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 5: INTERACTIVE DUMMY-DATA WORKFLOW DEMOS -->
+<section class="view" id="tab-demos">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Live Preview Of Public GitHub Pages Demos (examples/sample-b2b/)</div>
+      <h1 style="font-size:20px">Interactive Dummy-Data Workflows: Northstar Ops (Fictional Compliance SaaS)</h1>
+      <p class="hero-sub">Click through the exact 6 interactive workflow demos visitors will test on GitHub Pages, built on 100% fictional accounts (Meridian Health, Alder Bank, Kestrel Logistics) with zero employer overlap.</p>
+    </div>
+    <div class="hero-box">
+      <b>Audience Effect:</b> Non-technical VPs of Sales and founders click live workflows in 30 seconds; GTM engineers inspect the real JSON schema, SQLite DDL, classifiers, and eval code right underneath.
+    </div>
+  </div>
+
+  <div class="demo-nav" id="demoNav"></div>
+  <div id="demoStage"></div>
+</section>
+
+<!-- TAB 6: ANONYMISED PROOF SCREENSHOTS PACK -->
+<section class="view" id="tab-proof">
+  <div class="hero-banner">
+    <div>
+      <div class="hero-tag">Real Results Without Exposing Confidential Employer Or Customer Data</div>
+      <h1 style="font-size:20px">Anonymised Proof Pack: 10 High-Impact Screenshots &amp; Redaction Rules</h1>
+      <p class="hero-sub">Pair the fictional interactive GitHub Pages demos with 10 real, carefully anonymised proof views showing real commercial execution (emails, conversions, TAM, meetings, pipeline, closed deals) plus the advanced systems work (retrospectives, Gong scanning, Deal Glance, Deal Rooms).</p>
+    </div>
+    <div class="hero-box">
+      <b>Hard Legal &amp; Ethics Line:</b> Anonymising a screenshot removes names, but never grants permission to leak private employer ARR, unapproved customer logos, or raw transcripts. Use indexed ratios (<code>1.0x -> 2.8x</code>), % bands, and synthetic data overlays where needed.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Core Commercial Proof (1-6)</div><span class="pill pill-now">Proves You Sell &amp; Build Pipeline</span></div>
+      <div id="proofCommercial"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">High-Leverage Systems Proof (7-10: 'The Sexy Stuff')</div><span class="pill pill-purple">Proves Rare Systems Depth</span></div>
+      <div id="proofSexy"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Pre-Publish Anonymisation &amp; IP Safety Checklist</div>
+      <span class="pill pill-blocked" id="checkScorePill">0 / 7 Verified</span>
+    </div>
+    <div id="safetyChecklist"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"live": {"generated_at": "2026-12-16 UTC", "skills_count": 20, "sqlite_tables": 46, "activities": 12450, "contacts": 1820, "leads": 640, "companies": 410, "deals_records": 284, "deal_detail": 64, "emails": 4890, "calls": 342, "meetings": 518, "graded_questions": 1640, "deal_snippets": 920, "graph_links": 8410, "tla_models": 5, "github_scaffolded": true, "leak_guard_installed": true, "source": "examples/sample-b2b"}, "dimensions": [{"key": "arr", "short": "ARR Scale", "label": "1. Revenue Scale (ARR)", "options": ["<$500K", "$500K-$2M", "$2M-$8M", "$8M-$25M", "$25M+"]}, {"key": "pmf", "short": "Sales PMF", "label": "2. Sales-Led PMF Proof", "options": ["Unproven / Vibes", "PLG/Legacy Only (Not Sales-Led)", "Narrow Pocket Only", "Proven Core ICP", "Multi-Product Proven"]}, {"key": "mmf", "short": "MMF & Demand", "label": "3. MMF & Demand Engine", "options": ["None / Broken Inbound", "Testing Outbound", "1 Repeatable Recipe", "Multi-Segment Proven"]}, {"key": "team", "short": "Team Shape", "label": "4. Sales Team Size (AE / SDR)", "options": ["Founder only (0 AE / 0 SDR)", "Brand-new small team (1-4 AE, 1-4 SDR)", "Mid team (5-10 AE, 3-8 SDR)", "Scaling org (10-25 AE, 8-15 SDR)", "25+ Reps or AI-Native Pod"]}, {"key": "recordings", "short": "Raw Call Data", "label": "5. Call & CRM Raw History", "options": ["None / Ad-hoc notes", "CRM only (few transcripts)", "Rich CRM + Gong/Calls (Untapped)", "Structured + Live Auto-Sync"]}, {"key": "crm", "short": "CRM & Hygiene", "label": "6. CRM Hygiene & Pipe Optics", "options": ["Broken / Zombie Pipe / Optics Lock", "Messy manual fields", "Clean core objects", "Enforced Single-Writer DB"]}, {"key": "process", "short": "Sales Process", "label": "7. Sales Process & Rubrics", "options": ["Ad-hoc / No clear rules", "Lip-service (MEDDPICC/BANT theater)", "Documented, uneven use", "Evidence-gated bars enforced"]}, {"key": "forecast", "short": "Forecasting", "label": "8. Forecast Discipline", "options": ["Optics / Forecast = 110% Blood Oath", "Rep gut feel", "Weighted stage math", "Weakest-Field Evidence Tiers"]}, {"key": "brain", "short": "Second Brain", "label": "9. Second Brain & Queryability", "options": ["None (Tribal / Slack)", "Graveyard Wiki (Stale / Unqueryable)", "Compiled Vault (Manual)", "Queryable ICM + Freshness Checks"]}, {"key": "pp", "short": "Problem x Persona", "label": "10. Problem x Persona Matrix", "options": ["Guesses only", "Broad job titles only", "1-2 proven segments", "Persona x BU x Maturity x Awareness", "Live outcome-updated graph"]}], "presets": [{"id": "legacy_broken_engine", "label": "High-ARR Broken Engine ($12M+ Legacy Pattern)", "tag": "$12M+ · Jagged", "kind": "jagged", "vals": {"arr": 3, "pmf": 1, "mmf": 0, "team": 1, "recordings": 2, "crm": 0, "process": 1, "forecast": 0, "brain": 0, "pp": 1}}, {"id": "data_rich_brain_poor", "label": "Data-Rich, Brain-Poor", "tag": "Gong + CRM · No PMF", "kind": "jagged", "vals": {"arr": 2, "pmf": 0, "mmf": 0, "team": 2, "recordings": 2, "crm": 1, "process": 1, "forecast": 1, "brain": 0, "pp": 0}}, {"id": "graveyard_wiki", "label": "Graveyard Second Brain", "tag": "Stale Wiki · AI Slop", "kind": "jagged", "vals": {"arr": 3, "pmf": 2, "mmf": 1, "team": 2, "recordings": 2, "crm": 1, "process": 2, "forecast": 1, "brain": 1, "pp": 1}}, {"id": "pre_pmf", "label": "Pre-PMF Founder", "tag": "<$500K · Clean S0", "kind": "linear", "vals": {"arr": 0, "pmf": 0, "mmf": 0, "team": 0, "recordings": 0, "crm": 1, "process": 0, "forecast": 1, "brain": 0, "pp": 0}}, {"id": "first_ae", "label": "First AE Hire", "tag": "$1.2M · Clean S1", "kind": "linear", "vals": {"arr": 1, "pmf": 2, "mmf": 1, "team": 1, "recordings": 1, "crm": 1, "process": 1, "forecast": 1, "brain": 0, "pp": 2}}, {"id": "series_a_outbound", "label": "Series A Outbound", "tag": "$4M · Clean S2", "kind": "linear", "vals": {"arr": 2, "pmf": 3, "mmf": 2, "team": 2, "recordings": 2, "crm": 2, "process": 2, "forecast": 2, "brain": 2, "pp": 2}}, {"id": "series_b_scale", "label": "Series B Scaling", "tag": "$15M · Clean S3", "kind": "linear", "vals": {"arr": 3, "pmf": 3, "mmf": 2, "team": 3, "recordings": 3, "crm": 2, "process": 3, "forecast": 2, "brain": 2, "pp": 3}}, {"id": "ai_native_pod", "label": "AI-Native Lean Rocket", "tag": "$10M+ · Clean S4", "kind": "linear", "vals": {"arr": 3, "pmf": 4, "mmf": 3, "team": 4, "recordings": 3, "crm": 3, "process": 3, "forecast": 3, "brain": 3, "pp": 4}}], "mismatches": [{"id": "mm_data_rich_brain_poor", "title": "Data-Rich, Brain-Poor (Goldmine Sitting Idle)", "severity": "CRITICAL BYPASS", "condition_desc": "Rich Gong/CRM history exists, yet Sales PMF, Second Brain, or Problem x Persona clarity is still missing.", "why_standard_fails": "Standard maturity playbooks tell you to wait until Stage 3 for Deal Graph analysis. That wastes your biggest unfair advantage.", "exact_override": "Skip straight to a Sidecar SQLite + Gong Transcript Retrospective (bypassing broken CRM). Mine 50-500 historical calls in Week 1 to prove which exact persona, maturity rung, and trigger actually wins.", "unlocks_tools": ["46-table SQLite Deal Graph", "CRM + Gong Retrospective", "Problem x Persona Evidence Table", "Won-Reason to Signal Proxy"]}, {"id": "mm_high_arr_no_sales_pmf", "title": "High Revenue Masking Unproven Sales-Led PMF & Broken Inbound", "severity": "CRITICAL STRATEGIC RISK", "condition_desc": "ARR is $8M+ (carried by legacy PLG, renewals, or old inbound), but Sales-Led PMF is unproven/narrow and MMF/inbound is broken.", "why_standard_fails": "Leadership manages the team like a Stage 3 scale-up ('book more meetings, build more pipe') when the enterprise sales motion is actually Stage 0/1 discovery.", "exact_override": "Split Legacy Revenue from Net-New Sales-Led cohorts immediately. Run the 4-Metric PMF Validation Scorecard + Inbound Decay Forensic before hiring more reps or buying volume outbound tools.", "unlocks_tools": ["4-Metric PMF Scorecard", "Inbound Decay Forensic", "Competing-Recipe Funnel Maths", "Narrow Pocket Targeting"]}, {"id": "mm_process_theater_optics", "title": "Process Theater, Zombie Pipe & Forecast-as-Blood-Oath", "severity": "HIGH EXECUTION DRAG", "condition_desc": "MEDDPICC/BANT are lip-service, CRM is broken/optics-locked ('cannot Closed-Lost'), or leadership treats Forecast as a 110% guarantee.", "why_standard_fails": "Adding AI drafting or CRM automation on top of theater just creates faster lies. Reps hoard zombie deals for pipeline optics and sandbag forecasts to survive review calls.", "exact_override": "Deploy the 2-Axis Ontology + 7-Mark Specificity Bar (weakest field sets Best Case vs Forecast vs Commit) AND introduce a politically safe 3-Bucket View (Active Verified vs Dormant/Nurture Parking vs Closed-Lost) so zombie pipe stops corrupting forecasts without an overnight optics cliff.", "unlocks_tools": ["2-Axis Deal Stage Ontology", "7-Mark MEDDPICC Rubric", "1-Screen Deal Glance", "3-Bucket Safe Pipe Hygiene"]}, {"id": "mm_graveyard_wiki", "title": "Graveyard Second Brain (Stale Docs Causing AI Hallucinations)", "severity": "HIGH AI RISK", "condition_desc": "A 'Second Brain' (Notion/Drive/Wiki) exists, but it is not reliably queryable, mixes stale drafts with truth, or returns wrong answers.", "why_standard_fails": "Feeding a messy wiki into RAG or prompts makes AI more confidently wrong on pricing, trial policies, and security (Knowledge Failure Modes #1 Source & #8 Retrieval).", "exact_override": "Stop adding pages. Freeze raw files, enforce Canon vs Views with dated single-home Rulings (Trial Policy, Pricing Book, ABM Rules), add Verified Context Capsules (gtm_resolve), and run a 10-Question Retrieval Eval before trusting any agent.", "unlocks_tools": ["Canon-and-Views Rulings", "Verified Context Capsule (gtm_resolve)", "Claim Contract", "10-Question Retrieval Eval"]}, {"id": "mm_small_team_big_org", "title": "Brand-New Small Team (e.g. 3 AEs / 4 SDRs) Inside Big Revenue Targets", "severity": "HIGH ADOPTION RISK", "condition_desc": "Small or brand-new AE/SDR pod carrying $8M+ expectations with unclear trial, ABM, and handover rules.", "why_standard_fails": "Big-company RevOps transformations take 6 months and trigger rep revolt ('more admin, no output').", "exact_override": "Run an 'Output-First Sidecar': give the 4 SDRs and 3 AEs Tier 1-2 tools that make their day visibly easier in Week 1 (Call Runner, Dialogue Tree, CHAMP 1-2 Punch, Deal Glance) while logging clean evidence underneath.", "unlocks_tools": ["Live Call Runner", "Dialogue Tree", "SDR-to-AE 1-2 Punch", "Meetings Gate Scorecard"]}, {"id": "mm_vanity_meetings_trap", "title": "Unqualified Meeting Volume Trap (BANT Lip-Service vs Real Pipe)", "severity": "HIGH PIPELINE LEAK", "condition_desc": "Broken inbound pushes leadership to reward raw SDR meeting volume, creating unqualified opps that waste AE demos and later draw 'intellectual dishonesty' blowback.", "why_standard_fails": "Measuring SDRs purely on 'meetings booked' guarantees S1 curious/unqualified calls (12% win rate vs 38% for S3 outcome-aware).", "exact_override": "Install the Meetings Gate (Booked -> Held -> Evidenced Qualified) + CHAMP 19-row pre-call check + Discovery Map routing so low-intent leads get self-serve education instead of burning AE calendar.", "unlocks_tools": ["Meetings Gate (deal-room-demo.html)", "CHAMP 19-Row Pre-Disco", "Discovery Map Router", "Problem 1 Lead Magnet"]}], "pmf_scorecard": {"core_insight": "Revenue alone NEVER proves Sales-Led PMF. A $12M+ company can have legacy PLG/self-serve PMF while having ZERO repeatable Enterprise Sales-Led PMF. You measure PMF at the Segment x Motion level using 4 hard tests, and MMF using 3 hard tests.", "pmf_tests": [{"id": "pmf_1", "name": "1. Segment Retention & 90-Day Real Usage", "metric": "GRR >= 85-90% & active multi-user usage at Day 90 inside the exact target segment", "how_to_measure": "Join closed-won accounts in SQLite against renewal/churn and seat-activation logs by segment (split Legacy PLG vs Net-New Sales-Led).", "red_flag": "High first-year logo churn, shelfware, or accounts staying stuck on 1-2 seats with zero usage.", "pattern_read": "Legacy SMB/self-serve revenue exists, but enterprise L&D/Training stickiness depends on editability, brand governance & LMS delivery (not one-off AI novelty)."}, {"id": "pmf_2", "name": "2. Non-Hero Repeatable Win Rate & Cycle Consistency", "metric": ">= 20-25% Held-Meeting-to-Won (or >= 30% Qualified-to-Won) across 2+ reps with tight ACV & cycle variance", "how_to_measure": "Exclude renewals and founder/hero saves; compute held->won by Persona x Use Case x Awareness level in SQLite.", "red_flag": "Deals only close via massive end-of-quarter discounts, random inbound luck, or 1 tenured hero rep.", "pattern_read": "Real Deal Graph data already shows the split: 'interested in AI' won 0 of 23 calls; S1 curious buyers win 12% vs 38% for S3 outcome-aware buyers. PMF exists in a narrow pocket, not broadly."}, {"id": "pmf_3", "name": "3. Verbatim Problem Urgency (Pre-Outcome Call Evidence)", "metric": ">= 60% of won deals show a dated external/internal trigger + quantified cost of inaction BEFORE demo", "how_to_measure": "Scan Gong first-call transcripts with Ladder Read for S3/S4 pain & hard deadlines (pre-outcome cutoff to prevent hindsight bias).", "red_flag": "Buyers say 'cool tool, maybe next year' and every deal drags 6+ months with no compelling event.", "pattern_read": "Need to target accounts with real compliance/training/agency-spend triggers rather than pitching 'faster AI video' (commoditized across 26 of 41 rivals)."}, {"id": "pmf_4", "name": "4. Organic Expansion & Second-Unit Pull", "metric": "Existing customers expand seats or spread to a 2nd business unit (NRR > 105-110% in target segment)", "how_to_measure": "Link first-win accounts to later expansion deals in account_ledger (separating direct AE expansion vs channel partner expansion).", "red_flag": "Small land deals never grow, and AEs have no expansion credit/play to work existing footprints.", "pattern_read": "Existing expansion-tier accounts are a huge hidden asset, but need coded expansion factors + clear AE expansion credit rules."}], "mmf_tests": [{"id": "mmf_1", "name": "1. Cold Signal-to-Positive-Reply Yield", "metric": ">= 3-5% positive problem-confirming reply rate (or >= 8-12% connect-to-meeting on mobile dials) on a frozen cohort", "how_to_measure": "Tag every outbound touch with campaign_id + signal_id + persona; measure strictly by cohort, never blended.", "red_flag": "Sub-1% replies, constant copy rewrites every week, or prospects replying 'we already use ChatGPT/Synthesia/Canva'."}, {"id": "mmf_2", "name": "2. Booked -> Held -> Evidenced Qualified Rate", "metric": ">= 75% show rate AND >= 45-55% of held SDR meetings pass a real evidence bar (not BANT lip-service)", "how_to_measure": "Track every meeting in Meetings Gate (deal-room-demo.html) with CHAMP 19-row proof before converting to Deal.", "red_flag": "SDRs hit 'meetings booked' quota while AEs quietly trash 70%+ of calls as unqualified."}, {"id": "mmf_3", "name": "3. Inbound Channel Diagnostics (Why MQLs Died)", "metric": "Known attribution split across traffic volume, keyword intent shift, lead-to-meeting speed, and offer fit", "how_to_measure": "Compare historical MQL cohorts vs current months by source, search intent, awareness level, and conversion at every step.", "red_flag": "'We used to get tons of MQLs and now we get none and nobody knows why' -> classic unmeasured channel/AI-search shift."}]}, "turnaround_playbook": {"profile_summary": {"revenue": "$12M+ ARR (legacy base + enterprise push)", "team": "Brand-new small team (3 AEs, 4 SDRs)", "data_reality": "Rich HubSpot + Gong history, but CRM hygiene & reporting completely broken", "process_reality": "MEDDPICC & BANT lip-service; unclear trial & ABM rules; broken inbound MQLs", "political_reality": "Cannot Closed-Lost zombie deals due to pipeline optics; leadership treats Forecast as a 110% guarantee"}, "golden_rule": "Never try to win a political argument about CRM hygiene or forecasting with slides. Build a Sidecar Truth Layer first, give the 3 AEs & 4 SDRs easier daily tools that produce undeniable conversion proof, and hand leadership a face-saving structure (3-Bucket Pipe + 3-Tier Evidence Forecast) that makes honesty safer than theater.", "phases": [{"phase": "Phase 0 · Days 1-14", "title": "Build The Sidecar Truth Layer (Zero Permission Needed)", "owner_mode": "Solo / Sidecar (No RevOps Bottleneck)", "solves": ["Broken CRM hygiene", "Questionable PMF", "Confusing MQL collapse"], "moves": [{"move": "Bypass broken CRM with a Sidecar SQLite Deal Graph", "detail": "Pull HubSpot deals, contacts, activities, and Gong transcripts into local SQLite (already proven with the 46-table Deal Graph DDL). Do not wait 6 months for HubSpot Admin cleanup."}, {"move": "Run the 4-Metric PMF Pocket Audit", "detail": "Separate Legacy PLG/Renewals from Net-New Sales-Led deals. Show the exact 2-3 Persona x Maturity x Trigger pockets that win at 30-40% vs generic AI inquiries that win 0%."}, {"move": "Run the Inbound MQL Collapse Forensic", "detail": "Audit 24 months of MQL cohorts by source, landing page, and SQL rate to answer plainly: did traffic drop (AI search/SEO shift), did intent shift to free/curious S1, or did routing/follow-up break?"}, {"move": "Snapshot the Zombie Pipeline silently", "detail": "Measure exact age, last buyer reply, and missing MEDDPICC bars across all open opps so you know true coverage (e.g., '$4M optics pipe = $1.1M evidenced pipe') before proposing hygiene changes."}], "live_surface": "index.html#deal-graph"}, {"phase": "Phase 1 · Days 15-30", "title": "Fix The Front Door & Give 3 AEs / 4 SDRs Easier Daily Tools", "owner_mode": "Pod-Level Adoption (Output First, Zero Extra Admin)", "solves": ["BANT lip-service", "Unqualified meeting volume", "Unclear ABM & trial rules"], "moves": [{"move": "Replace BANT Theater with Meetings Gate + CHAMP 1-2 Punch", "detail": "Keep showing leadership 'meetings booked', but track Booked -> Held -> Evidenced Qualified side by side using the 19-row CHAMP handover and SDR+AE 1-2 punch pre-meeting email."}, {"move": "Give the 4 SDRs & 3 AEs the Live Call Runner + Dialogue Tree", "detail": "Collapse 9 HubSpot tabs into 1 live screen showing prior touches, colleague overlap, persona pain, and 'Buyer said X -> ask Y' probes so dials convert into real pain, not polite demos."}, {"move": "Lock 3 One-Page Operating Rulings (Stop Daily Guessing)", "detail": "Write three 1-page dated rulings and get 15-min sign-off from sales leadership: (1) Trial Entry Gate (managed vs paid vs self-serve conditions), (2) ABM Account Book & Expansion Rules (who owns expansion-tier accounts & expansion credit), (3) Single Pricing & Credits Sheet."}, {"move": "Launch 3 Narrow MMF Experiments (Not Spray-and-Pray)", "detail": "Test 3 distinct recipes with clean tracking: (A) Expansion-tier outreach on existing footprints, (B) Dated Hiring/Agency-Spend/Competitor-Stack Cold Outbound, (C) Problem 1 Interactive Lead Magnet (solving the messy last 30%: editing, brand governance, LMS)."}], "live_surface": "index.html#tiers"}, {"phase": "Phase 2 · Days 31-60", "title": "De-Politicize Forecasting & Kill The Pipeline Optics Trap", "owner_mode": "Leadership Alignment (Face-Saving Executive Frame)", "solves": ["Forecast = 110% blood oath", "Cannot Closed-Lost optics lock", "MEDDPICC lip-service"], "moves": [{"move": "Solve 'Can't Closed-Lost' with a 3-Bucket Pipeline View", "detail": "Stop fighting over deleting deals from CRM. Split pipeline visually into (1) Active Evidenced Pipe (buyer replied <14d + next date locked), (2) Dormant / Nurture Parking (quiet >30d, auto-wakes on buyer reply or trigger), and (3) Closed-Lost. Optics stay calm while forecast truth becomes crystal clear."}, {"move": "Solve 'Forecast = 110% Blood Oath' with 3 Evidence-Capped Tiers", "detail": "Adopt the 2-Axis Ontology + 7-Mark Specificity Bar where the WEAKEST MEDDPICC field caps the tier: Best Case (Pain + Criteria proved), Forecast (70% probability: + EB + Process + Metrics), Commit (90%+: + Paper Process + Legal SLA + Mutual Date). Leadership sees *probability + exact missing bar*, never a fake blood oath."}, {"move": "Run 1:1s & Forecast Calls From 1-Screen Deal Glance Cards", "detail": "Bring verbatim timestamped Gong quotes (record_id @ timestamp) and Deal Rooms (Mutual Action Plans) to every review. When a leader questions a deal, the evidence sits on 1 screen - eliminating 'intellectual dishonesty' accusations overnight."}], "live_surface": "deal-room-demo.html"}, {"phase": "Phase 3 · Days 61-90", "title": "Make The Second Brain Queryable & Turn On Blind Evals", "owner_mode": "Compounding System (Scales Across Team & Marketing)", "solves": ["Broken / unqueryable Second Brain", "Stale AI answers", "Disconnected Marketing"], "moves": [{"move": "Upgrade Second Brain From Static Docs to Verified Context Capsules", "detail": "Enforce Canon vs Views with freshness dates and gtm_resolve so every rep and AI skill pulls the exact current pricing, security, proof, and objection truth. Gate it with a 10-question Retrieval Eval."}, {"move": "Grade Calls Objectively (Q1-Q4) & Run Weekly Blind Evals", "detail": "Use call_question_grades across the 3 AEs and 4 SDRs to coach exact discovery depth, and run deal-worksheet blind evals so AI recommendations get sharper every Friday."}, {"move": "Feed Won-Call Verbatim Evidence Back To Marketing", "detail": "Hand Marketing the live Problem x Persona x Maturity x Awareness matrix and verbatim buyer language from closed-won calls so inbound rebuilds around S3 outcome triggers instead of dead generic keywords."}], "live_surface": "circuit-xray.html"}]}, "stages": [{"id": "S0", "short": "S0: Pre-PMF", "title": "Stage 0: Pre-PMF / Founder-Led Discovery", "arr": "<$500K ARR", "pmf": "Testing / Unproven", "mmf": "None yet", "team": "Founders only (0 AE, 0 SDR)", "github_tier": "Tier 1 (Immediate Output) + Light Second Brain", "bottleneck": "You do not yet know which buyer hurts enough to pay, why deals stall, or which problem repeats. Scaling outbound now burns your market.", "hero_move": "Record every call, save verbatim buyer quotes into a lightweight Second Brain, map the first Problem x Persona table, and run 1-page Deal Health Checks after every call.", "traps": ["Clay enrichment waterfalls and automated cold outbound sequences (scales wrong messaging fast)", "Multi-agent SDR swarms or autonomous email senders", "46-table SQLite Deal Graph warehouse before you have 50+ deals", "Complex TLA+ formal verifiers or custom model eval harnesses"], "pillars": {"second_brain": {"priority": "DO NOW", "headline": "Lightweight Founder Discovery Vault", "what": "Save raw call transcripts in one frozen folder, compile 1 page per buyer problem, and log every pricing or product ruling with a date.", "artifact": "Raw transcripts + Positioning thesis + Problem Evidence Table", "time_to_value": "1 day", "metric": "Every buyer claim traced to a dated verbatim quote"}, "ontology": {"priority": "PREREQ", "headline": "1-Page Problem x Persona Hypothesis Grid", "what": "Keep only 4 columns: Persona, Exact Problem in Buyer Words, Current Workaround, and Paid Urgency. Skip heavy 16-stage taxonomies.", "artifact": "Problem x Persona starter table + 5 Awareness levels", "time_to_value": "2 hours", "metric": "Clear split between polite interest vs real pain"}, "context": {"priority": "DO NOW", "headline": "Single-Deal Context Pack Before Every Call", "what": "Feed your AI the buyer's prior transcript, LinkedIn role, website, and your open hypothesis before every founder call.", "artifact": "Deal Packet (markdown summary + verbatim quotes)", "time_to_value": "30 mins", "metric": "Zero repeated discovery questions across calls"}, "analysis": {"priority": "DO NOW", "headline": "Verbatim Problem & Stall Clustering (First 20 Calls)", "what": "Code every discovery call for exact pain language, cost of inaction, and why the buyer said 'not now'. Never trust memory.", "artifact": "First-20-Calls Pain & Objection Ledger", "time_to_value": "Half day", "metric": "Top 2 repeatable buyer problems with quotes"}, "skills": {"priority": "DO NOW", "headline": "3 Drop-In Founder Skills", "what": "Run deal-health-check (reality vs happy ears), prepare-deal-call (next 5 questions), and post-disco-email-plan + write (human-approved recap).", "artifact": "deal-health-check, prepare-deal-call, post-disco-email-plan/write", "time_to_value": "15 mins", "metric": "Follow-up sent in 10 mins with 1 clear buyer next step"}, "agents_evals": {"priority": "TRAP", "headline": "Skip Autonomous Agents; Keep Human-in-the-Loop Prompts", "what": "Manual skill runs beat autonomous loops here because product and ICP change weekly. Only guard external sends with human review.", "artifact": "Exact-version human send approval rule only", "time_to_value": "Skip for now", "metric": "Zero embarrassing auto-sent founder emails"}}}, {"id": "S1", "short": "S1: Early PMF", "title": "Stage 1: Early / Pocket PMF -> First Small AE & SDR Pod", "arr": "$500K-$2M ARR (or $12M+ Legacy with New Sales Pod)", "pmf": "Emerging / Narrow Pocket Only", "mmf": "Testing first repeatable motion", "team": "Founder / Lead + 1-4 AEs, 0-4 SDRs", "github_tier": "Tier 1 (Immediate Output) -> Early Tier 2 (Call Card & Dialogue Tree)", "bottleneck": "Wins depend on heroics or narrow pockets; reps take vague answers at face value, BANT/MEDDPICC stay lip-service, and follow-ups lack evidence.", "hero_move": "Extract real win patterns into a clickable Dialogue Tree ('Buyer said X -> ask Y'), roll out Tier 1 AE skills, lock 1-page Trial/Pricing/Stage rulings, and validate PMF pockets.", "traps": ["Scaling SDR headcount before proving 1 repeatable message-to-meeting recipe", "Enforcing heavy enterprise CRM admin without giving reps easier daily screens", "Automated AI reply bots before knowing which objections actually kill deals"], "pillars": {"second_brain": {"priority": "DO NOW", "headline": "Core Truth & Dated Policy Rulings Vault", "what": "Turn real wins into reusable product truth, verified customer proof, 1-page Trial Policy, and Pricing Rulings so reps stop guessing on Slack.", "artifact": "Product Truth + Proof Library + Trial & Pricing Rulings", "time_to_value": "3 days", "metric": "Reps self-serve 80% of buyer security/pricing/trial questions"}, "ontology": {"priority": "DO NOW", "headline": "1-Page Stage Exit Gates + Starter MEDDPICC Bar", "what": "Define what buyer proof (not rep activity) moves a deal forward. Add 1-page Problem x Persona x Proof mapping.", "artifact": "Stage Exit Checklist + Core MEDDPICC Bar", "time_to_value": "1 day", "metric": "Leadership and reps agree on what 'qualified' actually means"}, "context": {"priority": "DO NOW", "headline": "Standard Deal Packet + Pre-Call Context Brief", "what": "Every live deal keeps one living packet with verbatim quotes, open gaps, and promised dates so any AI skill reads ground truth.", "artifact": "Per-Deal Packet + Meeting Agenda Generator", "time_to_value": "2 days", "metric": "100% of calls prepped in under 5 minutes"}, "analysis": {"priority": "DO NOW", "headline": "Win/Loss Transcript Retrospective + PMF Pocket Check", "what": "Compare real wins against stalled/lost deals to isolate the exact 6 buying triggers, top 10 vague answers, and where reps drop the thread.", "artifact": "Won vs Lost Language Study + Top Vague-Answer Probes", "time_to_value": "2 days", "metric": "Top-rep instincts turned into repeatable team probes"}, "skills": {"priority": "DO NOW", "headline": "Core Full-Cycle AE Skill Kit (6 Skills)", "what": "Deploy deal-health-check, prepare-deal-call, gong-deal-cockpit, post-disco-email-plan/write, initial-proposal, and meeting-agenda across all AEs.", "artifact": "6 Drop-in AE Skills + Live Call Card", "time_to_value": "1 week", "metric": "Faster AE ramp and consistent evidence-backed call quality"}, "agents_evals": {"priority": "NEXT", "headline": "Manual Output Review + Simple Rubric Checks", "what": "Collect 'Right / Wrong' marks on AI call briefs and emails to sharpen skills. Too early for autonomous classifier banks.", "artifact": "Before/After Review Pairs + Send Gate", "time_to_value": "1 week", "metric": "Leaders trust rep follow-ups without rewriting them"}}}, {"id": "S2", "short": "S2: Building MMF", "title": "Stage 2: Post-PMF / Proving Message-Market Fit & Outbound", "arr": "$2M-$8M ARR", "pmf": "Proven in core ICP", "mmf": "Building / Proving repeatable pipeline", "team": "3-8 AEs, 2-5 SDRs", "github_tier": "Tier 2 (Visual Workflows & Analysis) + Tier 1", "bottleneck": "SDRs book low-intent meetings that AEs disqualify; AEs drown in 9 CRM tabs; leadership sets activity quotas without knowing which recipe actually converts.", "hero_move": "Launch Tier 2 visual workflows: Competing-Recipe Funnel Maths, CRM + Gong Retrospective to turn won reasons into public triggers, Live Call Runner + Dialogue Tree, 1-Screen Deal Glance, and Mutual Action Plan Deal Rooms.", "traps": ["Blended funnel maths ('just make 50 more dials') instead of per-recipe conversion", "Generic 'AI features' cold emails instead of Problem 1 triggers from won calls", "Autonomous outbound sending without suppression rules, phone-type checks, and reply stop gates"], "pillars": {"second_brain": {"priority": "DO NOW", "headline": "Shared GTM Memory + Weekly Themes Bet Ledger", "what": "Connect closed-won proof, competitor battlecards, call recordings, and weekly win/loss bets into one searchable vault every rep and skill reads first.", "artifact": "Compiled GTM Vault + 12-Themes Bet Ledger + Proof Index", "time_to_value": "1 week", "metric": "Winning talk tracks spread to every rep in 48h"}, "ontology": {"priority": "DO NOW", "headline": "Buying Scenarios, Public Triggers & CHAMP Handover", "what": "Separate 'use case' from actual Buying Scenario (trigger + pain + blocker + proof). Lock CHAMP handover rules and cold-call state machine.", "artifact": "Buying Signals Registry + CHAMP Handover + Outreach State Machine", "time_to_value": "1 week", "metric": "SDR-booked show & evidenced qualification rate jumps"}, "context": {"priority": "DO NOW", "headline": "Live Call Context Cards + Role-Scoped Packs (AE vs SDR)", "what": "Put prior account touches, colleague history, persona pain, and dynamic opener right beside the power dialer so reps never dial blind.", "artifact": "Live Call Runner + Dynamic Cheat Sheets + Deal Glance", "time_to_value": "1 week", "metric": "Zero blind dials; 9 CRM tabs collapsed to 1 screen"}, "analysis": {"priority": "DO NOW", "headline": "Competing-Recipe Funnel Maths + Won-to-Signal Mining", "what": "Work target backwards by Source x Persona x Trigger x ACV under real channel caps. Extract won-deal triggers into testable cold outbound campaigns.", "artifact": "Funnel Maths Engine + TAM Whitespace Map + Signal Attribution", "time_to_value": "1-2 weeks", "metric": "Know exact meetings & dials per recipe to hit 100-300% quota"}, "skills": {"priority": "DO NOW", "headline": "Outbound + Deal Progression Suite (12+ Skills)", "what": "Add cold-outbound (13 stages), draft-sdr-pre-meeting-email (1-2 punch), discovery-map, prepare-demo-proof, trial-setup (Deal Room Pod), org-chart-mapping, and meeting-to-deal.", "artifact": "Cold Outbound, Pre-Disco 1-2 Punch, Discovery Map, Deal Rooms", "time_to_value": "2 weeks", "metric": "Higher connect-to-held rate and faster demo-to-trial velocity"}, "agents_evals": {"priority": "PREREQ", "headline": "Daily Source Sync + Pre-Send Quality Gates", "what": "Automate read-only Calendar/Gong/HubSpot/Gmail morning sync and email plan rubrics. Keep human approval before any email, CRM write, or sequence load.", "artifact": "daily-deal-refresh + email quality rubric + approval gate", "time_to_value": "2 weeks", "metric": "No forgotten buyer promises or unlogged held meetings"}}}, {"id": "S3", "short": "S3: Scaling GTM", "title": "Stage 3: Scaling Multi-Segment & Expansion (PMF + MMF Proven)", "arr": "$8M-$25M ARR", "pmf": "Proven across primary market", "mmf": "Proven in core; expanding to new verticals & expansion", "team": "8-25 AEs, 5-15 SDRs, 1-2 RevOps / GTM Eng", "github_tier": "Tier 3 (Executable Company Ontology & Knowledge Factory) + Tiers 1-2", "bottleneck": "Forecasts lie due to happy ears; expansion accounts sit untouched; AI tools hallucinate on stale docs; leaders lack objective visibility into rep call execution.", "hero_move": "Build Tier 3 Executable Company Ontology: 2-Axis Deal Stage Ontology, 7-Mark MEDDPICC Specificity Rubric (weakest field sets forecast tier), SQLite Historical Deal Graph, Q1-Q4 Question Grader, and ICM Context Capsules.", "traps": ["Letting multiple scripts/agents overwrite shared CRM or deal records without single-writer locks", "Treating LLM confidence scores as win probability without labelled error analysis", "Building 15 isolated point tools instead of one canon-and-views architecture"], "pillars": {"second_brain": {"priority": "DO NOW", "headline": "Canonical Knowledge Factory + Claim Contract", "what": "Separate Canon (single truth) from generated Views. Every public or sales claim carries status, evidence class, scope, counterexamples, and expiry.", "artifact": "Canon-and-Views Circuit + Claim Contract + 11 Knowledge Failure Modes", "time_to_value": "2-3 weeks", "metric": "Zero conflicting pricing, security, or proof claims across team"}, "ontology": {"priority": "DO NOW", "headline": "2-Axis Deal Stage Ontology + 7-Mark Specificity Rubric", "what": "Split commercial stage from forecast bar (weakest MEDDPICC field sets Best Case / Forecast / Commit). Map full Persona x BU x Industry x Maturity x Awareness.", "artifact": "Deal Stage Ontology + 7-Mark Rubric + Problem Ladder Matrix", "time_to_value": "2 weeks", "metric": "Forecast slip drops sharply; deal gaps auto-convert to ranked touches"}, "context": {"priority": "DO NOW", "headline": "Executable Context Capsules (ICM Routing)", "what": "Agents call one resolver (gtm_resolve) before acting to get exact fresh files, single-writers, rules, blast radius, and skills - zero bloated prompts.", "artifact": "ICM Folder Architecture + Verified Context Capsule API", "time_to_value": "2 weeks", "metric": "Agents read 10x less noise with far fewer stale hallucinations"}, "analysis": {"priority": "DO NOW", "headline": "Full Historical Deal Graph + Question Grading (Q1-Q4)", "what": "Join CRM deals, activities, emails, meetings, and Gong transcripts in SQLite. Grade thousands of seller questions, map Sankey stage flow, and mine expansion factors.", "artifact": "46-Table SQLite Deal Graph + Sankey/Heatmap + Expansion Radar", "time_to_value": "3 weeks", "metric": "Pinpoint exact win-rate lift by awareness level, persona & question depth"}, "skills": {"priority": "DO NOW", "headline": "Full Operating Library + Manager & Expansion Skills", "what": "Add manager-one-to-one, weekly-recap, expansion-weekly-review, custom-build, custom-champion-deck, order-form-request, and icm-review.", "artifact": "50+ Modular ICM Skills across AE, SDR, Manager & Expansion", "time_to_value": "3-4 weeks", "metric": "1:1s, QBRs, forecasts, and expansion reviews take 5 mins instead of 4 hours"}, "agents_evals": {"priority": "DO NOW", "headline": "First Blind Evals + Typed Classifiers on Real Traffic", "what": "Freeze deals, compare AI sweep next-move picks against top rep decisions, tag miss causes, and route low-confidence items to human review.", "artifact": "deal-worksheet blind eval + Named-Vector Classifier pilot", "time_to_value": "2-3 weeks", "metric": "Measured precision/recall on AI recommendations before scaling"}}}, {"id": "S4", "short": "S4: AI-Native Scale", "title": "Stage 4: AI-Native Compounding Revenue Machine", "arr": "$25M+ ARR (or Lean AI-Native $5M-$50M Pod)", "pmf": "Multi-Product / Multi-Segment Proven", "mmf": "Proven + continuous signal optimization", "team": "25+ Reps OR hyper-lean AI-native pods (1 GTM Eng : 5-10 Reps)", "github_tier": "Tier 4 (Self-Testing Machine, Evals & Formal Safety Loops) + Tiers 1-3", "bottleneck": "Silent AI drift, unmeasured prompt regressions, multi-agent race conditions, shadow integrations, and unsafe external writes at scale.", "hero_move": "Turn on Tier 4 Self-Verifying Loops: Named-Decision-Vector Classifiers, Continuous Blind Eval Worksheets, Append-Only Event Reducers with Locks, Formal TLA+ Safety Proofs, and Outcome-to-Ontology Feedback.", "traps": ["Chasing 'zero-human autonomous sales' instead of human-at-the-approval-gate leverage", "Deploying prompt edits without replay testing against frozen labelled episodes", "Measuring AI token activity instead of incremental pipeline, cycle speed, and win rate"], "pillars": {"second_brain": {"priority": "DO NOW", "headline": "Self-Checking Live Memory with Freshness Telemetry", "what": "Every source file carries freshness timestamps and automated drift alerts so stale product or competitor docs are flagged before any agent reads them.", "artifact": "Executable Ontology Studio + Freshness Heatmap + Auto-Drift Alerts", "time_to_value": "Ongoing", "metric": "Zero silent knowledge decay across global pods"}, "ontology": {"priority": "DO NOW", "headline": "Executable Ontology with AST Shadow-Wire Detection", "what": "Ontology is no longer documentation - code checks every script against declared single-writers, rules, and enforcement levels (L1 Architecture to L4 Prose).", "artifact": "AST Code-Truth Scanner + Enforcement Pyramid + Single-Writer Locks", "time_to_value": "2-3 weeks", "metric": "Shadow writes and schema drift caught automatically before commit"}, "context": {"priority": "DO NOW", "headline": "Cost-Bounded Dynamic Context Filtering", "what": "Small cheap decision models filter retrieved deal/transcript evidence by relevance before expensive reasoning models run, with strict token/spend caps.", "artifact": "Context Budgeter + Saved-Answer Hash Cache + Spend Stop", "time_to_value": "2 weeks", "metric": "60-80% lower inference cost with higher factual accuracy"}, "analysis": {"priority": "DO NOW", "headline": "Closed-Loop Attribution & Pre-Outcome Holdout Validation", "what": "Validate scoring models and signal triggers on held-out cohorts (pre-outcome cutoffs to kill hindsight bias). Outcomes automatically re-rank outbound recipes.", "artifact": "Holdout-Tested Scoring + Cohort Attribution + Miss-Cause Register", "time_to_value": "Ongoing", "metric": "Proven causal lift per signal, play, and skill revision"}, "skills": {"priority": "DO NOW", "headline": "Versioned, Audited & Role-Composed Skill Fleet", "what": "Every skill passes cold-walk ICM audits, version-pinned tests, and composes cleanly per role (AE, SDR, CSM, RevOps) via the 3-Box Engine / Company Pack split.", "artifact": "icm-review CI gate + 3-Box Multi-Company OS Composition", "time_to_value": "Ongoing", "metric": "10x rep capacity; new GTM plays ship safely across pods in hours"}, "agents_evals": {"priority": "DO NOW", "headline": "Named-Vector Classifiers + Blind Evals + TLA+ Formal Proofs", "what": "Run fast typed decision models with 'unsure' human escalation queues, blind AI-vs-human worksheets, append-only task reducers, and TLC model-checked safety invariants.", "artifact": "Jev Classifiers + Blind Eval Surface + 5 TLA+ Safety Models", "time_to_value": "3-4 weeks", "metric": "Mathematically proved send-gates and zero duplicate/leaked pipeline states"}}}], "pillar_meta": [{"id": "second_brain", "name": "Second Brain", "short": "Company Memory", "question": "Where does verified company truth live so AI & reps stop guessing?"}, {"id": "ontology", "name": "Ontology", "short": "Shared Rules & Objects", "question": "What are the exact stages, rubrics, personas, problems, and gates?"}, {"id": "context", "name": "Context", "short": "Right Info Per Task", "question": "What bounded context capsule does the model/rep read right before acting?"}, {"id": "analysis", "name": "Analysis", "short": "Strategy Compass", "question": "What CRM + transcript + funnel analysis tells us where quota actually comes from?"}, {"id": "skills", "name": "Skills", "short": "Repeatable Execution", "question": "Which exact plug-and-play workflows turn context into buyer progress?"}, {"id": "agents_evals", "name": "Agents & Evals", "short": "Loops & Safety Proofs", "question": "Which bounded loops, classifiers, blind evals, and safety gates keep quality compounding?"}], "skills_catalog": [{"id": "deal-health-check", "name": "Deal Health Check", "tier": "T1", "stage": "S0", "role": "Founder / AE", "visibility": "Public (Wave 1)", "job": "Answers 'what should I do next with this deal, why, and what is missing?' in one fixed 9-part pass.", "io": "Raw notes or deal packet -> Ranked next move + evidence gaps"}, {"id": "prepare-deal-call", "name": "Prepare Deal Call", "tier": "T1", "stage": "S0", "role": "Founder / AE", "visibility": "Public (Wave 1)", "job": "Separates facts, assumptions, and gaps; picks value hypothesis, maturity branch, proof, and 1 next step.", "io": "CRM + prior calls + emails -> Buyer-safe agenda + live call plan"}, {"id": "post-disco-email-plan-write", "name": "Follow-Up Plan & Write (2-Step Gate)", "tier": "T1", "stage": "S0", "role": "Founder / AE", "visibility": "Public (Wave 1)", "job": "Separates deciding the 1 buyer action & evidence map from prose writing, behind a hard human send gate.", "io": "Verified deal packet -> Source-mapped plan -> Pasteable draft"}, {"id": "gong-deal-cockpit", "name": "Gong Deal Cockpit & MEDDPICC", "tier": "T1", "stage": "S1", "role": "AE / Manager", "visibility": "Public (Wave 2)", "job": "Preserves verbatim buyer quotes, attaches them to problem nodes, and derives MEDDPICC from evidence only.", "io": "Gong/Granola transcript -> Updated packet + Gong paste diffs"}, {"id": "meeting-agenda", "name": "Buyer-Facing Meeting Agenda", "tier": "T1", "stage": "S1", "role": "AE", "visibility": "Public (Wave 2)", "job": "Translates deal packet objects into 4 crisp buyer-facing blocks without inventing promises.", "io": "Deal packet -> 4-block calendar agenda draft"}, {"id": "initial-proposal", "name": "Branded Initial Proposal", "tier": "T2", "stage": "S1", "role": "AE", "visibility": "Private (Company Pack)", "job": "Builds a 5-6 slide pricing proposal in buyer colors and attaches it to an unsent Gmail reply draft.", "io": "Quote scope + brand colors -> Branded PDF + reviewable draft"}, {"id": "discovery-map", "name": "Discovery Map & Pre-Call Router", "tier": "T2", "stage": "S2", "role": "AE / SDR", "visibility": "Public (Wave 2)", "job": "Places booked buyers red/amber/green across 6 questions and picks where the first call actually starts.", "io": "Booking + pre-call clues -> Call starting point + module route"}, {"id": "draft-sdr-pre-meeting-email", "name": "SDR-to-AE 1-2 Punch Pre-Disco", "tier": "T2", "stage": "S2", "role": "SDR / AE", "visibility": "Public (Wave 2)", "job": "Fills 19-row CHAMP handover from cold-call evidence and drafts SDR confirmation + AE value reply-all.", "io": "Cold call + HubSpot booking -> CHAMP rubric + 2 unsent drafts"}, {"id": "cold-outbound", "name": "13-Stage Signal Cold Outbound", "tier": "T2", "stage": "S2", "role": "SDR / AE / GTM Eng", "visibility": "Mechanism Public / Lists Private", "job": "Runs target search, dedupe, dated why-now tiering, persona check, 6-month rule, 3-layer sourced emails.", "io": "Campaign profile -> Verified sequence import + sourced copy"}, {"id": "trial-setup", "name": "Managed Trial & Buyer Deal Room", "tier": "T2", "stage": "S2", "role": "AE", "visibility": "Template Public / Live Private", "job": "Gates trial conditions, scopes written success criteria, builds mutual action plan Pod, runs weekly scoreboards.", "io": "Scoped trial -> Success brief + Deal Room Pod + Day-2 touches"}, {"id": "org-chart-mapping", "name": "Buying Committee & Org Chart Map", "tier": "T2", "stage": "S2", "role": "AE / SDR", "visibility": "Public (Wave 2)", "job": "Maps team, manager chain, and missing buying roles around an anchor contact for safe multi-threading.", "io": "Anchor contact + deal -> Prioritized thread map + reach-out asks"}, {"id": "meeting-to-deal", "name": "Meeting Close-Out & Qualification Gate", "tier": "T2", "stage": "S2", "role": "AE / SDR", "visibility": "Private (Live CRM Route)", "job": "Closes every held meeting in CRM, proves qualified vs DQ from evidence, creates and associates Deal.", "io": "Held meeting evidence -> CRM outcome + linked Deal record"}, {"id": "prepare-demo-proof", "name": "Object-Led Demo Proof Plan", "tier": "T2", "stage": "S2", "role": "AE / SE", "visibility": "Mechanism Public / Product Private", "job": "Maps buyer-supplied files and open pain questions directly to exact product proof moments.", "io": "Buyer brief + deal packet -> Timestamped demo proof plan"}, {"id": "daily-deal-refresh", "name": "Daily Deal OS Multi-Source Sync", "tier": "T3", "stage": "S3", "role": "GTM Eng / AE", "visibility": "Core Engine Public / Connectors Private", "job": "Refreshes Calendar, Gmail, HubSpot, and Gong; processes only changed sources; regenerates board.", "io": "Live source deltas -> Reconciled task store + freshness report"}, {"id": "ladder-read", "name": "Moment-by-Moment Ladder Read", "tier": "T3", "stage": "S3", "role": "Agent / GTM Eng", "visibility": "Public (Wave 2)", "job": "Reads unread calls, emails, and Slack moment by moment first, extracts themes, places typed ladder rows.", "io": "Unread source transcript -> Candidate reconcile file + action list"}, {"id": "manager-one-to-one", "name": "Evidence-Backed Manager 1:1 & Forecast", "tier": "T3", "stage": "S3", "role": "AE / VP Sales", "visibility": "Public (Wave 2)", "job": "Reuses timestamped packet evidence (record_id @ timestamp) for zero-fluff pipeline & decision reviews.", "io": "Open deal packets + task queue -> Concise 1:1 decision agenda"}, {"id": "weekly-recap", "name": "Weekly Business Recap & Themes Bet Ledger", "tier": "T3", "stage": "S3", "role": "AE / Leadership", "visibility": "Public (Wave 3)", "job": "Checks every bet from last week against reality, builds deal facts, drafts talk sheet and forecast email.", "io": "Week's live sources + 12-Themes -> Read-out sheet + forecast draft"}, {"id": "expansion-weekly-review", "name": "Expansion Funnel & Cohort Weekly Review", "tier": "T3", "stage": "S3", "role": "AE / SDR / RevOps", "visibility": "Private (Company Specific)", "job": "Pulls live calls, strict-domain emails, meetings, and signal cohorts; scores top 4 focus expansion accounts.", "io": "HubSpot + Cue + Sheet -> WoW funnel deltas + ranked focus accounts"}, {"id": "gtm-resolve", "name": "Executable Ontology Context Resolver", "tier": "T3", "stage": "S3", "role": "Agent / GTM Eng", "visibility": "Public (Wave 2)", "job": "Returns exact minimal files, freshness, single-writers, blast radius, and verifiers before any agent acts.", "io": "Task intent query -> Verified Context Capsule"}, {"id": "deal-worksheet", "name": "Blind Eval Worksheet (AI vs Human)", "tier": "T4", "stage": "S4", "role": "GTM Eng / Leader", "visibility": "Public (Wave 3)", "job": "Freezes a deal, locks AI sweep answers, captures human labels blind, reveals side-by-side miss causes.", "io": "Frozen deal copy -> Match/Partly/Miss diff + eval receipt"}, {"id": "icm-review", "name": "ICM Skill Architecture & Cold-Walk Audit", "tier": "T4", "stage": "S4", "role": "GTM Eng", "visibility": "Public (Wave 3)", "job": "Audits any skill or folder against 10 ICM invariants, runs a fresh-reader cold walk, flags dead files.", "io": "Skill folder -> Scored audit + target restructure map"}, {"id": "pstack-formal-verification", "name": "Formal Safety Verification (TLA+)", "tier": "T4", "stage": "S4", "role": "GTM Eng", "visibility": "Public (Wave 3)", "job": "Model-checks critical state machines (send approval gates, task dedup, deal vs non-deal leak guards).", "io": "State machine spec -> Exhaustive TLC invariant proof"}], "agents_catalog": [{"name": "1. Context Capsule Resolver (gtm_resolve)", "stage": "S3-S4", "job": "Runs before any agent starts work so the model loads only fresh, relevant files, single-writers, and rules.", "guardrail": "Deterministic Python index + file freshness checks; zero 8MB whole-manifest reads.", "leverage": "Cuts hallucination and token burn by 70%+ across every downstream skill."}, {"name": "2. Daily Source Watch & Deal Sweep Agent", "stage": "S2-S4", "job": "Scans Calendar, Gmail, HubSpot, and Gong deltas; detects owed buyer promises, unlogged meetings, and next moves.", "guardrail": "Read-only refresh; appends proposals to event store; never sends or edits CRM without exact approval.", "leverage": "Zero slipped buyer promises; replaces 90 mins of daily morning CRM triage."}, {"name": "3. Ladder Read Transcript Extractor", "stage": "S2-S4", "job": "Reads every new call/email moment by moment, extracts verbatim buyer quotes, and maps them to MEDDPICC rows.", "guardrail": "Strict source timestamp citations; separate facts from seller claims; dual verification check.", "leverage": "Keeps deal packets and Deal Rooms current within minutes of hanging up."}, {"name": "4. Named-Decision-Vector Classifier (Jev Pattern)", "stage": "S3-S4", "job": "Small, ultra-cheap typed decision model answering fixed Choice/Noul/Score questions (fit, proof route, uncertainty).", "guardrail": "Confidence threshold + explicit 'Unknown/Unsure' route to human review; hash-cached by input version.", "leverage": "Classifies 1,000s of accounts/calls for pennies with auditable probabilities."}, {"name": "5. Blind Eval & Miss-Cause Grader", "stage": "S4", "job": "Runs candidate prompts/models on frozen deals with writes off, compares against human labels, logs failure taxonomy.", "guardrail": "Protocol isolation + pre-outcome cutoffs (kills hindsight bias); never auto-promotes unverified edits.", "leverage": "Turns vague 'AI feels better' guesses into compounding weekly accuracy gains."}, {"name": "6. Signal-to-Campaign Outbound Hunter", "stage": "S2-S4", "job": "Detects dated triggers (hiring, champion moved, competitor stack, new office), checks 6-month suppression, drafts sourced copy.", "guardrail": "Suppression check + phone line-type check + human approval before sequence enrollment.", "leverage": "Replaces spray-and-pray lists with high-intent, dated why-now conversations."}, {"name": "7. Formal Safety Gate Verifier (TLA+ / AST)", "stage": "S4", "job": "Exhaustively proves safety invariants (no unapproved send, no open deal leaking to Non-Deal, no duplicate task replay).", "guardrail": "Pre-commit hook + morning sync verifier; blocks merges if invariants break.", "leverage": "Makes AI GTM systems safe enough for CROs, InfoSec, and enterprise teams to trust."}], "analyses_catalog": [{"name": "1. CRM + Gong Transcript Retrospective", "stage": "S1-S4 (Or Day 1 if Data-Rich)", "inputs": "Closed-won & closed-lost CRM dates + full Gong transcripts + email timelines", "reveals": "Where deals actually died vs what reps typed in CRM; verbatim buying triggers; exact stage drop-off Sankey.", "why_sexy": "Exposes hidden buyer states and 'happy ears' in 5 minutes - every VP Sales wants this immediately."}, {"name": "2. Competing-Recipe Funnel Maths", "stage": "S2-S4", "inputs": "Conversion rates split by Source x Persona x Trigger x ACV + daily dial/email caps", "reveals": "Which exact recipes mathematically reach 100% / 200% / 300% of quota vs recipes that can never get there.", "why_sexy": "Replaces random 'make 50 dials' management with real unit economics of pipeline."}, {"name": "3. Seller Question Quality Grading (Q1-Q4)", "stage": "S2-S4", "inputs": "Call transcripts graded against the 7-mark buyer specificity rubric", "reveals": "Which reps ask surface feature questions (Q1) vs impact/metric/decision questions (Q3-Q4) - linked to win rate.", "why_sexy": "Objective, evidence-backed call coaching across thousands of questions without managers listening to 40 hours of calls."}, {"name": "4. Won-Reason to Public Signal Proxy Mining", "stage": "S2-S4", "inputs": "Buyer-confirmed won scenarios matched against public triggers (job ads, tech stack, expansions, org moves)", "reveals": "Which public clues predict the same pain before the prospect ever fills out a form.", "why_sexy": "Connects closed-won truth straight back into outbound targeting so outreach compounds."}, {"name": "5. Problem x Persona x Maturity x Awareness Heatmap", "stage": "S3-S4 (Or Day 1 if Data-Rich)", "inputs": "Historical calls coded by persona, business unit, buyer maturity (KT0-KT4), and awareness (S0-S4)", "reveals": "Which segments win at 38% (outcome-aware) vs 0% (generic AI curiosity) and which 'Problem 1' lead magnet converts each.", "why_sexy": "Eliminates wasted demos and turns outbound into tailored value offers."}, {"name": "6. Inbound Decay & Expansion White-Space Audit", "stage": "S2-S4", "inputs": "24-month MQL cohorts + first-win footprint + later seat growth / new buying units", "reveals": "Why historical inbound dried up (traffic vs intent vs routing) and what actually makes existing accounts expand.", "why_sexy": "Replaces panic over missing MQLs with forensic clarity and predictable NRR."}], "context_packs": [{"name": "1. Company & Product Truth Pack", "stage": "S1+", "contains": "Verified product capabilities, hard product limits, dated Trial/ABM/Pricing rulings, security posture, and cleared proof links.", "prevents": "Reps or AI over-promising features, quoting stale prices, or arguing over trial eligibility."}, {"name": "2. Problem x Persona x Maturity Matrix Pack", "stage": "S1+", "contains": "Verbatim buyer pain, day-to-day workflow, observable behaviours, business value owner, awareness level, and Problem 1 opener.", "prevents": "Generic feature pitching and tone-deaf cold outreach to the wrong seniority level."}, {"name": "3. Live Deal Packet & Evidence Capsule", "stage": "S0+", "contains": "Chronological dated quotes, MEDDPICC 7-mark bar state, open buyer asks, our owed promises, stakeholder roles, and next gate.", "prevents": "AI hallucinating deal status, forgetting commitments, or re-asking answered discovery questions."}, {"name": "4. ICM Skill & Rule Routing Pack", "stage": "S3+", "contains": "Single-home rules, enforcement levels (L1-L4), single-writer locks, and minimal file pointers per intent via gtm_resolve.", "prevents": "Agents reading 8MB manifests, inventing parallel stores, or clobbering shared files."}, {"name": "5. Historical Win/Loss Proof & Dialogue Tree Pack", "stage": "S2+", "contains": "Comparable won deal chains (Problem -> Cause -> Impact -> Answer -> Proof) and 'Buyer said X -> ask Y' probe families.", "prevents": "Weak generic objection handling and unsupported ROI claims on live calls."}], "github_status": {"last_sessions": [{"date": "Architecture", "ref": "4-Tier Menu", "title": "Output-First Public Reference Blueprint", "decided": "One clean open-source MIT repository structured around the 4-Tier Value Menu ('Output First, Systems Underneath'), neutral engineering framing, fictional Northstar Ops compliance SaaS fixtures (examples/sample-b2b/), and a static GitHub Pages showcase."}, {"date": "Governance", "ref": "3-Box Split", "title": "3-Box Separation & External Leak Firewall", "decided": "Strictly isolate Box 1 (Generic Engine), Box 2 (Swappable Company Pack), and Box 3 (Local Live Data never in Git), enforced by checks/leak_check.py reading an external denylist outside any Git repo."}], "current_state": {"plan_locked": true, "local_repo_created": true, "leak_guard_installed": true, "gh_cli_installed": true, "global_gitconfig_set": true, "blockers": ["Keep ~/.config/gtm-public-guard/denylist.txt strictly outside any Git repository before staging commits.", "Run python3 checks/leak_check.py --target . and python3 checks/validate.py before every public release."]}, "four_tiers": [{"tier": "Tier 1: Immediate Output", "promise": "Better rep output today with zero new tools or CRM cleanup.", "public_slice": "3 complete plug-and-play AE skills (deal-health-check, prepare-deal-call, follow-up-plan-and-write) + Before/After receipts + 1-page wider workflow map.", "private_farm": "45+ specialized internal skills, live CRM/Gmail/Gong auto-sync scripts, and company-specific copy banks.", "demo_page": "deal-room-demo.html"}, {"tier": "Tier 2: Visual Workflows", "promise": "Actually easier than how teams sell today (replaces 9 CRM tabs with 1 view).", "public_slice": "Static compiled GitHub Pages dashboards: 1-Screen Deal Glance, Call Card, 6-family Dialogue Tree, Q1-Q4 Question Grader, Quota Funnel Calculator, and Mutual Action Plan Deal Room.", "private_farm": "Full 42 vague-answer families, 330+ real call snippets, live probe playbooks, and writable localhost server write APIs.", "demo_page": "deal-room-demo.html"}, {"tier": "Tier 3: Company Ontology & Knowledge Factory", "promise": "Stop fake forecasts, stage inflation, and AI guesswork.", "public_slice": "Full 2-Axis Deal Stage Ontology JSON + visual map, 7-Mark specificity rubric (1 fully worked MEDDPICC field), empty 46-table SQLite Deal Graph DDL + fake data seeder, Source Resolver, Claim Contract, and 11 Knowledge Failure Modes.", "private_farm": "Complete 8-field element-bar matrix, vertical persona behaviour ladders, real market intelligence corpus, and live company data.", "demo_page": "maturity-matrix.html"}, {"tier": "Tier 4: Self-Testing Machine & Safety Loops", "promise": "Prove the AI works every week and prevent silent drift or unsafe sends.", "public_slice": "Runnable 4-axis Named-Vector classifier (with confidence threshold + unsure queue), Blind Eval Worksheet + sample diff report, append-only task event reducer, icm-review audit, and TLA+ send-gate model.", "private_farm": "Production classifier prompt bank, tuned routing thresholds, real golden eval dataset, real decision history, and live connector runners.", "demo_page": "circuit-xray.html"}], "three_boxes": [{"box": "Box 1: Generic Engine (GitHub)", "visibility": "Public demo (gtm-brain) + Private full OS (gtm-brain-os)", "holds": "Working cockpit UI, Deal Room, empty SQLite DDL blueprint, ontologies, 7-mark rubric framework, generic skills, eval harness, TLA+ models, and fictional examples/sample-b2b/ fixtures.", "rule": "Zero employer names, zero customer names, zero real transcripts, zero credentials."}, {"box": "Box 2: Company Pack (Per Client / Company)", "visibility": "Private per company / consulting engagement", "holds": "Product truth, pricing & packaging rules, buyer personas, Problem x Persona matrix, talk tracks, Deal Room MAP templates, and HubSpot/Gong field mappings.", "rule": "Swappable config folder so any startup or sales team installs the OS in days instead of months."}, {"box": "Box 3: Local Live Data (Never in Git)", "visibility": "Strictly local / company-governed storage", "holds": "Each rep's API/OAuth keys, live SQLite deals, Gong transcripts, Gmail/Calendar syncs, daily tasks, and role setting (ae vs sdr).", "rule": "Hard-blocked by .gitignore + pre-commit hook + GitHub Actions CI firewall."}]}, "northstar_demo": {"company": "Northstar Ops", "category": "Fictional B2B Compliance & Audit Workflow SaaS (examples/sample-b2b/)", "deals": [{"slug": "meridian-health", "name": "Meridian Health Systems", "acv": "$68,000", "stage": "Stage 3: Solution Proof", "forecast_tier": "Best Case (capped by Economic Buyer & Paper Process)", "owner_persona": "VP Quality & Compliance (Dr. Hannah Patel)", "weakest_fields": ["Economic Buyer (Mark 2/7)", "Paper Process (Mark 1/7)"], "next_move": "Co-author 1-page CFO audit-fine risk case with Hannah before Tuesday readout; lock InfoSec questionnaire owner.", "meddpicc": [{"field": "Metrics", "mark": 5, "quote": "Last ISO re-audit cost 420 staff hours across 6 clinics; CFO wants 50% cut before Q3 inspection. [call-02 @ 14:22]"}, {"field": "Economic Buyer", "mark": 2, "quote": "Hannah says CFO David Chen signs over $50K, but we have not met him or confirmed his criteria. [call-02 @ 31:05]"}, {"field": "Decision Criteria", "mark": 6, "quote": "Must export immutable audit logs, integrate Okta SSO, and allow non-technical clinic leads to update SOPs. [call-01 @ 19:40]"}, {"field": "Decision Process", "mark": 4, "quote": "Pilot readout 24 May -> InfoSec check -> CFO sign-off; exact legal review SLA still unconfirmed. [email-04]"}, {"field": "Paper Process", "mark": 1, "quote": "No redline owner, procurement portal, or MSA template requested yet. [GAP]"}, {"field": "Identify Pain", "mark": 6, "quote": "Three clinics failed evidence retrieval drills in Feb because SOP changes lived in 14 local PDFs. [call-01 @ 08:11]"}, {"field": "Champion", "mark": 5, "quote": "Hannah shared internal audit findings and booked clinic leads, but has not yet introduced David Chen. [call-02 @ 36:18]"}, {"field": "Competition", "mark": 4, "quote": "Status quo (SharePoint + spreadsheets) plus LegacyVault (too rigid for clinic managers). [call-01 @ 25:50]"}], "retrospective": [{"date": "02 Apr", "crm": "CRM: Discovery Created ($45K)", "gong": "Gong @ 08:11: Buyer revealed 3 failed clinic evidence drills and $180K fine exposure (under-scoped in CRM).", "flag": "Signal Missed in CRM"}, {"date": "11 Apr", "crm": "CRM: Moved to Demo Completed", "gong": "Gong @ 27:40: Clinic leads loved SOP editing, but IT Lead quietly flagged Okta SCIM provisioning requirement.", "flag": "Hidden Technical Gate"}, {"date": "19 Apr", "crm": "CRM: Marked 'Commit' by Rep", "gong": "Gong @ 31:05: Champion admitted CFO has never seen the business case and legal takes 4 weeks.", "flag": "Stage Inflation Caught by 7-Mark Bar"}], "deal_room": [{"milestone": "Audit failure baseline & 3-clinic pilot scope signed", "owner": "Buyer (Hannah)", "due": "14 May", "status": "Done"}, {"milestone": "Live sandbox proof with Okta SSO + immutable log export", "owner": "Seller (SE)", "due": "18 May", "status": "Done"}, {"milestone": "1-page CFO Audit Risk Case co-edited", "owner": "Mutual", "due": "22 May", "status": "In Progress"}, {"milestone": "InfoSec SOC2 & DPA packet cleared (pre-loaded in shelf)", "owner": "Buyer IT (Samir)", "due": "26 May", "status": "At Risk"}, {"milestone": "CFO 15-min executive alignment & MSA redlines", "owner": "Buyer (David Chen)", "due": "02 Jun", "status": "Blocked (No Intro Yet)"}]}, {"slug": "alder-bank", "name": "Alder Regional Bank", "acv": "$115,000", "stage": "Stage 4: Commercial Validation", "forecast_tier": "Forecast (all fields >= Mark 4; Paper Process Mark 5)", "owner_persona": "Chief Risk Officer (Martin Okafor)", "weakest_fields": ["Competition (Mark 4/7)"], "next_move": "Send redlined MSA and deployment schedule to Procurement by Thursday 14:00; hold signature review call Friday.", "meddpicc": [{"field": "Metrics", "mark": 6, "quote": "CRO confirmed $240K annual external audit-prep fee reduction and 9-day faster board reporting. [call-03 @ 09:14]"}, {"field": "Economic Buyer", "mark": 6, "quote": "Martin Okafor (CRO) owns $150K risk-tech budget and attended pilot sign-off personally. [call-03 @ 02:10]"}, {"field": "Decision Criteria", "mark": 6, "quote": "Passed all 4 mandatory bank controls in 14-day sandbox test; sign-off email received. [email-09]"}, {"field": "Decision Process", "mark": 5, "quote": "Vendor Risk Committee approved 12 May; Board memo submitted; Procurement reviewing Order Form. [email-11]"}, {"field": "Paper Process", "mark": 5, "quote": "Standard DPA accepted; 2 minor liability clauses with Legal; target signature 29 May. [email-12]"}, {"field": "Identify Pain", "mark": 7, "quote": "Regulator issued formal observation on policy version drift across 19 branches; hard 90-day remediation deadline. [call-01 @ 06:44]"}, {"field": "Champion", "mark": 6, "quote": "Head of Operational Risk built internal slide deck and ran branch pilot without seller prompting. [call-02 @ 41:12]"}, {"field": "Competition", "mark": 4, "quote": "Shortlisted vs AuditGrid; AuditGrid failed branch-manager usability test, though cheaper by 15%. [call-03 @ 22:08]"}], "retrospective": [{"date": "10 Mar", "crm": "CRM: Inbound Demo Request", "gong": "Gong @ 06:44: Hard 90-day regulator remediation deadline confirmed immediately (S3 Outcome-Aware buyer).", "flag": "High-Win S3 Pattern"}, {"date": "24 Mar", "crm": "CRM: Managed Pilot Started", "gong": "Gong @ 15:30: CRO joined kickoff and signed 4 measurable exit criteria in the Buyer Deal Room.", "flag": "EB Engaged Early"}, {"date": "12 May", "crm": "CRM: Procurement & Legal", "gong": "Email-11: Vendor Risk cleared in 6 days because Security Shelf was shared on Call 2.", "flag": "Pre-Emptive Shelf Win"}], "deal_room": [{"milestone": "Regulator remediation criteria locked (4 controls)", "owner": "Mutual", "due": "24 Mar", "status": "Done"}, {"milestone": "19-branch policy drift sandbox test passed", "owner": "Buyer (Ops Risk)", "due": "18 Apr", "status": "Done"}, {"milestone": "Vendor Risk & InfoSec pack cleared", "owner": "Buyer InfoSec", "due": "12 May", "status": "Done"}, {"milestone": "Final 2 MSA redlines approved by Legal", "owner": "Mutual Legal", "due": "25 May", "status": "In Progress"}, {"milestone": "Order form countersigned & Q3 kickoff booked", "owner": "Buyer (CRO)", "due": "29 May", "status": "On Track"}]}, {"slug": "kestrel-logistics", "name": "Kestrel Cold-Chain Logistics", "acv": "$42,000", "stage": "Stage 2: Discovery & Scope", "forecast_tier": "Pipeline Only (capped by Metrics Mark 1 & Pain Mark 2)", "owner_persona": "Operations Manager (Tom Becker)", "weakest_fields": ["Metrics (Mark 1/7)", "Economic Buyer (Mark 1/7)"], "next_move": "Test urgency before building custom demo: ask Tom what breaks if nothing changes before peak winter audit.", "meddpicc": [{"field": "Metrics", "mark": 1, "quote": "Tom says 'would save us a bunch of time' - zero hours, fines, or error rates quantified. [call-01 @ 16:40]"}, {"field": "Economic Buyer", "mark": 1, "quote": "Unknown who signs >$25K; Tom said 'probably Finance or COO'. [call-01 @ 28:15]"}, {"field": "Decision Criteria", "mark": 2, "quote": "Mentioned 'easy mobile checklists for depot drivers', nothing ranked. [call-01 @ 11:02]"}, {"field": "Decision Process", "mark": 1, "quote": "No timeline or evaluation steps agreed. [GAP]"}, {"field": "Paper Process", "mark": 0, "quote": "Not discussed. [GAP]"}, {"field": "Identify Pain", "mark": 2, "quote": "General annoyance with paper clipboards; no confirmed failed audit or churn event. [call-01 @ 07:30]"}, {"field": "Champion", "mark": 2, "quote": "Friendly on call, asked for 'pricing sheet to look at next month'. [call-01 @ 29:10]"}, {"field": "Competition", "mark": 3, "quote": "Status quo paper + Excel; no active rival evaluation. [call-01 @ 19:00]"}], "retrospective": [{"date": "08 May", "crm": "CRM: Cold Call Booked -> Held", "gong": "Gong @ 07:30: Buyer curious about AI checklists (S1 Curious), zero active remediation deadline.", "flag": "Low-Intent S1 Risk"}, {"date": "09 May", "crm": "CRM: Rep requested custom SE build", "gong": "Deal Health Check blocked SE burn until Tom quantifies depot error cost or introduces Ops Director.", "flag": "SE Burn Prevented"}], "deal_room": [{"milestone": "Quantify failed temperature-log cost per depot", "owner": "Buyer (Tom)", "due": "21 May", "status": "Open Gate"}, {"milestone": "15-min problem alignment with Ops Director", "owner": "Mutual", "due": "26 May", "status": "Not Scheduled"}]}], "dialogue_tree": [{"family": "Vague Urgency ('Just exploring AI tools for next year')", "buyer_quote": "We do not have a hard deadline right now, we are mostly seeing what AI compliance tools are out there.", "trap_question": "Q1 (Weak): 'Great, let me show you our AI workflow builder so you can see how fast it is!' -> 12% win rate trap.", "best_probe": "Q4 (High-Leverage): 'Makes total sense. Usually when teams look early, something specific happened in the last audit or a new regulation is coming in Q4 that put this on the radar - what triggered the look right now?'", "what_it_tests": "Separates S1 Tech Curiosity (12% win) from S3 Outcome-Aware (38% win) inside 30 seconds."}, {"family": "Premature Pricing Ask ('Just send me a quote for 50 seats')", "buyer_quote": "Can you just email over pricing for 50 users so I can socialize it with my boss?", "trap_question": "Q1 (Weak): 'Sure, I will send our standard rate card right after this call.' -> Ghosts 70% of the time.", "best_probe": "Q4 (High-Leverage): 'Happy to give you a real range right now: $35K to $65K depending on SSO and audit logs. When you put that number in front of your CFO, what problem cost are they going to weigh it against?'", "what_it_tests": "Tests Economic Buyer access and Metrics before you lose control of the frame."}, {"family": "Status Quo ('We already built a SharePoint library')", "buyer_quote": "Our team already stores all SOPs in SharePoint and sends quarterly reminders by email.", "trap_question": "Q2 (Feature Pitch): 'Unlike SharePoint, Northstar Ops has automated version control and dashboards.'", "best_probe": "Q4 (High-Leverage): 'SharePoint is great for storing files. Where we usually see teams hit a wall is 6 months later during a live audit when an inspector asks for proof that every site actually read version 4 - how cleanly can you pull that proof today?'", "what_it_tests": "Exposes Retrieval & Transfer Failure (Knowledge Failure Modes #8 and #9) without insulting their current setup."}, {"family": "Hidden Security Blocker ('IT will take a quick look later')", "buyer_quote": "We do not need IT on the next call, they just rubber-stamp tools once we pick one.", "trap_question": "Q1 (Happy Ears): 'Sounds good, we will bring IT in once we get to contract stage.' -> Adds 6-week slip.", "best_probe": "Q4 (High-Leverage): 'Good to hear they move fast. On the last software tool your team bought that touched employee data, how many weeks did InfoSec take between questionnaire and sign-off, and what tripped them up?'", "what_it_tests": "Uncovers real Paper Process & InfoSec lead time using past behaviour, not optimistic guesses."}], "blind_eval_sample": {"deal": "Meridian Health Systems (Frozen Snapshot 19 Apr)", "classifier_axes": [{"axis": "Buying Readiness (S0-S4)", "prediction": "S3 Outcome-Aware", "confidence": 0.91, "route": "Auto-Accept"}, {"axis": "Next Move Class", "prediction": "Build EB Business Case", "confidence": 0.86, "route": "Auto-Accept"}, {"axis": "InfoSec Risk Level", "prediction": "High (Okta SCIM + PHI)", "confidence": 0.61, "route": "Unsure Queue -> Human Review"}, {"axis": "Forecast Tier Cap", "prediction": "Best Case (Not Commit)", "confidence": 0.94, "route": "Auto-Accept"}], "diff_rows": [{"item": "Forecast Tier", "ai": "Best Case (Paper Process Mark 1)", "human": "Best Case (Paper Process Mark 1)", "grade": "Match", "cause": "7-Mark weakest-field rule worked cleanly"}, {"item": "Primary Next Action", "ai": "Send InfoSec SOC2 packet to Hannah", "human": "Co-author CFO risk case first; copy Samir on SOC2", "grade": "Partly", "cause": "AI prioritized technical gate over Economic Buyer gap"}, {"item": "Hidden Technical Risk", "ai": "Flagged Okta SCIM from Call 2 @ 27:40", "human": "Confirmed critical; rep missed it in CRM notes", "grade": "Match", "cause": "Verbatim transcript read beat CRM summary"}, {"item": "Follow-Up Email Draft", "ai": "Proposed 3 asks in 1 email", "human": "Trimmed to 1 ask (CFO readout date) + link to Deal Room", "grade": "Miss", "cause": "Skill rule '1 buyer action per email' violated -> added to regression test"}]}}, "proof_screenshots": [{"group": "Core Funnel & Activity Proof", "title": "1. Emails Sent, Reply & Positive Conversion Rates", "surface": "index.html#tiers", "local_scale": "4,890 emails indexed in Deal Graph; cadence & sequence triage live", "what_it_proves": "High-signal 3-layer sourced outbound beats volume spam, with strict stop rules and reply triage.", "anonymise_recipe": "Keep exact reply %, positive %, bounce %, and campaign tier labels; mask prospect names, domains, and employer product names.", "audience": "VP Sales · Founders · GTM Eng"}, {"group": "Core Funnel & Activity Proof", "title": "2. End-to-End Conversion Rates by Competing Recipe", "surface": "index.html#deal-graph", "local_scale": "284 deal records / 64 detailed deals across awareness & maturity tiers", "what_it_proves": "Proves why blended funnel maths lies (e.g. outcome-aware S3 buyers convert 3x higher than curious S1 buyers).", "anonymise_recipe": "Show relative lift (e.g. 3.2x) or percentage bands with sample sizes (n=300+ calls); remove employer name and internal SKU names.", "audience": "CRO · Founders · RevOps"}, {"group": "Core Funnel & Activity Proof", "title": "3. Full TAM Mapping & Accounts Added to CRM", "surface": "index.html#tiers", "local_scale": "410 companies · 1,820 contacts · 640 leads · 12,450 activities", "what_it_proves": "Systematic territory coverage: whitespace tracking, deduplication, enrichment waterfalls, and 6-month suppression guardrails.", "anonymise_recipe": "Show total territory slices, dedupe counts, phone-type verification rates, and tier distribution; blur company lists and HubSpot portal IDs.", "audience": "GTM Eng · RevOps · Founders"}, {"group": "Core Funnel & Activity Proof", "title": "4. Meetings Booked, Show Rates & SDR-to-AE Handover", "surface": "deal-room-demo.html", "local_scale": "518 meetings tracked (342 calls logged) with live Meetings Gate & SDR Scorecard", "what_it_proves": "Closes the black hole between booked, held, and qualified via CHAMP pre-meeting routing and automated close-out gates.", "anonymise_recipe": "Show booked -> held -> qualified funnel rates and pre-meeting readiness score; replace rep & buyer names with Role A / Account #14.", "audience": "VP Sales · SDR Leaders · AEs"}, {"group": "Core Funnel & Activity Proof", "title": "5. Pipeline Generated & Source Attribution", "surface": "index.html", "local_scale": "Live multi-channel attribution separating self-sourced outbound, expansion, inbound, and partner recipes", "what_it_proves": "Connects specific signal campaigns and skills directly to qualified pipeline created, not vanity activity counts.", "anonymise_recipe": "Index pipeline dollars to 1.0x baseline or use ACV bands ($25K-$50K, $50K+) so exact private revenue is never disclosed.", "audience": "CRO · Hiring Managers · Founders"}, {"group": "Core Funnel & Activity Proof", "title": "6. Closed Deals, Sales Cycle & Expansion Multipliers", "surface": "index.html#deal-graph", "local_scale": "8,410 typed graph links connecting first-win footprints to later expansion wins", "what_it_proves": "Shows verifiable commercial closing ability paired with systematic expansion-factor engineering.", "anonymise_recipe": "Publish anonymized Impact Chains (Problem -> Cause -> Impact -> Answer -> Proof), cycle-day deltas, and % attainment without naming private clients.", "audience": "AI-Native AE Leaders · Founders"}, {"group": "High-Leverage Systems Proof ('The Sexy Stuff')", "title": "7. Transcript + CRM Retrospective (Sankey & Divergence)", "surface": "index.html#deal-graph", "local_scale": "46-table SQLite Deal Graph joining HubSpot history, Gong transcripts & email threads", "what_it_proves": "Exposes the gap between what CRM says happened and what buyers actually said on recorded calls.", "anonymise_recipe": "Render live Sankey/Heatmap on Northstar Ops dummy dataset OR redact account/rep labels on real aggregated cohort view.", "audience": "Founders · CROs · GTM Eng"}, {"group": "High-Leverage Systems Proof ('The Sexy Stuff')", "title": "8. Gong Transcript Scanning & Q1-Q4 Question Grading", "surface": "maturity-matrix.html?tab=demos", "local_scale": "1,640 seller questions graded · 920 verbatim buyer snippets indexed", "what_it_proves": "Automated extraction of buyer objections into a live Dialogue Tree and objective seller question coaching.", "anonymise_recipe": "Show aggregate Q1-Q4 score distribution + verbatim snippet mechanics using synthetic Northstar Ops quotes.", "audience": "VP Sales · Enablement · GTM Eng"}, {"group": "High-Leverage Systems Proof ('The Sexy Stuff')", "title": "9. 1-Screen Deal Breakdowns & Weakest-Field Forecast Gate", "surface": "deal-room-demo.html", "local_scale": "8-field MEDDPICC evidence lines + 7-mark specificity rubric + live Operate X-Ray into Studio V4", "what_it_proves": "Replaces 9 CRM tabs and happy-ears forecasting with one evidence-linked screen per deal.", "anonymise_recipe": "Capture live interactive Deal Glance on Northstar Ops dummy deals so visitors can click every line safely.", "audience": "VP Sales · AEs · Founders"}, {"group": "High-Leverage Systems Proof ('The Sexy Stuff')", "title": "10. Deal Rooms (Internal Cockpit + External Mutual Action Plan)", "surface": "circuit-xray.html", "local_scale": "20 modular skills · 5 TLA+ formal safety models · Deal Room Pod generator", "what_it_proves": "Bridges internal AI orchestration straight into buyer-facing mutual action plans with pre-emptive security/ROI shelves.", "anonymise_recipe": "Showcase full interactive Northstar Ops Deal Room & Studio V4 topology with zero employer logos, pricing, or customer names.", "audience": "All 4 Audiences (Flagship Centerpiece)"}]};
+
+const state = {
+  tab: 'matrix',
+  // Default to the real-world High-ARR Broken Engine (Legacy PLG Pattern) so jagged diagnostics shine immediately
+  diag: { arr: 3, pmf: 1, mmf: 0, team: 1, recordings: 2, crm: 0, process: 1, forecast: 0, brain: 0, pp: 1 },
+  selCell: { stageId: 'S1', pillarId: 'analysis' },
+  demoIdx: 0,
+  demoDealSlug: 'meridian-health',
+  demoTreeIdx: 0,
+  checks: {},
+  pmfChecks: {}
+};
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+function pillClass(prio){
+  if(prio === 'DO NOW') return 'pill-now';
+  if(prio === 'PREREQ') return 'pill-prereq';
+  if(prio === 'NEXT') return 'pill-next';
+  return 'pill-trap';
+}
+function cellClass(prio){
+  if(prio === 'DO NOW') return 'c-now';
+  if(prio === 'PREREQ') return 'c-prereq';
+  if(prio === 'NEXT') return 'c-next';
+  return 'c-trap';
+}
+
+function normVal(key, rawVal){
+  const dim = DATA.dimensions.find(d => d.key === key);
+  const maxIdx = Math.max(1, dim.options.length - 1);
+  return rawVal / maxIdx; // 0.0 to 1.0
+}
+
+function detectMismatches(){
+  const d = state.diag;
+  const active = [];
+  const byId = Object.fromEntries(DATA.mismatches.map(m => [m.id, m]));
+  // 1. Data-rich, brain-poor
+  if(d.recordings >= 2 && (d.pmf <= 2 || d.brain <= 1 || d.pp <= 1)){
+    active.push(byId.mm_data_rich_brain_poor);
+  }
+  // 2. High ARR masking weak sales PMF / broken inbound
+  if(d.arr >= 3 && (d.pmf <= 2 || d.mmf === 0)){
+    active.push(byId.mm_high_arr_no_sales_pmf);
+  }
+  // 3. Process theater & optics lock
+  if(d.crm === 0 || d.process === 1 || d.forecast === 0){
+    active.push(byId.mm_process_theater_optics);
+  }
+  // 4. Graveyard second brain
+  if(d.brain === 1){
+    active.push(byId.mm_graveyard_wiki);
+  }
+  // 5. Small brand-new team inside big revenue targets
+  if(d.arr >= 3 && d.team <= 1){
+    active.push(byId.mm_small_team_big_org);
+  }
+  // 6. Unqualified meeting volume trap
+  if(d.mmf === 0 && (d.process <= 1 || d.crm === 0) && d.team >= 1){
+    active.push(byId.mm_vanity_meetings_trap);
+  }
+  return active;
+}
+
+function computeDiagnosis(){
+  const d = state.diag;
+  // Compute both Commercial Scale (ARR + Recordings) vs Operating Maturity (PMF, MMF, CRM, Process, Forecast, Brain, PP)
+  const opDims = ['pmf', 'mmf', 'crm', 'process', 'forecast', 'brain', 'pp'];
+  const opAvg = opDims.reduce((acc, k) => acc + normVal(k, d[k]), 0) / opDims.length;
+  const vals = DATA.dimensions.map(dim => normVal(dim.key, d[dim.key]));
+  const spread = Math.max(...vals) - Math.min(...vals);
+
+  let idx = Math.round(opAvg * 4);
+  if(d.pmf === 0 && idx > 0) idx = 0;
+  if(d.pmf === 1 && idx > 1) idx = 1;
+  idx = Math.max(0, Math.min(4, idx));
+
+  const mms = detectMismatches();
+  const jagged = spread >= 0.50 || mms.length >= 2;
+  return {
+    baseStage: DATA.stages[idx],
+    opScorePct: Math.round(opAvg * 100),
+    scalePct: Math.round(((normVal('arr', d.arr) + normVal('recordings', d.recordings)) / 2) * 100),
+    spreadPct: Math.round(spread * 100),
+    jagged,
+    mismatches: mms
+  };
+}
+
+function renderProvStrip(){
+  const L = DATA.live;
+  const ghStatus = L.github_scaffolded
+    ? '<span class="pill pill-now">Static Public Showcase · Zero Private Data</span>'
+    : '<span class="pill pill-partial">GitHub Plan Locked · 0% Scaffolded Yet</span>';
+  document.getElementById('provStrip').innerHTML = `
+    <div class="prov-metrics">
+      <span class="prov-item">Northstar Ops Benchmark Scale: <strong>${L.activities.toLocaleString()}</strong> CRM activities</span>
+      <span class="prov-item"><strong>${L.contacts.toLocaleString()}</strong> contacts</span>
+      <span class="prov-item"><strong>${L.deals_records.toLocaleString()}</strong> deals</span>
+      <span class="prov-item"><strong>${L.graded_questions.toLocaleString()}</strong> graded questions</span>
+      <span class="prov-item"><strong>${L.skills_count}</strong> skills</span>
+      <span class="prov-item"><strong>${L.sqlite_tables}</strong> SQLite tables</span>
+      <span class="prov-item"><strong>${L.tla_models}</strong> TLA+ proofs</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      ${ghStatus}
+      <span style="font-family:var(--f-mono);font-size:10.5px;color:var(--muted)">Updated ${esc(L.generated_at)}</span>
+    </div>
+  `;
+}
+
+function renderPresets(){
+  document.getElementById('presetsBar').innerHTML =
+    '<span class="presets-label">Real-World Archetypes:</span>' +
+    DATA.presets.map(p => {
+      const active = Object.keys(state.diag).every(k => state.diag[k] === p.vals[k]);
+      return `<button type="button" class="preset-chip ${p.kind}${active?' active':''}" data-preset="${p.id}">
+        <span>${esc(p.label)}</span><span class="ptag">${esc(p.tag)}</span>
+      </button>`;
+    }).join('');
+}
+
+function renderDimControls(){
+  document.getElementById('dimControls').innerHTML = DATA.dimensions.map(dim => `
+    <div class="dim-group">
+      <div class="dim-label"><span>${esc(dim.label)}</span></div>
+      <div class="opt-row">
+        ${dim.options.map((opt, idx) => {
+          const isAct = state.diag[dim.key] === idx;
+          const isWarn = isAct && (
+            (dim.key === 'crm' && idx === 0) ||
+            (dim.key === 'forecast' && idx === 0) ||
+            (dim.key === 'process' && idx <= 1) ||
+            (dim.key === 'brain' && idx <= 1) ||
+            (dim.key === 'mmf' && idx === 0) ||
+            (dim.key === 'pmf' && idx <= 1) ||
+            (dim.key === 'pp' && idx <= 1)
+          );
+          return `<button type="button" class="opt-btn${isAct?' active':''}${isWarn?' warn':''}" data-dim="${dim.key}" data-val="${idx}">${esc(opt)}</button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPrescription(){
+  const diag = computeDiagnosis();
+  const st = diag.baseStage;
+  const d = state.diag;
+  state.selCell.stageId = st.id;
+
+  // Compute jagged horizontal profile bars
+  const barsHtml = DATA.dimensions.map(dim => {
+    const pct = Math.max(8, Math.round(normVal(dim.key, d[dim.key]) * 100));
+    const col = pct >= 65 ? 'var(--live)' : (pct >= 35 ? 'var(--partial)' : 'var(--blocked)');
+    return `<div class="j-row">
+      <span class="j-lbl">${esc(dim.short)}</span>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div>
+      <span class="j-val" title="${esc(dim.options[d[dim.key]])}">${esc(dim.options[d[dim.key]])}</span>
+    </div>`;
+  }).join('');
+
+  // Render Mismatch Overrides
+  const mmHtml = diag.mismatches.length ? diag.mismatches.map(m => `
+    <div class="mm-card">
+      <div class="mm-head">
+        <b>${esc(m.title)}</b>
+        <span class="pill pill-trap">${esc(m.severity)}</span>
+      </div>
+      <div style="color:var(--ink-2)"><b>Why Textbook Advice Fails:</b> ${esc(m.why_standard_fails)}</div>
+      <div style="margin-top:4px"><b>Exact Override Move:</b> ${esc(m.exact_override)}</div>
+      <div class="mm-chips">${m.unlocks_tools.map(t => `<span class="pill pill-info">${esc(t)}</span>`).join('')}</div>
+    </div>
+  `).join('') : `
+    <div class="mm-card clean">
+      <div class="mm-head">
+        <b>Balanced Linear Profile (Zero Major Structural Mismatches)</b>
+        <span class="pill pill-now">Clean Progression</span>
+      </div>
+      <div style="color:var(--ink-2)">Your revenue scale, data hygiene, process enforcement, and PMF/MMF are aligned. Follow the standard ${esc(st.short)} 6-pillar build order below.</div>
+    </div>
+  `;
+
+  // Dynamically override pillar headlines when major mismatches fire
+  const pillarsHtml = DATA.pillar_meta.map(pm => {
+    const p = Object.assign({}, st.pillars[pm.id]);
+    if(pm.id === 'analysis' && d.recordings >= 2 && d.pmf <= 2){
+      p.priority = 'DO NOW';
+      p.headline = 'BYPASS: Sidecar SQLite + Gong Retrospective';
+      p.what = 'Do NOT wait for Stage 3 or RevOps CRM fixes. Pull HubSpot + Gong into SQLite now to prove which narrow PMF pockets actually win and why inbound decayed.';
+      p.artifact = 'Sidecar SQLite Deal Graph + PMF Pocket Audit + Inbound Decay Forensic';
+      p.time_to_value = '1-2 weeks';
+    }
+    if(pm.id === 'ontology' && (d.crm === 0 || d.forecast === 0 || d.process === 1)){
+      p.priority = 'DO NOW';
+      p.headline = 'BYPASS: 2-Axis Forecast Tiers + 3-Bucket Safe Pipe';
+      p.what = 'Kill MEDDPICC/BANT lip-service and optics lock: split Active Verified vs Dormant Parking vs Closed-Lost, and cap forecast tiers by weakest MEDDPICC field.';
+      p.artifact = '2-Axis Ontology + 7-Mark Bar + 3-Bucket Pipe View + Dated Trial/ABM Rulings';
+      p.time_to_value = '1 week';
+    }
+    if(pm.id === 'second_brain' && d.brain === 1){
+      p.priority = 'DO NOW';
+      p.headline = 'REPAIR: Kill Graveyard Wiki -> Queryable Rulings';
+      p.what = 'Freeze stale docs, lock dated single-home Rulings (Trial, Pricing, ABM), wire gtm_resolve Context Capsules, and prove answers with a 10-question Retrieval Eval.';
+      p.artifact = 'Canon Rulings + gtm_resolve + 10-Question Retrieval Eval';
+      p.time_to_value = '1 week';
+    }
+    return `
+      <div class="p-card">
+        <div class="p-top">
+          <span class="p-name">${esc(pm.name)}</span>
+          <span class="pill ${pillClass(p.priority)}">${esc(p.priority)}</span>
+        </div>
+        <div class="p-hl">${esc(p.headline)}</div>
+        <div class="p-desc">${esc(p.what)}</div>
+        <div class="p-foot">
+          <div><b>Ship:</b> ${esc(p.artifact)}</div>
+          <div><b>Time:</b> ${esc(p.time_to_value)} · <b>Proof:</b> ${esc(p.metric)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const arrLbl = DATA.dimensions[0].options[d.arr];
+  const rxHeadline = diag.jagged
+    ? `Jagged Company: ${arrLbl} Scale Operating At ${st.short} Fundamentals`
+    : st.title;
+
+  document.getElementById('rxPanel').innerHTML = `
+    <div class="rx-header">
+      <div>
+        <div class="hero-tag" style="margin-bottom:2px">Live Jagged Diagnostic Result</div>
+        <div class="rx-stage">${esc(rxHeadline)}</div>
+        <div class="rx-meta">
+          <span class="pill ${diag.jagged?'pill-trap':'pill-now'}">Jagged Spread: ${diag.spreadPct}% (${diag.mismatches.length} mismatch${diag.mismatches.length===1?'':'es'})</span>
+          <span class="pill pill-info">Operating Maturity: ${diag.opScorePct}% vs Data/ARR Scale: ${diag.scalePct}%</span>
+          <span class="pill pill-purple">GitHub Entry: ${esc(st.github_tier)}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnJumpTurnaround">Open 90-Day Turnaround &rarr;</button>
+        <button type="button" class="btn primary" id="btnCopyRx">Copy Markdown Playbook</button>
+      </div>
+    </div>
+
+    <div class="jagged-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <b style="font-size:12px">10-Dimension Capability Shape (Red = Drag / Theater · Amber = Partial · Green = Real Asset)</b>
+        <span class="mono">Look for Green Assets next to Red Bottlenecks</span>
+      </div>
+      <div class="jagged-grid">${barsHtml}</div>
+    </div>
+
+    <div style="font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--blocked);text-transform:uppercase;margin-bottom:6px">Triggered Jagged Mismatches &amp; Bypass Moves (${diag.mismatches.length})</div>
+    <div class="mm-wrap">${mmHtml}</div>
+
+    <div style="font-family:var(--f-mono);font-size:10.5px;font-weight:700;color:var(--live);text-transform:uppercase;margin-bottom:6px">6-Pillar Prescription (With Active Overrides Applied)</div>
+    <div class="pillars-grid">${pillarsHtml}</div>
+  `;
+
+  document.getElementById('btnJumpTurnaround').onclick = () => {
+    const btn = document.querySelector('.tab-btn[data-tab="turnaround"]');
+    if(btn) btn.click();
+  };
+
+  document.getElementById('btnCopyRx').onclick = () => {
+    const lines = [
+      `# Jagged GTM Diagnostic & Leverage Prescription`,
+      `- Operating Stage: ${st.title} (Operating Maturity: ${diag.opScorePct}% vs ARR/Data Scale: ${diag.scalePct}%, Spread: ${diag.spreadPct}%)`,
+      `- Active Mismatches (${diag.mismatches.length}):`,
+      ...diag.mismatches.map(m => `  - **${m.title}**: ${m.exact_override}`),
+      '',
+      '## 10-Dimension Profile',
+      ...DATA.dimensions.map(dim => `- ${dim.short}: ${dim.options[d[dim.key]]}`),
+      '',
+      '## 6-Pillar Build Order',
+      ...DATA.pillar_meta.map(pm => {
+        const p = st.pillars[pm.id];
+        return `- **${pm.name} [${p.priority}] - ${p.headline}**: ${p.what}`;
+      })
+    ].join('\n');
+    navigator.clipboard.writeText(lines).then(() => toast('Copied Jagged GTM Prescription to clipboard'));
+  };
+}
+
+function renderHeatmap(){
+  const activeStage = computeDiagnosis().baseStage.id;
+  const header = `<tr><th>GTM Pillar</th>${DATA.stages.map(s => `
+    <th class="${s.id===activeStage?'active-col':''}">
+      <div>${esc(s.short)}</div>
+      <div style="font-family:var(--f-mono);font-size:10px;font-weight:500;color:var(--muted);margin-top:2px">${esc(s.arr.split(' ')[0])} · ${esc(s.pmf.split(' ')[0])}</div>
+    </th>
+  `).join('')}</tr>`;
+
+  const rows = DATA.pillar_meta.map(pm => {
+    const cells = DATA.stages.map(st => {
+      const p = st.pillars[pm.id];
+      const isSel = state.selCell.stageId === st.id && state.selCell.pillarId === pm.id;
+      return `<td class="cell ${cellClass(p.priority)}${isSel?' sel':''}" data-cstage="${st.id}" data-cpillar="${pm.id}">
+        <span class="pill ${pillClass(p.priority)}">${esc(p.priority)}</span>
+        <div class="cell-title">${esc(p.headline)}</div>
+        <div class="cell-sub">${esc(p.time_to_value)}</div>
+      </td>`;
+    }).join('');
+    return `<tr><td class="row-hdr"><div>${esc(pm.name)}</div><div style="font-weight:400;font-size:11px;color:var(--muted);margin-top:3px">${esc(pm.short)}</div></td>${cells}</tr>`;
+  }).join('');
+
+  document.getElementById('heatmapWrap').innerHTML = `<table class="hm"><thead>${header}</thead><tbody>${rows}</tbody></table>`;
+  renderCellDrawer();
+}
+
+function renderCellDrawer(){
+  const st = DATA.stages.find(s => s.id === state.selCell.stageId) || DATA.stages[1];
+  const pm = DATA.pillar_meta.find(p => p.id === state.selCell.pillarId) || DATA.pillar_meta[3];
+  const cell = st.pillars[pm.id];
+  document.getElementById('cellDrawer').innerHTML = `
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="pill ${pillClass(cell.priority)}">${esc(cell.priority)}</span>
+        <b>${esc(st.short)} x ${esc(pm.name)}</b>
+        <span class="mono">${esc(st.arr)}</span>
+      </div>
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">${esc(cell.headline)}</div>
+      <div style="font-size:12.5px;color:var(--ink-2)">${esc(cell.what)}</div>
+    </div>
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px">
+      <div><b>Exact Artifact / Skills:</b> ${esc(cell.artifact)}</div>
+      <div style="margin-top:5px"><b>Time To Value:</b> ${esc(cell.time_to_value)}</div>
+      <div style="margin-top:5px"><b>Success Metric:</b> ${esc(cell.metric)}</div>
+      <div style="margin-top:5px"><b>Core Question Answered:</b> <span style="color:var(--ink-2)">${esc(pm.question)}</span></div>
+    </div>
+  `;
+}
+
+function renderTurnaroundTab(){
+  const T = DATA.turnaround_playbook;
+  const P = DATA.pmf_scorecard;
+  document.getElementById('turnaroundGolden').innerHTML = `
+    <b>Turnaround Rule:</b>
+    <div style="margin-top:4px;color:var(--ink-2)">${esc(T.golden_rule)}</div>
+  `;
+
+  document.getElementById('pmfTestsWrap').innerHTML = P.pmf_tests.map(t => `
+    <div style="border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;background:var(--bg);font-size:12px">
+      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+        <input type="checkbox" data-pmfchk="${esc(t.id)}" ${state.pmfChecks[t.id]?'checked':''} style="margin-top:3px;accent-color:var(--live)">
+        <div>
+          <b>${esc(t.name)}</b>
+          <div style="color:var(--live);font-weight:600;font-size:11.5px;margin-top:2px">Bar: ${esc(t.metric)}</div>
+          <div style="color:var(--ink-2);font-size:11.5px;margin-top:3px"><b>How To Measure:</b> ${esc(t.how_to_measure)}</div>
+          <div style="color:var(--blocked);font-size:11px;margin-top:2px"><b>Failure Sign:</b> ${esc(t.red_flag)}</div>
+          <div style="color:var(--purple);font-size:11px;margin-top:3px"><b>Pattern Read:</b> ${esc(t.pattern_read)}</div>
+        </div>
+      </label>
+    </div>
+  `).join('');
+
+  document.getElementById('mmfTestsWrap').innerHTML = P.mmf_tests.map(t => `
+    <div style="border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;background:var(--bg);font-size:12px">
+      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer">
+        <input type="checkbox" data-pmfchk="${esc(t.id)}" ${state.pmfChecks[t.id]?'checked':''} style="margin-top:3px;accent-color:var(--live)">
+        <div>
+          <b>${esc(t.name)}</b>
+          <div style="color:var(--live);font-weight:600;font-size:11.5px;margin-top:2px">Bar: ${esc(t.metric)}</div>
+          <div style="color:var(--ink-2);font-size:11.5px;margin-top:3px"><b>How To Measure:</b> ${esc(t.how_to_measure)}</div>
+          <div style="color:var(--blocked);font-size:11px;margin-top:2px"><b>Failure Sign:</b> ${esc(t.red_flag)}</div>
+        </div>
+      </label>
+    </div>
+  `).join('') + `
+    <div style="background:var(--purple-soft);border:1px solid var(--purple-line);border-radius:9px;padding:10px 12px;font-size:11.8px">
+      <b>Key Takeaway On Measuring PMF:</b>
+      <div style="margin-top:3px;color:var(--ink-2)">${esc(P.core_insight)}</div>
+    </div>
+  `;
+  updatePmfBadge();
+
+  document.getElementById('turnaroundPhases').innerHTML = T.phases.map((ph, i) => `
+    <div class="phase-card p${i}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <span class="pill pill-info">${esc(ph.phase)}</span>
+          <span class="pill pill-purple" style="margin-left:4px">${esc(ph.owner_mode)}</span>
+          <h3 style="font-size:15px;margin-top:6px">${esc(ph.title)}</h3>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          ${ph.solves.map(s => `<span class="pill pill-trap">Fixes: ${esc(s)}</span>`).join('')}
+          <a class="q-link" href="${esc(ph.live_surface)}">Open Companion Showcase &rarr;</a>
+        </div>
+      </div>
+      <div class="move-grid">
+        ${ph.moves.map(m => `
+          <div class="move-box">
+            <b>${esc(m.move)}</b>
+            <div style="color:var(--ink-2);margin-top:4px;font-size:11.8px">${esc(m.detail)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('btnLoadBrokenEnginePreset').onclick = () => {
+    const p = DATA.presets.find(x => x.id === 'legacy_broken_engine');
+    if(p){
+      Object.keys(state.diag).forEach(k => state.diag[k] = p.vals[k]);
+      renderPresets(); renderDimControls(); renderPrescription(); renderHeatmap();
+    }
+    const btn = document.querySelector('.tab-btn[data-tab="matrix"]');
+    if(btn) btn.click();
+  };
+}
+
+function updatePmfBadge(){
+  const pmfPass = DATA.pmf_scorecard.pmf_tests.filter(t => state.pmfChecks[t.id]).length;
+  const mmfPass = DATA.pmf_scorecard.mmf_tests.filter(t => state.pmfChecks[t.id]).length;
+  const el = document.getElementById('pmfScoreBadge');
+  if(!el) return;
+  el.textContent = `Sales PMF: ${pmfPass}/4 proved · MMF: ${mmfPass}/3 proved`;
+  el.className = 'pill ' + (pmfPass >= 3 && mmfPass >= 2 ? 'pill-now' : (pmfPass >= 1 || mmfPass >= 1 ? 'pill-partial' : 'pill-trap'));
+}
+
+function renderSkillsTable(){
+  const q = (document.getElementById('skillSearch')?.value || '').toLowerCase();
+  const tier = document.getElementById('skillTierFilter')?.value || 'ALL';
+  const stage = document.getElementById('skillStageFilter')?.value || 'ALL';
+  const vis = document.getElementById('skillVisFilter')?.value || 'ALL';
+
+  const rows = DATA.skills_catalog.filter(sk => {
+    if(tier !== 'ALL' && sk.tier !== tier) return false;
+    if(stage !== 'ALL' && sk.stage !== stage) return false;
+    if(vis === 'PUBLIC' && sk.visibility.startsWith('Private')) return false;
+    if(vis === 'PRIVATE' && !sk.visibility.startsWith('Private')) return false;
+    if(q && !(sk.name + ' ' + sk.id + ' ' + sk.job + ' ' + sk.io + ' ' + sk.role).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('skillCountPill').textContent = `${rows.length} of ${DATA.skills_catalog.length} Key Skills`;
+  document.getElementById('skillsTable').innerHTML = `
+    <thead>
+      <tr><th>Skill</th><th>Tier</th><th>Earliest Stage</th><th>Role</th><th>Public vs Private</th><th>High-Leverage Job &amp; Output</th></tr>
+    </thead>
+    <tbody>
+      ${rows.map(sk => {
+        const visCls = sk.visibility.startsWith('Public') ? 'pill-now' : (sk.visibility.startsWith('Private') ? 'pill-trap' : 'pill-partial');
+        return `<tr>
+          <td><b>${esc(sk.name)}</b><div class="mono" style="margin-top:3px;display:inline-block">${esc(sk.id)}</div></td>
+          <td><span class="pill pill-purple">${esc(sk.tier)}</span></td>
+          <td><span class="pill pill-info">${esc(sk.stage)}+</span></td>
+          <td>${esc(sk.role)}</td>
+          <td><span class="pill ${visCls}">${esc(sk.visibility)}</span></td>
+          <td><div>${esc(sk.job)}</div><div style="font-size:11px;color:var(--muted);margin-top:3px"><b>Flow:</b> ${esc(sk.io)}</div></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  `;
+}
+
+function renderPillarsStatic(){
+  document.getElementById('agentsList').innerHTML = DATA.agents_catalog.map(a => `
+    <div style="padding:9px 0;border-bottom:1px solid var(--soft)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <b>${esc(a.name)}</b><span class="pill pill-info">${esc(a.stage)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:3px">${esc(a.job)}</div>
+      <div style="font-size:11.5px;margin-top:4px"><b>Guardrail:</b> ${esc(a.guardrail)}</div>
+      <div style="font-size:11.5px;color:var(--live);margin-top:2px"><b>Leverage:</b> ${esc(a.leverage)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('analysesList').innerHTML = DATA.analyses_catalog.map(a => `
+    <div style="padding:9px 0;border-bottom:1px solid var(--soft)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <b>${esc(a.name)}</b><span class="pill pill-purple">${esc(a.stage)}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:3px"><b>Inputs:</b> ${esc(a.inputs)}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:3px"><b>Reveals:</b> ${esc(a.reveals)}</div>
+      <div style="font-size:11.5px;color:var(--live);margin-top:2px"><b>Why Teams Care:</b> ${esc(a.why_sexy)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('contextList').innerHTML = DATA.context_packs.map(c => `
+    <div class="p-card">
+      <div class="p-top"><span class="p-name">${esc(c.name)}</span><span class="pill pill-info">${esc(c.stage)}</span></div>
+      <div class="p-desc"><b>Contains:</b> ${esc(c.contains)}</div>
+      <div class="p-foot"><div><b>Stops:</b> ${esc(c.prevents)}</div></div>
+    </div>
+  `).join('');
+}
+
+function renderGithubTab(){
+  const G = DATA.github_status;
+  const st = G.current_state;
+  document.getElementById('ghPreflightBox').innerHTML = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="pill pill-now">Blueprint Locked</span>
+      <span class="pill ${st.local_repo_created?'pill-now':'pill-partial'}">Bundle Ready: ${st.local_repo_created?'Yes':'Pending'}</span>
+      <span class="pill ${st.leak_guard_installed?'pill-now':'pill-partial'}">Leak Guard: ${st.leak_guard_installed?'Active':'Not Created'}</span>
+      <span class="pill pill-partial">Static Pages: Offline Ready</span>
+    </div>
+    <div style="font-size:11.5px;color:var(--ink-2)"><b>Next 2 Decisions Waiting On Owner:</b>
+      <ol style="margin:4px 0 0 16px;padding:0">
+        ${st.blockers.map(b => `<li style="margin-bottom:3px">${esc(b)}</li>`).join('')}
+      </ol>
+    </div>
+  `;
+
+  document.getElementById('ghHistoryRow').innerHTML = G.last_sessions.map(s => `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${esc(s.title)}</div>
+        <span class="pill pill-info">${esc(s.date)} · ${esc(s.ref)}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-2)">${esc(s.decided)}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('threeBoxesWrap').innerHTML = G.three_boxes.map((b, i) => `
+    <div class="box-card b${i+1}">
+      <div style="font-family:var(--f-display);font-weight:700;font-size:13.5px">${esc(b.box)}</div>
+      <div class="mono" style="display:inline-block;margin:5px 0">${esc(b.visibility)}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:4px">${esc(b.holds)}</div>
+      <div style="font-size:11.5px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)"><b>Boundary:</b> ${esc(b.rule)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('fourTiersWrap').innerHTML = G.four_tiers.map(t => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--soft)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+        <b>${esc(t.tier)}</b><code>${esc(t.demo_page)}</code>
+      </div>
+      <div style="font-size:12px;color:var(--live);font-weight:600;margin-top:3px">"${esc(t.promise)}"</div>
+      <div style="font-size:11.5px;color:var(--ink-2);margin-top:4px"><b>Public (Show Mechanism):</b> ${esc(t.public_slice)}</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:3px"><b>Private (Keep The Farm):</b> ${esc(t.private_farm)}</div>
+    </div>
+  `).join('');
+}
+
+const DEMO_TABS = [
+  '1. Tier 1: Raw Call -> AE Output',
+  '2. Tier 2: 1-Screen Deal Glance',
+  '3. Tier 2: Live Dialogue Tree',
+  '4. Tier 3: CRM + Gong Retrospective',
+  '5. Tier 2/3: Mutual Action Plan Deal Room',
+  '6. Tier 4: Blind Eval & Classifier'
+];
+
+function renderDemos(){
+  document.getElementById('demoNav').innerHTML = DEMO_TABS.map((lbl, idx) => `
+    <button type="button" class="demo-pill${state.demoIdx===idx?' active':''}" data-demo="${idx}">${esc(lbl)}</button>
+  `).join('');
+
+  const D = DATA.northstar_demo;
+  const deal = D.deals.find(x => x.slug === state.demoDealSlug) || D.deals[0];
+  const dealSwitcher = `
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <span class="presets-label">Fictional Northstar Ops Deal:</span>
+      ${D.deals.map(x => `<button type="button" class="preset-chip${x.slug===deal.slug?' active':''}" data-ddeal="${x.slug}">
+        <span>${esc(x.name)}</span><span class="ptag">${esc(x.acv)}</span>
+      </button>`).join('')}
+    </div>
+  `;
+
+  let html = '';
+  if(state.demoIdx === 0){
+    html = `
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><div class="card-title">BEFORE: Messy Raw Discovery Call Transcript (Meridian Health)</div><span class="pill pill-trap">Unstructured Noise</span></div>
+          <div class="quote-box" style="margin-bottom:8px"><b>Hannah Patel (08:11):</b> "Yeah, honestly our February mock audit was rough. Three clinics could not prove staff had signed off the updated sterilization SOP because everyone kept local PDFs."</div>
+          <div class="quote-box" style="margin-bottom:8px"><b>Hannah Patel (14:22):</b> "We burned around 420 hours getting ready for ISO last year. David, our CFO, told me we need to cut that in half before the Q3 inspection."</div>
+          <div class="quote-box" style="margin-bottom:8px"><b>IT Lead Samir (27:40):</b> "Quick thing: anything touching clinic staff logins has to support Okta SCIM provisioning and immutable logs."</div>
+          <div class="quote-box"><b>Hannah Patel (31:05):</b> "David signs anything over $50K, though he has not seen this project yet. Can you send me a quick recap and pricing?"</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">AFTER: Tier 1 Skills (Deal Health Check + Gated Follow-Up)</div><span class="pill pill-now">5-Min Verified Output</span></div>
+          <div style="margin-bottom:8px"><b>Forecast Reality Check:</b> <span class="pill pill-partial">Best Case Only (Not Commit)</span> blocked by Economic Buyer (Mark 2/7) and Paper Process (Mark 1/7).</div>
+          <div style="margin-bottom:8px"><b>Hidden Technical Gate Caught:</b> Okta SCIM provisioning raised by Samir @ 27:40 (missing from CRM).</div>
+          <div style="margin-bottom:10px"><b>Single Highest-Leverage Next Move:</b> Co-author 1-page CFO Audit-Cost Case (420 hrs -> 210 hrs) with Hannah before sending standalone pricing.</div>
+          <div style="background:var(--live-soft);border:1px solid var(--live-line);border-radius:8px;padding:10px 12px;font-size:12px">
+            <div class="callout-lbl" style="color:var(--live)">Human-Gated Email Draft (Unsent Until Approved · 1 Buyer Ask Only)</div>
+            <p>Hannah, good speaking earlier. You noted 3 clinics missed SOP proof in February and the last ISO audit took 420 staff hours, with David targeting a 50% cut before Q3. Before we put a number in front of David, I drafted a 1-page breakdown linking those 420 hours and Samir's Okta SCIM check to our pilot scope. Worth 10 minutes Tuesday at 14:00 to sharpen it together before sharing with David?</p>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if(state.demoIdx === 1){
+    html = dealSwitcher + `
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">${esc(deal.name)} (${esc(deal.acv)}) · ${esc(deal.stage)}</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:2px">Owner Persona: ${esc(deal.owner_persona)} · Forecast Bar: <b>${esc(deal.forecast_tier)}</b></div>
+          </div>
+          <span class="pill pill-purple">Weakest Field Caps Forecast Tier</span>
+        </div>
+        <div style="background:var(--live-soft);border:1px solid var(--live-line);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:12px">
+          <b>Next Move:</b> ${esc(deal.next_move)}
+        </div>
+        <div class="two-col" style="margin-bottom:0">
+          ${deal.meddpicc.map(m => {
+            const pct = Math.round((m.mark / 7) * 100);
+            const col = m.mark >= 5 ? 'var(--live)' : (m.mark >= 3 ? 'var(--partial)' : 'var(--blocked)');
+            return `<div style="border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--bg)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <b>${esc(m.field)}</b><span class="mono" style="color:${col};font-weight:700">Mark ${m.mark}/7</span>
+              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div>
+              <div style="font-size:11.5px;color:var(--ink-2);margin-top:6px">${esc(m.quote)}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else if(state.demoIdx === 2){
+    const item = D.dialogue_tree[state.demoTreeIdx] || D.dialogue_tree[0];
+    html = `
+      <div class="card">
+        <div class="card-head"><div class="card-title">Interactive Dialogue Tree: "Buyer Said X -> Ask Y" + Question Grader (Q1-Q4)</div><span class="pill pill-now">Live Call Helper</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          ${D.dialogue_tree.map((t, i) => `<button type="button" class="preset-chip${i===state.demoTreeIdx?' active':''}" data-dtree="${i}">${esc(t.family)}</button>`).join('')}
+        </div>
+        <div class="quote-box" style="margin-bottom:12px"><b>Buyer Just Said:</b> "${esc(item.buyer_quote)}"</div>
+        <div class="two-col" style="margin-bottom:10px">
+          <div class="callout trap">
+            <div class="callout-lbl" style="color:var(--blocked)">Weak Rep Reflex (Avoid)</div>
+            <div>${esc(item.trap_question)}</div>
+          </div>
+          <div class="callout move">
+            <div class="callout-lbl" style="color:var(--live)">High-Leverage Probe (Use Live)</div>
+            <div>${esc(item.best_probe)}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-2)"><b>What This Tests In The Ontology:</b> ${esc(item.what_it_tests)}</div>
+      </div>
+    `;
+  } else if(state.demoIdx === 3){
+    html = dealSwitcher + `
+      <div class="card">
+        <div class="card-head"><div class="card-title">CRM + Gong Transcript Retrospective: ${esc(deal.name)}</div><span class="pill pill-purple">CRM Claims vs Recorded Reality</span></div>
+        <table class="data">
+          <thead><tr><th>Date</th><th>What CRM Said</th><th>What Gong / Email Actually Proved</th><th>System Detection</th></tr></thead>
+          <tbody>
+            ${deal.retrospective.map(r => `<tr>
+              <td class="mono">${esc(r.date)}</td>
+              <td><b>${esc(r.crm)}</b></td>
+              <td>${esc(r.gong)}</td>
+              <td><span class="pill ${r.flag.includes('Win')||r.flag.includes('High-Win')||r.flag.includes('Prevented')?'pill-now':'pill-trap'}">${esc(r.flag)}</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if(state.demoIdx === 4){
+    html = dealSwitcher + `
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Buyer-Facing Mutual Action Plan (Deal Room Pod)</div><span class="pill pill-info">${esc(deal.acv)}</span></div>
+          <table class="data">
+            <thead><tr><th>Milestone</th><th>Owner</th><th>Target</th><th>State</th></tr></thead>
+            <tbody>
+              ${deal.deal_room.map(m => {
+                const cls = m.status==='Done'?'pill-now':(m.status.includes('Risk')||m.status.includes('Blocked')?'pill-trap':'pill-partial');
+                return `<tr><td><b>${esc(m.milestone)}</b></td><td>${esc(m.owner)}</td><td class="mono">${esc(m.due)}</td><td><span class="pill ${cls}">${esc(m.status)}</span></td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Pre-Emptive Asset Shelf (Answers Blockers Before They Stall)</div><span class="pill pill-now">Shared Inside Pod</span></div>
+          <div class="p-card" style="margin-bottom:8px"><b>1. SOC2 Type II + Okta SCIM Architecture Sheet</b><div class="p-desc">Shared on Call 2 so InfoSec starts in parallel instead of adding a 6-week end-of-quarter surprise.</div></div>
+          <div class="p-card" style="margin-bottom:8px"><b>2. 1-Page CFO Cost-of-Inaction Model</b><div class="p-desc">Built strictly from the buyer's own numbers (420 audit hours), never generic vendor ROI math.</div></div>
+          <div class="p-card"><b>3. 90-Second Branded Sandbox Walkthrough</b><div class="p-desc">Shows the champion's own SOP uploaded and tracked, ready to forward to executives who missed the call.</div></div>
+        </div>
+      </div>
+    `;
+  } else {
+    const B = D.blind_eval_sample;
+    html = `
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Named-Decision-Vector Classifier (4-Axis Output)</div><span class="pill pill-purple">Confidence Threshold = 0.75</span></div>
+          <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px">Frozen Deal: <b>${esc(B.deal)}</b>. Any score below 0.75 routes automatically to the human Unsure Queue instead of guessing.</div>
+          ${B.classifier_axes.map(ax => {
+            const pct = Math.round(ax.confidence * 100);
+            const ok = ax.confidence >= 0.75;
+            return `<div style="margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+                <b>${esc(ax.axis)}: ${esc(ax.prediction)}</b>
+                <span class="pill ${ok?'pill-now':'pill-partial'}">${pct}% · ${esc(ax.route)}</span>
+              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${ok?'var(--live)':'var(--partial)'}"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Blind Eval Worksheet Reveal (AI Sweep vs Human Rep)</div><span class="pill pill-info">Frozen Copy Comparison</span></div>
+          <table class="data">
+            <thead><tr><th>Check</th><th>Locked AI</th><th>Blind Human</th><th>Grade &amp; Fix</th></tr></thead>
+            <tbody>
+              ${B.diff_rows.map(r => {
+                const cls = r.grade==='Match'?'pill-now':(r.grade==='Partly'?'pill-partial':'pill-trap');
+                return `<tr>
+                  <td><b>${esc(r.item)}</b></td>
+                  <td>${esc(r.ai)}</td>
+                  <td>${esc(r.human)}</td>
+                  <td><span class="pill ${cls}">${esc(r.grade)}</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(r.cause)}</div></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+  document.getElementById('demoStage').innerHTML = html;
+}
+
+const SAFETY_CHECKS = [
+  'Replace all real company, customer, colleague, and prospect names with fictional IDs or Northstar Ops dummy names.',
+  'Never expose raw HubSpot portal IDs, personal/work email addresses, phone numbers, or real Gong transcript excerpts.',
+  'Index private revenue/ARR figures to 1.0x baselines or use percentage bands unless figures are already public or approved.',
+  'Keep private employer pricing sheets, discount schedules, and internal Slack messages strictly off public GitHub.',
+  'Run checks/leak_check.py against private ~/.config/gtm-public-guard/denylist.txt before every commit or screenshot export.',
+  'Commit to personal GitHub exclusively using your personal email and personal 2FA, never your work email.',
+  'Verify employment IP clause and keep personal public builds clean-room and separate from employer repositories.'
+];
+
+function renderProofTab(){
+  const comm = DATA.proof_screenshots.filter(x => x.group.startsWith('Core'));
+  const sexy = DATA.proof_screenshots.filter(x => !x.group.startsWith('Core'));
+
+  const cardTpl = x => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--soft)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+        <b>${esc(x.title)}</b>
+        <a class="q-link" href="${esc(x.surface)}">Open Showcase View &rarr;</a>
+      </div>
+      <div style="font-size:11.5px;color:var(--live);font-weight:600;margin-top:3px">Reference Scale: ${esc(x.local_scale)}</div>
+      <div style="font-size:12px;color:var(--ink-2);margin-top:3px"><b>Proves:</b> ${esc(x.what_it_proves)}</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:3px"><b>Anonymisation Recipe:</b> ${esc(x.anonymise_recipe)} · <b>Audience:</b> ${esc(x.audience)}</div>
+    </div>
+  `;
+  document.getElementById('proofCommercial').innerHTML = comm.map(cardTpl).join('');
+  document.getElementById('proofSexy').innerHTML = sexy.map(cardTpl).join('');
+
+  document.getElementById('safetyChecklist').innerHTML = SAFETY_CHECKS.map((txt, i) => `
+    <label class="check-item">
+      <input type="checkbox" data-chk="${i}" ${state.checks[i]?'checked':''}>
+      <span>${esc(txt)}</span>
+    </label>
+  `).join('');
+  updateCheckScore();
+}
+
+function updateCheckScore(){
+  const n = Object.values(state.checks).filter(Boolean).length;
+  const pill = document.getElementById('checkScorePill');
+  pill.textContent = `${n} / ${SAFETY_CHECKS.length} Verified`;
+  pill.className = 'pill ' + (n === SAFETY_CHECKS.length ? 'pill-now' : (n > 0 ? 'pill-partial' : 'pill-blocked'));
+}
+
+// Event wiring
+document.addEventListener('click', e => {
+  const tbtn = e.target.closest('.tab-btn');
+  if(tbtn){
+    state.tab = tbtn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const on = b.dataset.tab === state.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + state.tab));
+    return;
+  }
+  const pbtn = e.target.closest('[data-preset]');
+  if(pbtn){
+    const p = DATA.presets.find(x => x.id === pbtn.dataset.preset);
+    if(p){
+      Object.keys(state.diag).forEach(k => state.diag[k] = p.vals[k]);
+      renderPresets(); renderDimControls(); renderPrescription(); renderHeatmap();
+    }
+    return;
+  }
+  const obtn = e.target.closest('[data-dim]');
+  if(obtn){
+    state.diag[obtn.dataset.dim] = Number(obtn.dataset.val);
+    renderPresets(); renderDimControls(); renderPrescription(); renderHeatmap();
+    return;
+  }
+  const cell = e.target.closest('[data-cstage]');
+  if(cell){
+    state.selCell = { stageId: cell.dataset.cstage, pillarId: cell.dataset.cpillar };
+    renderHeatmap();
+    return;
+  }
+  const dbtn = e.target.closest('[data-demo]');
+  if(dbtn){
+    state.demoIdx = Number(dbtn.dataset.demo);
+    renderDemos();
+    return;
+  }
+  const ddeal = e.target.closest('[data-ddeal]');
+  if(ddeal){
+    state.demoDealSlug = ddeal.dataset.ddeal;
+    renderDemos();
+    return;
+  }
+  const dtree = e.target.closest('[data-dtree]');
+  if(dtree){
+    state.demoTreeIdx = Number(dtree.dataset.dtree);
+    renderDemos();
+    return;
+  }
+  if(e.target.id === 'btnResetDiag'){
+    state.diag = { arr: 3, pmf: 1, mmf: 0, team: 1, recordings: 2, crm: 0, process: 1, forecast: 0, brain: 0, pp: 1 };
+    renderPresets(); renderDimControls(); renderPrescription(); renderHeatmap();
+    return;
+  }
+  if(e.target.id === 'btnTheme'){
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    e.target.textContent = next === 'dark' ? 'Light' : 'Dark';
+    return;
+  }
+});
+
+document.addEventListener('change', e => {
+  if(e.target.matches('[data-chk]')){
+    state.checks[e.target.dataset.chk] = e.target.checked;
+    updateCheckScore();
+  }
+  if(e.target.matches('[data-pmfchk]')){
+    state.pmfChecks[e.target.dataset.pmfchk] = e.target.checked;
+    updatePmfBadge();
+  }
+  if(e.target.matches('#skillTierFilter,#skillStageFilter,#skillVisFilter')){
+    renderSkillsTable();
+  }
+});
+document.addEventListener('input', e => {
+  if(e.target.id === 'skillSearch') renderSkillsTable();
+});
+
+// Init
+renderProvStrip();
+renderPresets();
+renderDimControls();
+renderPrescription();
+renderHeatmap();
+renderTurnaroundTab();
+renderSkillsTable();
+renderPillarsStatic();
+renderGithubTab();
+renderDemos();
+renderProofTab();
+
+(function initTabFromUrl(){
+  const t = new URLSearchParams(location.search).get('tab');
+  if(t && document.getElementById('tab-' + t)){
+    const btn = document.querySelector('.tab-btn[data-tab="' + t + '"]');
+    if(btn) btn.click();
+  }
+})();
+</script>
+</body>
+</html>

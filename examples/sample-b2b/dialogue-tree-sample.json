@@ -1,0 +1,61 @@
+{
+  "schema_version": "gtm-dialogue-tree-sample/v1",
+  "vendor": "Northstar Ops",
+  "description": "Sample buyer-objection and vague-answer diagnostic families pairing weak Q1/Q2 traps against high-leverage Q4 probes.",
+  "families": [
+    {
+      "id": "vague_urgency",
+      "family": "Vague Urgency ('Just exploring AI tools for next year')",
+      "buyer_quote": "We do not have a hard deadline right now, we are mostly seeing what AI compliance tools are out there.",
+      "trap_question": "Q1 (Weak): 'Great, let me show you our AI workflow builder so you can see how fast it is!' -> 12% win rate trap.",
+      "best_probe": "Q4 (High-Leverage): 'Makes total sense. Usually when teams look early, something specific happened in the last audit or a new regulation is coming in Q4 that put this on the radar - what triggered the look right now?'",
+      "what_it_tests": "Separates S1 Tech Curiosity (low win rate) from S3 Outcome-Aware (3x higher win rate) inside 30 seconds.",
+      "good_answer_signal": "Names a concrete failed drill, inspection date, leadership mandate, or active cost penalty."
+    },
+    {
+      "id": "premature_pricing",
+      "family": "Premature Pricing Ask ('Just send me a quote for 50 seats')",
+      "buyer_quote": "Can you just email over pricing for 50 users so I can socialize it with my boss?",
+      "trap_question": "Q1 (Weak): 'Sure, I will send our standard rate card right after this call.' -> High ghosting rate.",
+      "best_probe": "Q4 (High-Leverage): 'Happy to give you a real range right now: $35K to $68K depending on Okta SCIM and immutable audit logs. When you put that number in front of your CFO, what problem cost are they going to weigh it against?'",
+      "what_it_tests": "Tests Economic Buyer access and Metrics before losing control of the commercial frame.",
+      "good_answer_signal": "Buyer quantifies current labor hours, agency spend, or fine exposure and names the budget owner."
+    },
+    {
+      "id": "status_quo_sharepoint",
+      "family": "Status Quo ('We already built a SharePoint library')",
+      "buyer_quote": "Our team already stores all SOPs in SharePoint and sends quarterly reminders by email.",
+      "trap_question": "Q2 (Feature Pitch): 'Unlike SharePoint, Northstar Ops has automated version control and dashboards.'",
+      "best_probe": "Q4 (High-Leverage): 'SharePoint is great for storing files. Where we usually see teams hit a wall is 6 months later during a live audit when an inspector asks for proof that every site actually acknowledged version 4 - how cleanly can you pull that proof today?'",
+      "what_it_tests": "Exposes retrieval and audit-proof failure without attacking the buyer's existing setup.",
+      "good_answer_signal": "Buyer admits manual chasing, spreadsheet sign-off tracking, or failed retrieval drills."
+    },
+    {
+      "id": "hidden_security_gate",
+      "family": "Hidden Security Blocker ('IT will take a quick look later')",
+      "buyer_quote": "We do not need IT on the next call, they just rubber-stamp tools once we pick one.",
+      "trap_question": "Q1 (Happy Ears): 'Sounds good, we will bring IT in once we get to contract stage.' -> Adds 4-6 week slip.",
+      "best_probe": "Q4 (High-Leverage): 'Good to hear they move fast. On the last software tool your team bought that touched employee data, how many weeks did InfoSec take between questionnaire and sign-off, and what tripped them up?'",
+      "what_it_tests": "Uncovers real Paper Process and InfoSec lead time using past observed behaviour instead of optimism.",
+      "good_answer_signal": "Buyer states actual past review duration and names the IT/InfoSec owner to loop in early."
+    },
+    {
+      "id": "single_threaded_champion",
+      "family": "Single-Threaded Champion ('I will brief the CFO myself')",
+      "buyer_quote": "You do not need to meet our CFO; I will take your deck to him after the pilot.",
+      "trap_question": "Q1 (Passive): 'No problem, let me know how that conversation goes!'",
+      "best_probe": "Q4 (High-Leverage): 'Totally fair - you know him best. When you walk into his office asking for $68K, what is the toughest question he is going to ask you in the first two minutes, and do we have the proof ready for it today?'",
+      "what_it_tests": "Tests whether the champion has real executive access and co-creates an executive business case.",
+      "good_answer_signal": "Champion shares real CFO objections and agrees to co-author a 1-page risk/ROI case."
+    },
+    {
+      "id": "unscoped_free_pilot",
+      "family": "Unscoped Free Trial ('Can we just play with a sandbox for 30 days?')",
+      "buyer_quote": "Can you spin up a free trial so a few clinic managers can poke around next month?",
+      "trap_question": "Q1 (Giveaway): 'Sure, I will send login credentials this afternoon!' -> Shelfware churn.",
+      "best_probe": "Q4 (High-Leverage): 'We love running focused pilots when there is a real test behind them. If we set up a 14-day pilot with 3 clinics, what exact 3 pass/fail checks would prove to you and Samir that it is worth moving to commercial sign-off?'",
+      "what_it_tests": "Converts vague curiosity into mutual exit criteria and a dated readout commitment.",
+      "good_answer_signal": "Buyer agrees on measurable exit criteria, named testers, and a booked readout date."
+    }
+  ]
+}

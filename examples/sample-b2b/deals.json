@@ -1,0 +1,392 @@
+{
+  "schema_version": "gtm-sample-deals/v1",
+  "vendor": "Northstar Ops",
+  "seller_contact": {
+    "name": "Alex Morgan",
+    "role": "Enterprise Account Executive",
+    "email": "alex.morgan@northstarops.example"
+  },
+  "deals": [
+    {
+      "slug": "meridian-health",
+      "account_name": "Meridian Health Systems",
+      "industry": "Multi-Site Outpatient Healthcare",
+      "acv_usd": 68000,
+      "crm_stage_claimed": "Commit (Q2)",
+      "evidence_stage": "Stage 3: Solution Proof",
+      "forecast_tier": "Best Case",
+      "forecast_cap_reason": "Capped by Paper Process (Mark 1) and Economic Buyer (Mark 2). CRM 'Commit' is stage inflation.",
+      "awareness_rung": "S3 Outcome-Aware",
+      "contacts": [
+        {
+          "name": "Dr. Hannah Patel",
+          "title": "VP Quality & Compliance",
+          "role": "Champion",
+          "email": "hannah.patel@meridianhealth.example",
+          "engaged": true
+        },
+        {
+          "name": "Samir Nair",
+          "title": "IT Systems Lead",
+          "role": "Technical Evaluator / InfoSec Gate",
+          "email": "samir.nair@meridianhealth.example",
+          "engaged": true
+        },
+        {
+          "name": "David Chen",
+          "title": "Chief Financial Officer",
+          "role": "Economic Buyer",
+          "email": "david.chen@meridianhealth.example",
+          "engaged": false
+        }
+      ],
+      "meddpicc": [
+        {
+          "field": "Metrics",
+          "mark": 5,
+          "status": "KNOWN",
+          "evidence": "Last ISO re-audit cost 420 staff hours across 6 clinics; CFO wants 50% cut before Q3 inspection.",
+          "source_ref": "call-02 @ 14:22"
+        },
+        {
+          "field": "Economic Buyer",
+          "mark": 2,
+          "status": "NO",
+          "evidence": "Hannah confirmed CFO David Chen signs above $50K, but we have not met him or validated his approval criteria.",
+          "source_ref": "call-02 @ 31:05"
+        },
+        {
+          "field": "Decision Criteria",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "Immutable audit log export, Okta SSO + SCIM provisioning, and non-technical clinic lead SOP editing.",
+          "source_ref": "call-01 @ 19:40; call-02 @ 27:40"
+        },
+        {
+          "field": "Decision Process",
+          "mark": 4,
+          "status": "PARTIAL",
+          "evidence": "Pilot readout 24 May -> InfoSec check -> CFO sign-off; exact legal review SLA still unconfirmed.",
+          "source_ref": "email-04"
+        },
+        {
+          "field": "Paper Process",
+          "mark": 1,
+          "status": "ATTEMPTED",
+          "evidence": "No redline owner, procurement portal, or MSA template requested yet.",
+          "source_ref": "GAP"
+        },
+        {
+          "field": "Identify Pain",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "Three clinics failed evidence retrieval drills in February because SOP edits lived in 14 local PDFs ($180K fine exposure).",
+          "source_ref": "call-01 @ 08:11"
+        },
+        {
+          "field": "Champion",
+          "mark": 5,
+          "status": "KNOWN",
+          "evidence": "Hannah shared internal audit findings and brought clinic leads, but has not yet brokered CFO intro.",
+          "source_ref": "call-02 @ 36:18"
+        },
+        {
+          "field": "Competition",
+          "mark": 4,
+          "status": "PARTIAL",
+          "evidence": "Status quo (SharePoint + spreadsheets) plus LegacyVault (too rigid for clinic managers).",
+          "source_ref": "call-01 @ 25:50"
+        }
+      ],
+      "next_move": {
+        "touch_type": "Post-call follow-up email (1 ask)",
+        "one_ask": "Confirm 20 minutes on Thursday to co-edit the 1-page CFO audit-risk case for David Chen and confirm Samir's SOC2 review start date.",
+        "human_approval_required": true
+      },
+      "retrospective": [
+        {
+          "date": "2026-04-02",
+          "crm_event": "Discovery Created ($45K)",
+          "call_evidence": "call-01 @ 08:11: Three failed clinic retrieval drills and $180K compliance fine exposure.",
+          "divergence_flag": "Under-scoped in CRM"
+        },
+        {
+          "date": "2026-04-11",
+          "crm_event": "Moved to Demo Completed",
+          "call_evidence": "call-02 @ 27:40: IT Lead Samir flagged mandatory Okta SCIM provisioning and SOC2 Type II check.",
+          "divergence_flag": "Hidden technical gate missed in CRM notes"
+        },
+        {
+          "date": "2026-04-19",
+          "crm_event": "Rep set Forecast = Commit",
+          "call_evidence": "call-02 @ 31:05: Champion admitted CFO David Chen has never seen the business case and legal needs 4 weeks.",
+          "divergence_flag": "Stage inflation caught by 7-Mark weakest-field bar"
+        }
+      ],
+      "mutual_action_plan": [
+        {
+          "milestone": "Audit failure baseline & 3-clinic pilot scope signed",
+          "owner": "Buyer (Dr. Hannah Patel)",
+          "due": "2026-05-14",
+          "status": "Done"
+        },
+        {
+          "milestone": "Live sandbox proof with Okta SSO + immutable log export",
+          "owner": "Seller (Solutions Engineer)",
+          "due": "2026-05-18",
+          "status": "Done"
+        },
+        {
+          "milestone": "1-page CFO Audit Risk Case co-edited",
+          "owner": "Mutual",
+          "due": "2026-05-22",
+          "status": "In Progress"
+        },
+        {
+          "milestone": "InfoSec SOC2 & DPA packet cleared (pre-loaded in Deal Room)",
+          "owner": "Buyer IT (Samir Nair)",
+          "due": "2026-05-26",
+          "status": "At Risk"
+        },
+        {
+          "milestone": "CFO 15-min executive alignment & MSA redlines",
+          "owner": "Buyer (David Chen)",
+          "due": "2026-06-02",
+          "status": "Blocked (No Intro Yet)"
+        }
+      ],
+      "blind_eval_sample": {
+        "snapshot_date": "2026-04-19",
+        "classifier_axes": [
+          {
+            "axis": "Buying Readiness (S0-S4)",
+            "prediction": "S3 Outcome-Aware",
+            "confidence": 0.91,
+            "route": "Auto-Accept"
+          },
+          {
+            "axis": "Next Move Class",
+            "prediction": "Build EB Business Case",
+            "confidence": 0.86,
+            "route": "Auto-Accept"
+          },
+          {
+            "axis": "InfoSec Risk Level",
+            "prediction": "High (Okta SCIM + PHI)",
+            "confidence": 0.61,
+            "route": "Unsure Queue -> Human Review"
+          },
+          {
+            "axis": "Forecast Tier Cap",
+            "prediction": "Best Case (Not Commit)",
+            "confidence": 0.94,
+            "route": "Auto-Accept"
+          }
+        ],
+        "diff_rows": [
+          {
+            "item": "Forecast Tier",
+            "ai": "Best Case (Paper Process Mark 1)",
+            "human": "Best Case (Paper Process Mark 1)",
+            "grade": "Match",
+            "cause": "Weakest-field cap rule worked cleanly"
+          },
+          {
+            "item": "Primary Next Action",
+            "ai": "Send InfoSec SOC2 packet to Hannah",
+            "human": "Co-author CFO risk case first; copy Samir on SOC2",
+            "grade": "Partly",
+            "cause": "AI ranked technical gate ahead of Economic Buyer gap"
+          },
+          {
+            "item": "Hidden Technical Risk",
+            "ai": "Flagged Okta SCIM from call-02 @ 27:40",
+            "human": "Confirmed critical; rep omitted it from CRM notes",
+            "grade": "Match",
+            "cause": "Verbatim transcript read beat CRM summary"
+          },
+          {
+            "item": "Follow-Up Email Draft",
+            "ai": "Included 3 separate buyer asks",
+            "human": "Trimmed to 1 ask (Thursday CFO case review) + Deal Room link",
+            "grade": "Miss",
+            "cause": "Rule 'one buyer action per email' broken -> added regression check"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "alder-bank",
+      "account_name": "Alder Regional Bank",
+      "industry": "Regional Retail & Commercial Banking",
+      "acv_usd": 115000,
+      "crm_stage_claimed": "Stage 4: Commercial Validation",
+      "evidence_stage": "Stage 4: Commercial Validation",
+      "forecast_tier": "Forecast",
+      "forecast_cap_reason": "All 8 MEDDPICC fields at Mark 4+; Paper Process at Mark 5 with active Legal redlines.",
+      "awareness_rung": "S4 Vendor-Ready",
+      "contacts": [
+        {
+          "name": "Martin Okafor",
+          "title": "Chief Risk Officer",
+          "role": "Economic Buyer",
+          "email": "martin.okafor@alderbank.example",
+          "engaged": true
+        },
+        {
+          "name": "Claire Lindholm",
+          "title": "Head of Operational Risk",
+          "role": "Champion",
+          "email": "claire.lindholm@alderbank.example",
+          "engaged": true
+        }
+      ],
+      "meddpicc": [
+        {
+          "field": "Metrics",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "CRO confirmed $240K annual external audit-prep fee reduction and 9-day faster board reporting.",
+          "source_ref": "call-03 @ 09:14"
+        },
+        {
+          "field": "Economic Buyer",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "Martin Okafor (CRO) owns $150K risk-tech budget and attended pilot sign-off personally.",
+          "source_ref": "call-03 @ 02:10"
+        },
+        {
+          "field": "Decision Criteria",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "Passed all 4 mandatory bank controls in 14-day sandbox test; sign-off email received.",
+          "source_ref": "email-09"
+        },
+        {
+          "field": "Decision Process",
+          "mark": 5,
+          "status": "KNOWN",
+          "evidence": "Vendor Risk Committee approved 12 May; Board memo submitted; Procurement reviewing Order Form.",
+          "source_ref": "email-11"
+        },
+        {
+          "field": "Paper Process",
+          "mark": 5,
+          "status": "KNOWN",
+          "evidence": "Standard DPA accepted; 2 minor liability clauses with Legal; target signature 29 May.",
+          "source_ref": "email-12"
+        },
+        {
+          "field": "Identify Pain",
+          "mark": 7,
+          "status": "LOCKED",
+          "evidence": "Regulator issued formal observation on policy version drift across 19 branches; hard 90-day remediation deadline.",
+          "source_ref": "call-01 @ 06:44"
+        },
+        {
+          "field": "Champion",
+          "mark": 6,
+          "status": "VALIDATED",
+          "evidence": "Claire built internal executive deck and ran 19-branch pilot without seller prompting.",
+          "source_ref": "call-02 @ 41:12"
+        },
+        {
+          "field": "Competition",
+          "mark": 4,
+          "status": "PARTIAL",
+          "evidence": "Shortlisted vs AuditGrid; AuditGrid failed branch-manager usability test despite 15% lower quote.",
+          "source_ref": "call-03 @ 22:08"
+        }
+      ],
+      "next_move": {
+        "touch_type": "Commercial redline check-in",
+        "one_ask": "Confirm Legal's sign-off on the 2 remaining MSA clauses ahead of Friday's signature review.",
+        "human_approval_required": true
+      }
+    },
+    {
+      "slug": "kestrel-logistics",
+      "account_name": "Kestrel Cold-Chain Logistics",
+      "industry": "Temperature-Controlled Freight & Warehousing",
+      "acv_usd": 42000,
+      "crm_stage_claimed": "Stage 2: Discovery & Scope",
+      "evidence_stage": "Stage 2: Discovery & Scope",
+      "forecast_tier": "Pipeline Only",
+      "forecast_cap_reason": "Capped by Paper Process (Mark 0), Metrics (Mark 1), and Economic Buyer (Mark 1).",
+      "awareness_rung": "S1 Tech-Curious",
+      "contacts": [
+        {
+          "name": "Tom Becker",
+          "title": "Operations Manager",
+          "role": "Single-Threaded Contact",
+          "email": "tom.becker@kestrellogistics.example",
+          "engaged": true
+        }
+      ],
+      "meddpicc": [
+        {
+          "field": "Metrics",
+          "mark": 1,
+          "status": "ATTEMPTED",
+          "evidence": "Tom said 'would save us a bunch of time' with zero hours, fines, or error rates quantified.",
+          "source_ref": "call-01 @ 16:40"
+        },
+        {
+          "field": "Economic Buyer",
+          "mark": 1,
+          "status": "ATTEMPTED",
+          "evidence": "Unknown who signs >$25K; Tom guessed 'probably Finance or COO'.",
+          "source_ref": "call-01 @ 28:15"
+        },
+        {
+          "field": "Decision Criteria",
+          "mark": 2,
+          "status": "NO",
+          "evidence": "Mentioned 'easy mobile checklists for depot drivers', nothing ranked.",
+          "source_ref": "call-01 @ 11:02"
+        },
+        {
+          "field": "Decision Process",
+          "mark": 1,
+          "status": "ATTEMPTED",
+          "evidence": "No evaluation steps or timeline agreed.",
+          "source_ref": "GAP"
+        },
+        {
+          "field": "Paper Process",
+          "mark": 0,
+          "status": "UNKNOWN",
+          "evidence": "Not discussed.",
+          "source_ref": "GAP"
+        },
+        {
+          "field": "Identify Pain",
+          "mark": 2,
+          "status": "NO",
+          "evidence": "General annoyance with clipboards; zero confirmed failed audit or churn penalty.",
+          "source_ref": "call-01 @ 07:30"
+        },
+        {
+          "field": "Champion",
+          "mark": 2,
+          "status": "NO",
+          "evidence": "Friendly on call, asked for 'pricing sheet to look at next month'.",
+          "source_ref": "call-01 @ 29:10"
+        },
+        {
+          "field": "Competition",
+          "mark": 3,
+          "status": "VAGUE",
+          "evidence": "Status quo paper + Excel; no active competing vendor.",
+          "source_ref": "call-01 @ 19:00"
+        }
+      ],
+      "next_move": {
+        "touch_type": "Qualification gate email (prevent SE burn)",
+        "one_ask": "Before scheduling a custom build, confirm what breaks financially if depot checklists stay on paper through peak winter audits.",
+        "human_approval_required": true
+      }
+    }
+  ]
+}

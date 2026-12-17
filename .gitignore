@@ -1,0 +1,19 @@
+# Box 3: Live Data, Databases, Transcripts & Secrets (NEVER commit)
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+*credentials*.json
+*token*.json
+*.pem
+*.key
+
+# Local caches & OS files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+outputs/
