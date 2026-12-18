@@ -39,6 +39,7 @@ REQUIRED_FILES = [
     "tier-1-immediate-output/prepare-deal-call/SKILL.md",
     "tier-1-immediate-output/follow-up-plan-and-write/SKILL.md",
     "docs/index.html",
+    "docs/crm-connectors.html",
     "docs/circuit-xray.html",
     "docs/maturity-matrix.html",
     "docs/deal-room-demo.html",
@@ -46,6 +47,7 @@ REQUIRED_FILES = [
 
 DOCS_PAGES = [
     "docs/index.html",
+    "docs/crm-connectors.html",
     "docs/circuit-xray.html",
     "docs/maturity-matrix.html",
     "docs/deal-room-demo.html",
@@ -163,7 +165,7 @@ def main() -> int:
         return 1
     print(
         f"PASS: GTM Brain Public Showcase Bundle valid "
-        f"({len(REQUIRED_FILES)} required files, 4 static docs apps, 46-table empty DDL, 0 broken links, 0 em-dashes)"
+        f"({len(REQUIRED_FILES)} required files, 5 static docs apps, 46-table empty DDL, 0 broken links, 0 em-dashes)"
     )
     return 0
 

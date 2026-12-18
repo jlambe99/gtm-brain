@@ -1,21 +1,43 @@
 # GTM Brain: Open-Source 4-Tier Reference Architecture for Evidence-First B2B Sales Systems
 
-GTM Brain is a modular reference architecture for building evidence-first B2B revenue workflows, sidecar Deal Graph analytics, and human-gated AI sales skills without risking customer data leaks or CRM stage inflation.
+**Live Interactive Showcase Website:** https://jlambe99.github.io/gtm-brain/
+
+GTM Brain is a modular reference architecture for turning messy CRMs (**HubSpot, Salesforce, or Attio**) and call recordings into a clean, agent-readable local SQLite Deal Graph, backed by 7-mark MEDDPICC qualification gates and human-approved safety checks.
 
 Every interactive demo in this repository runs 100% statically in the browser (GitHub Pages compatible, zero backend required) using a synthetic compliance SaaS dataset (**Northstar Ops**).
 
 ---
 
+## Plain-English Explainer: How the System Works
+
+1. **Messy Source CRM -> Clean Local SQLite Sidecar:** Instead of letting AI agents scrape slow CRM screens or burn tokens pulling thousands of records through MCP, deterministic **REST API / official CLI connectors** bulk-sync **HubSpot, Salesforce, or Attio** into one clean local SQLite database (`crm_records`, `crm_edges`, `v_agent_deal_brief`).
+2. **Hybrid API/CLI + MCP Transport:** Use REST API or official CLI (`sf` for Salesforce) for fast bulk history sync, and use **MCP** (HubSpot MCP, Salesforce MCP, Attio MCP) for low-latency live lookups and human-approved single-record updates.
+3. **One Engine, Any Company:** Core workflows read company pricing, personas, scripts, and stage maps from a swappable **Company Pack**, so moving to a new B2B company requires zero engine rewrites.
+4. **Public Showcase vs Private Engine:** This public repo (`gtm-brain`) shares the live interactive demos, empty 46-table SQLite blueprint, CRM normalizer explainer, and 3 Day-1 starter skills. The full production engine (`gtm-brain-os`, private) keeps proprietary skills, eval judges, and live runners locked behind private access.
+
+---
+
 ## Live Interactive Demos (`docs/`)
 
-Open `docs/index.html` locally or via GitHub Pages to explore all four static pages:
+Open `docs/index.html` locally or browse live at https://jlambe99.github.io/gtm-brain/ to explore all five static pages:
 
 | Page | File | What You Can Test In 30 Seconds |
 |---|---|---|
-| **Flagship Showcase Portal** | [docs/index.html](docs/index.html) | Architecture overview, interactive 4-Tier Menu, 3-Box separation, and launch cards. |
+| **Flagship Showcase Portal** | [docs/index.html](docs/index.html) | Plain-English explainer, interactive 4-Tier Menu, 3-Box separation, and launch cards. |
+| **Universal CRM Connectors & Explainer** | [docs/crm-connectors.html](docs/crm-connectors.html) | Interactive HubSpot, Salesforce, and Attio normalizer (raw CRM JSON -> clean SQLite row), API vs CLI vs MCP decision matrix, and copyable MCP/CLI snippets. |
 | **Full GTM Circuit X-Ray** | [docs/circuit-xray.html](docs/circuit-xray.html) | 11-stage revenue heatmap, 12 always-visible editable Core Numbers, Live What-If Antidote Simulator, 4-layer Tools & Infra topology, and 20-skill RPG Skill Tree. |
 | **Jagged GTM Maturity Matrix** | [docs/maturity-matrix.html](docs/maturity-matrix.html) | 10-dimension jagged maturity diagnoser, 6 structural mismatch bypass detectors, 4-Metric PMF / 3-Metric MMF Scorecard, and 90-Day Turnaround Playbook. |
 | **4-Surface Live Call Deal Room** | [docs/deal-room-demo.html](docs/deal-room-demo.html) | Pre-Call 4-Link Readiness Gate & Tactical Manoeuvring Map, Live Call Cockpit + Training Wheels, Post-Call Replay Timeline & MEDDPICC Diff, and Buyer Mutual Action Plan on **Meridian Health Systems ($68K)**. |
+
+---
+
+## CRM Transport Matrix: REST API vs Official CLI vs MCP
+
+| Job | HubSpot | Salesforce | Attio | Why |
+|---|---|---|---|---|
+| **Bulk Sync (10k-1M rows -> SQLite)** | REST API v3 Search & Batch | Bulk API v2 REST or `sf` CLI SOQL | REST API v2 `/records/query` | Deterministic, resumable cursors, zero LLM token burn. |
+| **Live In-Call Lookup (1 record)** | HubSpot MCP or local SQLite | Salesforce MCP or `sf` CLI | Attio MCP or REST GET | Instant single-record read without full sync. |
+| **Approved CRM Writes (Human Gate)** | REST PATCH or HubSpot MCP | `sf data update` or REST PATCH | REST PATCH or Attio MCP | Every external write waits for explicit human approval. |
 
 ---
 

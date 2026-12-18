@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GTM Brain | Universal CRM Connectors (HubSpot, Salesforce, Attio) &amp; Explainer</title>
+<style>
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-2: #f0f4f2;
+    --ink: #11181c;
+    --muted: #52606d;
+    --border: #d8e1dc;
+    --green: #0f766e;
+    --green-soft: #e6f6f2;
+    --purple: #5b21b6;
+    --purple-soft: #f3e8ff;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --code-bg: #111827;
+    --code-ink: #e5e7eb;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(17, 24, 28, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #0c1116;
+    --surface: #141b22;
+    --surface-2: #1b242d;
+    --ink: #edf2f7;
+    --muted: #9aa7b4;
+    --border: #273440;
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --code-bg: #090d11;
+    --code-ink: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+  }
+  .nav-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+  }
+  .nav-link:hover { background: var(--surface-2); color: var(--ink); }
+  .nav-link.active {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.18; }
+  h2 { margin: 0 0 8px; font-size: 20px; }
+  h3 { margin: 0 0 6px; font-size: 15px; }
+  p.lead { margin: 0; color: var(--muted); max-width: 820px; font-size: 15px; }
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .flow-step {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .flow-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .crm-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .crm-tab {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .crm-tab.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .meta-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .meta-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .meta-val { font-size: 13px; font-weight: 600; }
+  pre.code {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 14px;
+    border-radius: 10px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: 8px 0 0;
+    max-height: 360px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+  .badge.green { background: var(--green-soft); color: var(--green); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); }
+  .copy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+  @media (max-width: 900px) {
+    .flow-grid, .split-2, .meta-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-group">
+    <span class="brand"><span class="dot"></span> GTM Brain</span>
+    <a class="nav-link" href="index.html">Showcase Home</a>
+    <a class="nav-link active" href="crm-connectors.html">CRM &amp; Explainer</a>
+    <a class="nav-link" href="circuit-xray.html">Circuit X-Ray</a>
+    <a class="nav-link" href="maturity-matrix.html">Maturity Matrix</a>
+    <a class="nav-link" href="deal-room-demo.html">Live Deal Room</a>
+  </div>
+  <div class="nav-group">
+    <a class="btn" href="https://github.com/jlambe99/gtm-brain" target="_blank" rel="noopener">GitHub Repo</a>
+    <button class="btn" id="themeBtn" type="button">Dark</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">Universal Sidecar CRM Architecture | HubSpot, Salesforce, Attio</span>
+    <h1>How GTM Brain Plugs Into Any Company CRM</h1>
+    <p class="lead">
+      Every sales team has a messy CRM. Instead of letting AI agents scrape raw CRM tabs slowly, GTM Brain pulls
+      <strong>HubSpot, Salesforce, or Attio</strong> into one clean local SQLite database so every skill, scorecard,
+      and Deal Room runs identically at any company.
+    </p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">Step 1 | Messy Source CRM</div>
+        <h3>HubSpot, Salesforce, or Attio</h3>
+        <div class="muted">Different object names, custom fields, inconsistent deal stages, and scattered notes.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 2 | Hybrid Connector</div>
+        <h3>API/CLI Bulk + MCP Live</h3>
+        <div class="muted">REST API or official CLI syncs full history fast; MCP handles live single-record lookups.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 3 | Clean SQLite Sidecar</div>
+        <h3>One Universal Agent Schema</h3>
+        <div class="muted">Normalizes every company into <code>crm_records</code>, <code>crm_edges</code>, and <code>v_agent_deal_brief</code>.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 4 | GTM Brain OS</div>
+        <h3>Skills, X-Ray &amp; Deal Rooms</h3>
+        <div class="muted">Agents query clean tables in milliseconds with zero CRM vendor lock-in and human send gates.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Interactive CRM Normalizer: HubSpot vs Salesforce vs Attio</h2>
+    <p class="muted">Pick any CRM below to inspect its live transport strategy, raw payload shape, and the identical clean SQLite row your agents read.</p>
+    <div class="crm-tabs" id="crmTabs"></div>
+    <div class="meta-grid" id="crmMeta"></div>
+    <div class="split-2">
+      <div>
+        <div class="copy-row">
+          <h3>Raw CRM Payload (Messy Source Shape)</h3>
+          <span class="badge amber" id="rawBadge">Source JSON</span>
+        </div>
+        <pre class="code" id="rawPre"></pre>
+      </div>
+      <div>
+        <div class="copy-row">
+          <h3>Normalized SQLite Agent Row (<code>v_agent_deal_brief</code>)</h3>
+          <span class="badge green">Universal Output</span>
+        </div>
+        <pre class="code" id="normPre"></pre>
+      </div>
+    </div>
+    <div class="split-2" style="margin-top:16px">
+      <div>
+        <div class="copy-row">
+          <h3>Bulk Sync Command (API / CLI -> SQLite)</h3>
+          <button class="btn" type="button" onclick="copyBox('cliPre')">Copy Command</button>
+        </div>
+        <pre class="code" id="cliPre"></pre>
+      </div>
+      <div>
+        <div class="copy-row">
+          <h3>Live Agent Lookup Config (MCP Server)</h3>
+          <button class="btn" type="button" onclick="copyBox('mcpPre')">Copy MCP JSON</button>
+        </div>
+        <pre class="code" id="mcpPre"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>API vs Official CLI vs MCP: When to Use Which</h2>
+    <p class="muted">Do not use MCP to bulk-sync 100,000 CRM records. Pair deterministic REST/CLI bulk sync with MCP for live agent lookups.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Job</th>
+          <th>HubSpot</th>
+          <th>Salesforce</th>
+          <th>Attio</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody id="matrixBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Plain-English Explainer: Public Demo vs Private Engine vs Company Pack</h2>
+    <p class="muted">This 3-bucket boundary lets you showcase your engineering craft publicly while keeping your full engine and every company's private data locked down.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Visibility</th>
+          <th>What Lives Inside</th>
+          <th>Protects Secret Sauce?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Public Showcase</strong> (<code>gtm-brain</code>)</td>
+          <td><span class="badge green">Public (MIT)</span></td>
+          <td>Interactive fake-company demos, empty 46-table SQLite schema, CRM normalizer explainer, and 3 starter skills.</td>
+          <td>Yes. Shows the proof and architecture without exposing the 500-file engine or prompts.</td>
+        </tr>
+        <tr>
+          <td><strong>Private Engine</strong> (<code>gtm-brain-os</code>)</td>
+          <td><span class="badge">Private (0 collaborators)</span></td>
+          <td>Full web app, 45+ sales skills, MEDDPICC grading engine, live CRM connectors, eval harness, and formal safety guards.</td>
+          <td>Yes. Hosted behind logins or private API when serving reps or consulting clients.</td>
+        </tr>
+        <tr>
+          <td><strong>Company Pack + Local Data</strong></td>
+          <td><span class="badge amber">Company-Only</span></td>
+          <td>Pricing, personas, call scripts, CRM tokens, and the local SQLite database built from their CRM and calls.</td>
+          <td>Swappable in one folder so the exact same engine runs at any B2B company.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const DATA = {
+  "connectors": [
+    {
+      "crm_id": "hubspot",
+      "display_name": "HubSpot",
+      "best_bulk_sync": "HubSpot CRM v3 REST API (Search + Batch Read)",
+      "best_live_lookup": "HubSpot Official MCP Server or local SQLite sidecar",
+      "auth_env_vars": [
+        "HUBSPOT_ACCESS_TOKEN"
+      ],
+      "cli_command": "python3 -m crm_connectors.sync_to_sqlite --crm hubspot --db deal_graph.sqlite",
+      "mcp_server_hint": "npx -y @hubspot/mcp-server (reads HUBSPOT_ACCESS_TOKEN)",
+      "rate_limit_note": "100 to 190 requests per 10 seconds per Private App token; use batch endpoints.",
+      "bulk_reason": "Paginated v3 list/search endpoints pull 100k+ records with zero LLM token cost.",
+      "mcp_reason": "MCP shines for single-deal lookups and human-approved CRM updates during chat.",
+      "mcp_config": {
+        "mcpServers": {
+          "hubspot": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@hubspot/mcp-server"
+            ],
+            "env": {
+              "PRIVATE_APP_ACCESS_TOKEN": "${HUBSPOT_ACCESS_TOKEN}"
+            }
+          }
+        }
+      },
+      "raw_sample": {
+        "companies": [
+          {
+            "id": "hs-co-101",
+            "properties": {
+              "name": "Meridian Health Systems",
+              "domain": "meridianhealth.example",
+              "industry": "Healthcare",
+              "hs_lastmodifieddate": "2026-12-16T10:15:00Z"
+            }
+          }
+        ],
+        "contacts": [
+          {
+            "id": "hs-ct-201",
+            "properties": {
+              "firstname": "Hannah",
+              "lastname": "Patel",
+              "email": "hannah.patel@meridianhealth.example",
+              "jobtitle": "VP Quality & Compliance",
+              "hs_lastmodifieddate": "2026-12-16T10:15:00Z"
+            },
+            "associations": {
+              "companies": {
+                "results": [
+                  {
+                    "id": "hs-co-101"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "deals": [
+          {
+            "id": "hs-dl-301",
+            "properties": {
+              "dealname": "Meridian Health Systems - 4-Clinic Compliance Pilot",
+              "dealstage": "decisionmakerboughtin",
+              "amount": "68000",
+              "closedate": "2027-02-28",
+              "hs_next_step": "Thursday 20-min Okta SCIM walkthrough with Samir Nair",
+              "hubspot_owner_id": "Alex Rivera",
+              "hs_lastmodifieddate": "2026-12-16T10:20:00Z"
+            },
+            "associations": {
+              "companies": {
+                "results": [
+                  {
+                    "id": "hs-co-101"
+                  }
+                ]
+              },
+              "contacts": {
+                "results": [
+                  {
+                    "id": "hs-ct-201"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "activities": [
+          {
+            "id": "hs-nt-401",
+            "properties": {
+              "hs_note_body": "Buyer confirmed 420 audit hours spent per quarter across 14 clinics.",
+              "hs_timestamp": "2026-12-16T10:25:00Z"
+            },
+            "associations": {
+              "deals": {
+                "results": [
+                  {
+                    "id": "hs-dl-301"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "normalized_deal_row": {
+        "deal_id": "hubspot:deal:hs-dl-301",
+        "source_crm": "hubspot",
+        "deal_name": "Meridian Health Systems - 4-Clinic Compliance Pilot",
+        "company_name": "Meridian Health Systems",
+        "company_domain": "meridianhealth.example",
+        "primary_contact": "Hannah Patel (VP Quality & Compliance)",
+        "stage_raw": "decisionmakerboughtin",
+        "stage_normalized": "validation",
+        "amount_usd": 68000.0,
+        "close_date": "2027-02-28",
+        "next_step": "Thursday 20-min Okta SCIM walkthrough with Samir Nair",
+        "latest_note": "Buyer confirmed 420 audit hours spent per quarter across 14 clinics.",
+        "edges_created": [
+          {
+            "from": "hubspot:contact:hs-ct-201",
+            "relation": "works_at",
+            "to": "hubspot:company:hs-co-101"
+          },
+          {
+            "from": "hubspot:deal:hs-dl-301",
+            "relation": "deal_company",
+            "to": "hubspot:company:hs-co-101"
+          },
+          {
+            "from": "hubspot:deal:hs-dl-301",
+            "relation": "deal_contact",
+            "to": "hubspot:contact:hs-ct-201"
+          },
+          {
+            "from": "hubspot:activity:hs-nt-401",
+            "relation": "activity_on_deal",
+            "to": "hubspot:deal:hs-dl-301"
+          }
+        ]
+      }
+    },
+    {
+      "crm_id": "salesforce",
+      "display_name": "Salesforce",
+      "best_bulk_sync": "Salesforce REST SOQL / Bulk API v2 or official `sf` CLI (`sf data query --json`)",
+      "best_live_lookup": "Salesforce MCP Server or `sf` CLI targeted SOQL",
+      "auth_env_vars": [
+        "SALESFORCE_INSTANCE_URL",
+        "SALESFORCE_ACCESS_TOKEN",
+        "SALESFORCE_TARGET_ORG"
+      ],
+      "cli_command": "sf org login web -a prod && python3 -m crm_connectors.sync_to_sqlite --crm salesforce --db deal_graph.sqlite",
+      "mcp_server_hint": "Salesforce DX MCP (`@salesforce/mcp`) or REST API token",
+      "rate_limit_note": "Daily API call quota per org; Bulk API v2 or batch SOQL saves 95% of calls.",
+      "bulk_reason": "Official `sf` CLI reuses browser OAuth login with zero Connected App headache; REST scales to millions of rows.",
+      "mcp_reason": "MCP is ideal for ad-hoc rep queries and human-approved stage/next-step updates.",
+      "mcp_config": {
+        "mcpServers": {
+          "salesforce": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@salesforce/mcp",
+              "--orgs",
+              "DEFAULT_TARGET_ORG",
+              "--toolsets",
+              "data"
+            ]
+          }
+        }
+      },
+      "raw_sample": {
+        "accounts": [
+          {
+            "Id": "001SF000000ALDER",
+            "Name": "Alder Regional Bank",
+            "Website": "https://alderbank.example",
+            "Industry": "Financial Services",
+            "LastModifiedDate": "2026-12-16T11:00:00Z"
+          }
+        ],
+        "contacts": [
+          {
+            "Id": "003SF000000CLAIRE",
+            "Name": "Claire Okafor",
+            "Email": "claire.okafor@alderbank.example",
+            "Title": "Head of Risk & Audit Operations",
+            "AccountId": "001SF000000ALDER",
+            "LastModifiedDate": "2026-12-16T11:00:00Z"
+          }
+        ],
+        "opportunities": [
+          {
+            "Id": "006SF000000OPP115",
+            "Name": "Alder Regional Bank - Enterprise Audit Platform",
+            "StageName": "Proposal/Price Quote",
+            "Amount": 115000,
+            "CloseDate": "2027-03-15",
+            "NextStep": "Security architecture sign-off with CISO on Tuesday",
+            "AccountId": "001SF000000ALDER",
+            "Owner": {
+              "Name": "Alex Rivera"
+            },
+            "LastModifiedDate": "2026-12-16T11:10:00Z"
+          }
+        ],
+        "tasks": [
+          {
+            "Id": "00TSF000000TASK01",
+            "Subject": "Discovery recap - SOX audit workflow",
+            "Description": "Buyer cited 6-week manual evidence prep cycle before every quarterly exam.",
+            "WhatId": "006SF000000OPP115",
+            "LastModifiedDate": "2026-12-16T11:15:00Z"
+          }
+        ]
+      },
+      "normalized_deal_row": {
+        "deal_id": "salesforce:deal:006SF000000OPP115",
+        "source_crm": "salesforce",
+        "deal_name": "Alder Regional Bank - Enterprise Audit Platform",
+        "company_name": "Alder Regional Bank",
+        "company_domain": "alderbank.example",
+        "primary_contact": "Claire Okafor (Head of Risk & Audit Operations)",
+        "stage_raw": "Proposal/Price Quote",
+        "stage_normalized": "commit",
+        "amount_usd": 115000.0,
+        "close_date": "2027-03-15",
+        "next_step": "Security architecture sign-off with CISO on Tuesday",
+        "latest_note": "Buyer cited 6-week manual evidence prep cycle before every quarterly exam.",
+        "edges_created": [
+          {
+            "from": "salesforce:contact:003SF000000CLAIRE",
+            "relation": "works_at",
+            "to": "salesforce:company:001SF000000ALDER"
+          },
+          {
+            "from": "salesforce:deal:006SF000000OPP115",
+            "relation": "deal_company",
+            "to": "salesforce:company:001SF000000ALDER"
+          },
+          {
+            "from": "salesforce:activity:00TSF000000TASK01",
+            "relation": "activity_on_deal",
+            "to": "salesforce:deal:006SF000000OPP115"
+          }
+        ]
+      }
+    },
+    {
+      "crm_id": "attio",
+      "display_name": "Attio",
+      "best_bulk_sync": "Attio REST API v2 (`POST /v2/objects/{slug}/records/query` + `/v2/notes`)",
+      "best_live_lookup": "Attio Official MCP Server or REST API v2",
+      "auth_env_vars": [
+        "ATTIO_API_KEY"
+      ],
+      "cli_command": "python3 -m crm_connectors.sync_to_sqlite --crm attio --db deal_graph.sqlite",
+      "mcp_server_hint": "Attio MCP (remote `https://mcp.attio.com/mcp` or OAuth token)",
+      "rate_limit_note": "100 read requests/sec and 25 write requests/sec; offset pagination up to 500/page.",
+      "bulk_reason": "Clean v2 JSON query endpoints flatten Attio custom attribute arrays directly into SQLite.",
+      "mcp_reason": "Attio's hosted MCP is great for live rep Q&A and gated record updates inside chat.",
+      "mcp_config": {
+        "mcpServers": {
+          "attio": {
+            "type": "http",
+            "url": "https://mcp.attio.com/mcp",
+            "headers": {
+              "Authorization": "Bearer ${ATTIO_API_KEY}"
+            }
+          }
+        }
+      },
+      "raw_sample": {
+        "companies": [
+          {
+            "id": {
+              "record_id": "att-co-501"
+            },
+            "created_at": "2026-12-16T09:00:00Z",
+            "values": {
+              "name": [
+                {
+                  "value": "Kestrel Logistics"
+                }
+              ],
+              "domains": [
+                {
+                  "domain": "kestrellogistics.example"
+                }
+              ]
+            }
+          }
+        ],
+        "people": [
+          {
+            "id": {
+              "record_id": "att-pe-601"
+            },
+            "created_at": "2026-12-16T09:05:00Z",
+            "values": {
+              "name": [
+                {
+                  "full_name": "Marcus Reid"
+                }
+              ],
+              "email_addresses": [
+                {
+                  "email_address": "marcus.reid@kestrellogistics.example"
+                }
+              ],
+              "job_title": [
+                {
+                  "value": "Director of Fleet Safety"
+                }
+              ],
+              "company": [
+                {
+                  "target_record_id": "att-co-501"
+                }
+              ]
+            }
+          }
+        ],
+        "deals": [
+          {
+            "id": {
+              "record_id": "att-dl-701"
+            },
+            "created_at": "2026-12-16T09:10:00Z",
+            "values": {
+              "name": [
+                {
+                  "value": "Kestrel Logistics - DOT Compliance Rollout"
+                }
+              ],
+              "stage": [
+                {
+                  "status": {
+                    "title": "Qualified"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "currency_value": 42000
+                }
+              ],
+              "close_date": [
+                {
+                  "value": "2027-02-15"
+                }
+              ],
+              "owner": [
+                {
+                  "value": "Alex Rivera"
+                }
+              ],
+              "next_step": [
+                {
+                  "value": "Send 3-depot rollout checklist and book ops VP"
+                }
+              ],
+              "associated_company": [
+                {
+                  "target_record_id": "att-co-501"
+                }
+              ],
+              "associated_people": [
+                {
+                  "target_record_id": "att-pe-601"
+                }
+              ]
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": {
+              "note_id": "att-nt-801"
+            },
+            "parent_object": "deals",
+            "parent_record_id": "att-dl-701",
+            "title": "First discovery call notes",
+            "content_plaintext": "DOT audit due March 30; currently tracking driver certifications in 9 spreadsheets.",
+            "created_at": "2026-12-16T09:30:00Z"
+          }
+        ]
+      },
+      "normalized_deal_row": {
+        "deal_id": "attio:deal:att-dl-701",
+        "source_crm": "attio",
+        "deal_name": "Kestrel Logistics - DOT Compliance Rollout",
+        "company_name": "Kestrel Logistics",
+        "company_domain": "kestrellogistics.example",
+        "primary_contact": "Marcus Reid (Director of Fleet Safety)",
+        "stage_raw": "Qualified",
+        "stage_normalized": "qualified",
+        "amount_usd": 42000.0,
+        "close_date": "2027-02-15",
+        "next_step": "Send 3-depot rollout checklist and book ops VP",
+        "latest_note": "DOT audit due March 30; currently tracking driver certifications in 9 spreadsheets.",
+        "edges_created": [
+          {
+            "from": "attio:contact:att-pe-601",
+            "relation": "works_at",
+            "to": "attio:company:att-co-501"
+          },
+          {
+            "from": "attio:deal:att-dl-701",
+            "relation": "deal_company",
+            "to": "attio:company:att-co-501"
+          },
+          {
+            "from": "attio:deal:att-dl-701",
+            "relation": "deal_contact",
+            "to": "attio:contact:att-pe-601"
+          },
+          {
+            "from": "attio:activity:att-nt-801",
+            "relation": "activity_on_deal",
+            "to": "attio:deal:att-dl-701"
+          }
+        ]
+      }
+    }
+  ],
+  "transport_matrix": [
+    {
+      "job": "Bulk sync (10,000 to 1,000,000 CRM rows into local SQLite)",
+      "hubspot": "REST API v3 Search & Batch (recommended)",
+      "salesforce": "Bulk API v2 REST or sf CLI SOQL (recommended)",
+      "attio": "REST API v2 /records/query (recommended)",
+      "why": "Deterministic, resumable cursors, zero LLM token burn, handles full history cleanly."
+    },
+    {
+      "job": "Live in-call lookup (check 1 contact or recent note right now)",
+      "hubspot": "HubSpot MCP or local SQLite read",
+      "salesforce": "Salesforce MCP or sf CLI quick query",
+      "attio": "Attio MCP or REST GET by record ID",
+      "why": "Low latency on a single object without syncing the full warehouse."
+    },
+    {
+      "job": "Approved CRM writes (update next step or create deal after human OK)",
+      "hubspot": "HubSpot REST PATCH or MCP (behind human gate)",
+      "salesforce": "sf data update record or REST PATCH (behind human gate)",
+      "attio": "Attio PATCH /v2/objects/... or MCP (behind human gate)",
+      "why": "Every write stays gated by human review and logs a receipt to local SQLite."
+    }
+  ]
+};
+let activeCrm = 'hubspot';
+
+function renderTabs() {
+  const tabs = document.getElementById('crmTabs');
+  tabs.innerHTML = '';
+  DATA.connectors.forEach(c => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'crm-tab' + (c.crm_id === activeCrm ? ' active' : '');
+    btn.textContent = c.display_name + ' Connector';
+    btn.onclick = () => { activeCrm = c.crm_id; renderAll(); };
+    tabs.appendChild(btn);
+  });
+}
+
+function renderActive() {
+  const c = DATA.connectors.find(x => x.crm_id === activeCrm) || DATA.connectors[0];
+  document.getElementById('crmMeta').innerHTML = `
+    <div class="meta-box">
+      <div class="meta-label">Bulk Sync Engine</div>
+      <div class="meta-val">${c.best_bulk_sync}</div>
+      <div class="muted" style="margin-top:4px">${c.bulk_reason}</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Live Agent Lookup</div>
+      <div class="meta-val">${c.best_live_lookup}</div>
+      <div class="muted" style="margin-top:4px">${c.mcp_reason}</div>
+    </div>
+    <div class="meta-box">
+      <div class="meta-label">Required Auth &amp; Limits</div>
+      <div class="meta-val"><code>${c.auth_env_vars.join(', ')}</code></div>
+      <div class="muted" style="margin-top:4px">${c.rate_limit_note}</div>
+    </div>
+  `;
+  document.getElementById('rawBadge').textContent = c.display_name + ' Raw JSON';
+  document.getElementById('rawPre').textContent = JSON.stringify(c.raw_sample, null, 2);
+  document.getElementById('normPre').textContent = JSON.stringify(c.normalized_deal_row, null, 2);
+  document.getElementById('cliPre').textContent = c.cli_command + '\n# Test offline with synthetic fixture:\npython3 -m crm_connectors.sync_to_sqlite --crm ' + c.crm_id + ' --db /tmp/test.sqlite --dry-run';
+  document.getElementById('mcpPre').textContent = JSON.stringify(c.mcp_config, null, 2);
+}
+
+function renderMatrix() {
+  const tb = document.getElementById('matrixBody');
+  tb.innerHTML = DATA.transport_matrix.map(r => `
+    <tr>
+      <td><strong>${r.job}</strong></td>
+      <td>${r.hubspot}</td>
+      <td>${r.salesforce}</td>
+      <td>${r.attio}</td>
+      <td class="muted">${r.why}</td>
+    </tr>
+  `).join('');
+}
+
+function copyBox(id) {
+  const txt = document.getElementById(id).textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+}
+
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? 'Dark' : 'Light';
+};
+
+function renderAll() {
+  renderTabs();
+  renderActive();
+  renderMatrix();
+}
+renderAll();
+</script>
+</body>
+</html>

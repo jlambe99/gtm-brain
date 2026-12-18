@@ -204,15 +204,18 @@ code,.mono{font-family:var(--f-mono);font-size:11.5px;background:var(--band);pad
     </div>
     <nav style="display:flex;gap:4px;flex-wrap:wrap" aria-label="Showcase navigation">
       <a class="nav-link active" href="index.html">Showcase Home</a>
+      <a class="nav-link" href="crm-connectors.html">CRM &amp; Explainer</a>
       <a class="nav-link" href="circuit-xray.html">Circuit X-Ray</a>
       <a class="nav-link" href="maturity-matrix.html">Maturity Matrix</a>
       <a class="nav-link" href="deal-room-demo.html">Live Deal Room</a>
     </nav>
   </div>
   <div class="tb-right">
+    <a class="nav-link" href="#explainer">How It Works</a>
     <a class="nav-link" href="#tiers">4-Tier Menu</a>
     <a class="nav-link" href="#architecture">3-Box Split</a>
     <a class="nav-link" href="#deal-graph">SQLite Schema</a>
+    <a class="btn sm" href="https://github.com/jlambe99/gtm-brain" target="_blank" rel="noopener">GitHub Repo</a>
     <button class="btn sm" id="btnTheme" type="button">Dark</button>
   </div>
 </header>
@@ -229,6 +232,7 @@ code,.mono{font-family:var(--f-mono);font-size:11.5px;background:var(--band);pad
       <div class="hero-actions">
         <a class="btn primary" href="circuit-xray.html">Launch Full Circuit X-Ray &rarr;</a>
         <a class="btn purple" href="deal-room-demo.html">Open 4-Surface Deal Room &rarr;</a>
+        <a class="btn" href="crm-connectors.html">CRM Connectors &amp; Explainer &rarr;</a>
         <a class="btn" href="maturity-matrix.html">Run Jagged Maturity Matrix &rarr;</a>
       </div>
     </div>
@@ -236,8 +240,8 @@ code,.mono{font-family:var(--f-mono);font-size:11.5px;background:var(--band);pad
     <div class="hero-metrics">
       <div class="hm-grid">
         <div class="hm-tile">
-          <div class="hm-num">3 Apps</div>
-          <div class="hm-lbl">Static offline-ready GitHub Pages demos</div>
+          <div class="hm-num">4 Apps</div>
+          <div class="hm-lbl">Static GitHub Pages demos &amp; CRM explainer</div>
         </div>
         <div class="hm-tile">
           <div class="hm-num">46 Tables</div>
@@ -352,6 +356,39 @@ code,.mono{font-family:var(--f-mono);font-size:11.5px;background:var(--band);pad
           <a class="btn purple sm" href="deal-room-demo.html">Open Live Deal Room &rarr;</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- EMBEDDED PLAIN-ENGLISH EXPLAINER & UNIVERSAL CRM CONNECTORS -->
+  <section class="card" id="explainer">
+    <div class="sec-head">
+      <div>
+        <h2>How GTM Brain Works: Universal CRM Connectors (HubSpot, Salesforce, Attio)</h2>
+        <div class="sec-sub">Plug into any company CRM without rewriting agent skills. Bulk-sync via REST API or official CLI into one clean local SQLite database, and use MCP for live single-record lookups.</div>
+      </div>
+      <a class="btn primary sm" href="crm-connectors.html">Open Interactive CRM Normalizer &rarr;</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px">
+      <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)">
+        <div class="mono" style="font-size:11px;color:var(--green);font-weight:700">1. HUBSPOT CONNECTOR</div>
+        <h3 style="margin:6px 0">REST v3 Search + HubSpot MCP</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Bulk-pulls companies, contacts, deals, and notes via v3 REST API with zero token burn; pairs with HubSpot MCP for live in-call checks.</p>
+      </div>
+      <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)">
+        <div class="mono" style="font-size:11px;color:var(--purple);font-weight:700">2. SALESFORCE CONNECTOR</div>
+        <h3 style="margin:6px 0">SOQL REST / sf CLI + SF MCP</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Reuses official <code>sf</code> CLI OAuth or Bulk API v2 SOQL to pull Accounts, Opportunities, and Tasks into the identical SQLite tables.</p>
+      </div>
+      <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)">
+        <div class="mono" style="font-size:11px;color:var(--amber);font-weight:700">3. ATTIO CONNECTOR</div>
+        <h3 style="margin:6px 0">REST v2 Query + Attio MCP</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Flattens Attio's flexible attribute arrays into universal <code>crm_records</code> and <code>crm_edges</code> rows, plus hosted Attio MCP for live queries.</p>
+      </div>
+      <div style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)">
+        <div class="mono" style="font-size:11px;color:var(--green);font-weight:700">4. CLEAN AGENT LAYER</div>
+        <h3 style="margin:6px 0">One Local SQLite View</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">All 3 CRMs land in <code>v_agent_deal_brief</code>. Swap the company pack to deploy across any B2B org while keeping the private engine protected.</p>
+      </div>
     </div>
   </section>
 
